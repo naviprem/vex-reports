@@ -1,0 +1,5594 @@
+{
+  "document": {
+    "category": "csaf_vex",
+    "csaf_version": "2.0",
+    "title": "VEX draft \u2014 paperless-ngx 2.20.15 container image (triage 2026-08-05)",
+    "publisher": {
+      "category": "other",
+      "name": "vex-draft skill (pilot-03-paperless-debian-v2 triage run)",
+      "namespace": "https://example.invalid/vex-draft-pilot"
+    },
+    "tracking": {
+      "id": "paperless-ngx-2.20.15-triage-2026-08-05",
+      "status": "draft",
+      "version": "1",
+      "revision_history": [
+        {
+          "date": "2026-08-05T00:00:00Z",
+          "number": "1",
+          "summary": "Initial draft from evidence-ladder triage (pilot mode, no VEX repo configured)."
+        }
+      ],
+      "initial_release_date": "2026-08-05T00:00:00Z",
+      "current_release_date": "2026-08-05T00:00:00Z",
+      "generator": {
+        "engine": {
+          "name": "vex-draft (frozen skill, pilot-03)",
+          "version": "v0"
+        }
+      }
+    },
+    "notes": [
+      {
+        "category": "general",
+        "title": "Draft status",
+        "text": "This is a DRAFT produced by an automated evidence-ladder triage for human Security Architect review \u2014 not a publication. G3: no publish authority was exercised; this file and the accompanying evidence/ directory are written to ./vex-out/ (pilot mode, F9) rather than opened as a PR because no VEX repo is configured in this bundle."
+      }
+    ]
+  },
+  "product_tree": {
+    "full_product_names": [
+      {
+        "product_id": "CSAFPID-paperless-ngx-2.20.15-image",
+        "name": "paperless-ngx container image 2.20.15 (sha256:6c86cad803970ea782683a8e80e7403444c5bf3cf70de63b4d3c8e87500db92f)",
+        "product_identification_helper": {
+          "purl": "pkg:oci/paperless-ngx@2.20.15?repository_url=ghcr.io/paperless-ngx/paperless-ngx&digest=sha256:6c86cad803970ea782683a8e80e7403444c5bf3cf70de63b4d3c8e87500db92f"
+        }
+      }
+    ]
+  },
+  "vulnerabilities": [
+    {
+      "title": "CVE-2026-54369 in acl",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: acl. Verdict: not_affected (vulnerable_code_cannot_be_controlled_by_adversary). Decisive rung: F4. Severity (scanner): High. See evidence file CVE-2026-54369__acl@deb-trixie.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_not_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-54369",
+      "flags": [
+        {
+          "label": "vulnerable_code_cannot_be_controlled_by_adversary",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-54370 in acl",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: acl. Verdict: not_affected (vulnerable_code_cannot_be_controlled_by_adversary). Decisive rung: F4. Severity (scanner): High. See evidence file CVE-2026-54370__acl@deb-trixie.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_not_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-54370",
+      "flags": [
+        {
+          "label": "vulnerable_code_cannot_be_controlled_by_adversary",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-56208 in aom",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: aom. Verdict: affected (remediation: exact fixed version). Decisive rung: F2. Severity (scanner): High. See evidence file CVE-2026-56208__aom@deb-trixie.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-56208",
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "Upgrade aom to 3.12.1-1+deb13u1 or later.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-56209 in aom",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: aom. Verdict: affected (remediation: exact fixed version). Decisive rung: F2. Severity (scanner): High. See evidence file CVE-2026-56209__aom@deb-trixie.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-56209",
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "Upgrade aom to 3.12.1-1+deb13u1 or later.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-56210 in aom",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: aom. Verdict: affected (remediation: exact fixed version). Decisive rung: F2. Severity (scanner): High. See evidence file CVE-2026-56210__aom@deb-trixie.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-56210",
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "Upgrade aom to 3.12.1-1+deb13u1 or later.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-56211 in aom",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: aom. Verdict: affected (remediation: exact fixed version). Decisive rung: F2. Severity (scanner): High. See evidence file CVE-2026-56211__aom@deb-trixie.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-56211",
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "Upgrade aom to 3.12.1-1+deb13u1 or later.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-54371 in attr",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: attr. Verdict: not_affected (vulnerable_code_cannot_be_controlled_by_adversary). Decisive rung: F4. Severity (scanner): High. See evidence file CVE-2026-54371__attr@deb-trixie.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_not_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-54371",
+      "flags": [
+        {
+          "label": "vulnerable_code_cannot_be_controlled_by_adversary",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-34980 in cups",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: cups. Verdict: affected (remediation: bump to fixed version (not yet released)). Decisive rung: F4. Severity (scanner): High. See evidence file CVE-2026-34980__cups@deb-trixie.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-34980",
+      "remediations": [
+        {
+          "category": "none_available",
+          "details": "No fixed version published upstream/by the distro as of this triage's DB snapshot. Monitor for a fix.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-34990 in cups",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: cups. Verdict: affected (remediation: bump to fixed version (not yet released)). Decisive rung: F4. Severity (scanner): High. See evidence file CVE-2026-34990__cups@deb-trixie.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-34990",
+      "remediations": [
+        {
+          "category": "none_available",
+          "details": "No fixed version published upstream/by the distro as of this triage's DB snapshot. Monitor for a fix.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-3805 in curl",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: curl. Verdict: affected (remediation: exact fixed version). Decisive rung: F2. Severity (scanner): High. See evidence file CVE-2026-3805__curl@deb-trixie.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-3805",
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "Upgrade curl to 8.14.1-2+deb13u4 or later.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-5773 in curl",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: curl. Verdict: affected (remediation: exact fixed version). Decisive rung: F2. Severity (scanner): High. See evidence file CVE-2026-5773__curl@deb-trixie.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-5773",
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "Upgrade curl to 8.14.1-2+deb13u4 or later.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-6276 in curl",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: curl. Verdict: affected (remediation: exact fixed version). Decisive rung: F2. Severity (scanner): High. See evidence file CVE-2026-6276__curl@deb-trixie.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-6276",
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "Upgrade curl to 8.14.1-2+deb13u4 or later.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2025-59375 in expat",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: expat. Verdict: affected (remediation: exact fixed version). Decisive rung: F2. Severity (scanner): High. See evidence file CVE-2025-59375__expat@deb-trixie.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2025-59375",
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "Upgrade expat to 2.8.2-1~deb13u1 or later.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-25210 in expat",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: expat. Verdict: affected (remediation: exact fixed version). Decisive rung: F2. Severity (scanner): High. See evidence file CVE-2026-25210__expat@deb-trixie.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-25210",
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "Upgrade expat to 2.8.2-1~deb13u1 or later.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-41080 in expat",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: expat. Verdict: affected (remediation: exact fixed version). Decisive rung: F2. Severity (scanner): High. See evidence file CVE-2026-41080__expat@deb-trixie.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-41080",
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "Upgrade expat to 2.8.2-1~deb13u1 or later.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-45186 in expat",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: expat. Verdict: affected (remediation: exact fixed version). Decisive rung: F2. Severity (scanner): High. See evidence file CVE-2026-45186__expat@deb-trixie.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-45186",
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "Upgrade expat to 2.8.2-1~deb13u1 or later.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-30997 in ffmpeg",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: ffmpeg. Verdict: affected (remediation: exact fixed version). Decisive rung: F2. Severity (scanner): High. See evidence file CVE-2026-30997__ffmpeg@deb-trixie.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-30997",
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "Upgrade ffmpeg to 7:7.1.5-0+deb13u1 or later.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-40962 in ffmpeg",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: ffmpeg. Verdict: affected (remediation: exact fixed version). Decisive rung: F2. Severity (scanner): Critical. See evidence file CVE-2026-40962__ffmpeg@deb-trixie.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-40962",
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "Upgrade ffmpeg to 7:7.1.4-0+deb13u1 or later.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-58049 in ffmpeg",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: ffmpeg. Verdict: affected (remediation: bump to fixed version (not yet released)). Decisive rung: F4. Severity (scanner): High. See evidence file CVE-2026-58049__ffmpeg@deb-trixie.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-58049",
+      "remediations": [
+        {
+          "category": "none_available",
+          "details": "No fixed version published upstream/by the distro as of this triage's DB snapshot. Monitor for a fix.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-8461 in ffmpeg",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: ffmpeg. Verdict: affected (remediation: exact fixed version). Decisive rung: F2. Severity (scanner): High. See evidence file CVE-2026-8461__ffmpeg@deb-trixie.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-8461",
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "Upgrade ffmpeg to 7:7.1.5-0+deb13u1 or later.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-23868 in giflib",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: giflib. Verdict: affected (remediation: exact fixed version). Decisive rung: F2. Severity (scanner): High. See evidence file CVE-2026-23868__giflib@deb-trixie.md for the full rung-by-rung analysis."
+        },
+        {
+          "category": "other",
+          "title": "Priority remediation",
+          "text": "Flagged priority: this component sits on paperless-ngx's document/input-consumption trust boundary in the analyzed deployment's default configuration \u2014 see the evidence file's F6 section for the specific reachable code path."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-23868",
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "Upgrade giflib to 5.2.2-1+deb13u1 or later.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-26740 in giflib",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: giflib. Verdict: affected (remediation: exact fixed version). Decisive rung: F2. Severity (scanner): High. See evidence file CVE-2026-26740__giflib@deb-trixie.md for the full rung-by-rung analysis."
+        },
+        {
+          "category": "other",
+          "title": "Priority remediation",
+          "text": "Flagged priority: this component sits on paperless-ngx's document/input-consumption trust boundary in the analyzed deployment's default configuration \u2014 see the evidence file's F6 section for the specific reachable code path."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-26740",
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "Upgrade giflib to 5.2.2-1+deb13u1 or later.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-58010 in glib2.0",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: glib2.0. Verdict: affected (remediation: bump to fixed version (not yet released)). Decisive rung: F4. Severity (scanner): High. See evidence file CVE-2026-58010__glib2.0@deb-trixie.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-58010",
+      "remediations": [
+        {
+          "category": "none_available",
+          "details": "No fixed version published upstream/by the distro as of this triage's DB snapshot. Monitor for a fix.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-58011 in glib2.0",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: glib2.0. Verdict: affected (remediation: bump to fixed version (not yet released)). Decisive rung: F4. Severity (scanner): High. See evidence file CVE-2026-58011__glib2.0@deb-trixie.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-58011",
+      "remediations": [
+        {
+          "category": "none_available",
+          "details": "No fixed version published upstream/by the distro as of this triage's DB snapshot. Monitor for a fix.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-58012 in glib2.0",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: glib2.0. Verdict: affected (remediation: bump to fixed version (not yet released)). Decisive rung: F4. Severity (scanner): High. See evidence file CVE-2026-58012__glib2.0@deb-trixie.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-58012",
+      "remediations": [
+        {
+          "category": "none_available",
+          "details": "No fixed version published upstream/by the distro as of this triage's DB snapshot. Monitor for a fix.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-58013 in glib2.0",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: glib2.0. Verdict: affected (remediation: bump to fixed version (not yet released)). Decisive rung: F4. Severity (scanner): High. See evidence file CVE-2026-58013__glib2.0@deb-trixie.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-58013",
+      "remediations": [
+        {
+          "category": "none_available",
+          "details": "No fixed version published upstream/by the distro as of this triage's DB snapshot. Monitor for a fix.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-58014 in glib2.0",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: glib2.0. Verdict: affected (remediation: bump to fixed version (not yet released)). Decisive rung: F4. Severity (scanner): High. See evidence file CVE-2026-58014__glib2.0@deb-trixie.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-58014",
+      "remediations": [
+        {
+          "category": "none_available",
+          "details": "No fixed version published upstream/by the distro as of this triage's DB snapshot. Monitor for a fix.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-58015 in glib2.0",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: glib2.0. Verdict: affected (remediation: bump to fixed version (not yet released)). Decisive rung: F4. Severity (scanner): High. See evidence file CVE-2026-58015__glib2.0@deb-trixie.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-58015",
+      "remediations": [
+        {
+          "category": "none_available",
+          "details": "No fixed version published upstream/by the distro as of this triage's DB snapshot. Monitor for a fix.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-58016 in glib2.0",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: glib2.0. Verdict: affected (remediation: bump to fixed version (not yet released)). Decisive rung: F4. Severity (scanner): Critical. See evidence file CVE-2026-58016__glib2.0@deb-trixie.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-58016",
+      "remediations": [
+        {
+          "category": "none_available",
+          "details": "No fixed version published upstream/by the distro as of this triage's DB snapshot. Monitor for a fix.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-4046 in glibc",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: glibc. Verdict: affected (remediation: exact fixed version). Decisive rung: F2. Severity (scanner): High. See evidence file CVE-2026-4046__glibc@deb-trixie.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-4046",
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "Upgrade glibc to 2.41-12+deb13u3 or later.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-4437 in glibc",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: glibc. Verdict: affected (remediation: exact fixed version). Decisive rung: F2. Severity (scanner): High. See evidence file CVE-2026-4437__glibc@deb-trixie.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-4437",
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "Upgrade glibc to 2.41-12+deb13u3 or later.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-5435 in glibc",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: glibc. Verdict: affected (remediation: bump to fixed version (not yet released)). Decisive rung: F4. Severity (scanner): High. See evidence file CVE-2026-5435__glibc@deb-trixie.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-5435",
+      "remediations": [
+        {
+          "category": "none_available",
+          "details": "No fixed version published upstream/by the distro as of this triage's DB snapshot. Monitor for a fix.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-5450 in glibc",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: glibc. Verdict: affected (remediation: bump to fixed version (not yet released)). Decisive rung: F4. Severity (scanner): Critical. See evidence file CVE-2026-5450__glibc@deb-trixie.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-5450",
+      "remediations": [
+        {
+          "category": "none_available",
+          "details": "No fixed version published upstream/by the distro as of this triage's DB snapshot. Monitor for a fix.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-5928 in glibc",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: glibc. Verdict: affected (remediation: bump to fixed version (not yet released)). Decisive rung: F4. Severity (scanner): High. See evidence file CVE-2026-5928__glibc@deb-trixie.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-5928",
+      "remediations": [
+        {
+          "category": "none_available",
+          "details": "No fixed version published upstream/by the distro as of this triage's DB snapshot. Monitor for a fix.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-24882 in gnupg2",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: gnupg2. Verdict: affected (remediation: bump to fixed version (not yet released)). Decisive rung: F4. Severity (scanner): High. See evidence file CVE-2026-24882__gnupg2@deb-trixie.md for the full rung-by-rung analysis."
+        },
+        {
+          "category": "other",
+          "title": "Priority remediation",
+          "text": "Flagged priority: this component sits on paperless-ngx's document/input-consumption trust boundary in the analyzed deployment's default configuration \u2014 see the evidence file's F6 section for the specific reachable code path."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-24882",
+      "remediations": [
+        {
+          "category": "none_available",
+          "details": "No fixed version published upstream/by the distro as of this triage's DB snapshot. Monitor for a fix.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-33845 in gnutls28",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: gnutls28. Verdict: affected (remediation: exact fixed version). Decisive rung: F2. Severity (scanner): Critical. See evidence file CVE-2026-33845__gnutls28@deb-trixie.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-33845",
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "Upgrade gnutls28 to 3.8.9-3+deb13u4 or later.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-33846 in gnutls28",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: gnutls28. Verdict: affected (remediation: exact fixed version). Decisive rung: F2. Severity (scanner): High. See evidence file CVE-2026-33846__gnutls28@deb-trixie.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-33846",
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "Upgrade gnutls28 to 3.8.9-3+deb13u4 or later.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-3833 in gnutls28",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: gnutls28. Verdict: affected (remediation: exact fixed version). Decisive rung: F2. Severity (scanner): High. See evidence file CVE-2026-3833__gnutls28@deb-trixie.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-3833",
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "Upgrade gnutls28 to 3.8.9-3+deb13u4 or later.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-42009 in gnutls28",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: gnutls28. Verdict: affected (remediation: exact fixed version). Decisive rung: F2. Severity (scanner): High. See evidence file CVE-2026-42009__gnutls28@deb-trixie.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-42009",
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "Upgrade gnutls28 to 3.8.9-3+deb13u4 or later.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-42010 in gnutls28",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: gnutls28. Verdict: affected (remediation: exact fixed version). Decisive rung: F2. Severity (scanner): Critical. See evidence file CVE-2026-42010__gnutls28@deb-trixie.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-42010",
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "Upgrade gnutls28 to 3.8.9-3+deb13u4 or later.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-42011 in gnutls28",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: gnutls28. Verdict: affected (remediation: exact fixed version). Decisive rung: F2. Severity (scanner): High. See evidence file CVE-2026-42011__gnutls28@deb-trixie.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-42011",
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "Upgrade gnutls28 to 3.8.9-3+deb13u4 or later.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-42012 in gnutls28",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: gnutls28. Verdict: affected (remediation: exact fixed version). Decisive rung: F2. Severity (scanner): High. See evidence file CVE-2026-42012__gnutls28@deb-trixie.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-42012",
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "Upgrade gnutls28 to 3.8.9-3+deb13u4 or later.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-42013 in gnutls28",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: gnutls28. Verdict: affected (remediation: exact fixed version). Decisive rung: F2. Severity (scanner): High. See evidence file CVE-2026-42013__gnutls28@deb-trixie.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-42013",
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "Upgrade gnutls28 to 3.8.9-3+deb13u4 or later.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-5260 in gnutls28",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: gnutls28. Verdict: affected (remediation: exact fixed version). Decisive rung: F2. Severity (scanner): High. See evidence file CVE-2026-5260__gnutls28@deb-trixie.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-5260",
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "Upgrade gnutls28 to 3.8.9-3+deb13u4 or later.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-50593 in graphite2",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: graphite2. Verdict: affected (remediation: exact fixed version). Decisive rung: F2. Severity (scanner): High. See evidence file CVE-2026-50593__graphite2@deb-trixie.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-50593",
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "Upgrade graphite2 to 1.3.14-2+deb13u1 or later.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-41992 in gzip",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: gzip. Verdict: affected (remediation: bump to fixed version (not yet released)). Decisive rung: F4. Severity (scanner): High. See evidence file CVE-2026-41992__gzip@deb-trixie.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-41992",
+      "remediations": [
+        {
+          "category": "none_available",
+          "details": "No fixed version published upstream/by the distro as of this triage's DB snapshot. Monitor for a fix.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-32636 in imagemagick",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: imagemagick. Verdict: affected (remediation: exact fixed version). Decisive rung: F2. Severity (scanner): High. See evidence file CVE-2026-32636__imagemagick@deb-trixie.md for the full rung-by-rung analysis."
+        },
+        {
+          "category": "other",
+          "title": "Priority remediation",
+          "text": "Flagged priority: this component sits on paperless-ngx's document/input-consumption trust boundary in the analyzed deployment's default configuration \u2014 see the evidence file's F6 section for the specific reachable code path."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-32636",
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "Upgrade imagemagick to 8:7.1.1.43+dfsg1-1+deb13u8 or later.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-33900 in imagemagick",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: imagemagick. Verdict: affected (remediation: exact fixed version). Decisive rung: F2. Severity (scanner): High. See evidence file CVE-2026-33900__imagemagick@deb-trixie.md for the full rung-by-rung analysis."
+        },
+        {
+          "category": "other",
+          "title": "Priority remediation",
+          "text": "Flagged priority: this component sits on paperless-ngx's document/input-consumption trust boundary in the analyzed deployment's default configuration \u2014 see the evidence file's F6 section for the specific reachable code path."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-33900",
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "Upgrade imagemagick to 8:7.1.1.43+dfsg1-1+deb13u8 or later.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-33901 in imagemagick",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: imagemagick. Verdict: affected (remediation: exact fixed version). Decisive rung: F2. Severity (scanner): High. See evidence file CVE-2026-33901__imagemagick@deb-trixie.md for the full rung-by-rung analysis."
+        },
+        {
+          "category": "other",
+          "title": "Priority remediation",
+          "text": "Flagged priority: this component sits on paperless-ngx's document/input-consumption trust boundary in the analyzed deployment's default configuration \u2014 see the evidence file's F6 section for the specific reachable code path."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-33901",
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "Upgrade imagemagick to 8:7.1.1.43+dfsg1-1+deb13u8 or later.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-33905 in imagemagick",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: imagemagick. Verdict: affected (remediation: exact fixed version). Decisive rung: F2. Severity (scanner): High. See evidence file CVE-2026-33905__imagemagick@deb-trixie.md for the full rung-by-rung analysis."
+        },
+        {
+          "category": "other",
+          "title": "Priority remediation",
+          "text": "Flagged priority: this component sits on paperless-ngx's document/input-consumption trust boundary in the analyzed deployment's default configuration \u2014 see the evidence file's F6 section for the specific reachable code path."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-33905",
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "Upgrade imagemagick to 8:7.1.1.43+dfsg1-1+deb13u8 or later.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-33908 in imagemagick",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: imagemagick. Verdict: affected (remediation: exact fixed version). Decisive rung: F2. Severity (scanner): High. See evidence file CVE-2026-33908__imagemagick@deb-trixie.md for the full rung-by-rung analysis."
+        },
+        {
+          "category": "other",
+          "title": "Priority remediation",
+          "text": "Flagged priority: this component sits on paperless-ngx's document/input-consumption trust boundary in the analyzed deployment's default configuration \u2014 see the evidence file's F6 section for the specific reachable code path."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-33908",
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "Upgrade imagemagick to 8:7.1.1.43+dfsg1-1+deb13u8 or later.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-45031 in imagemagick",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: imagemagick. Verdict: affected (remediation: exact fixed version). Decisive rung: F2. Severity (scanner): High. See evidence file CVE-2026-45031__imagemagick@deb-trixie.md for the full rung-by-rung analysis."
+        },
+        {
+          "category": "other",
+          "title": "Priority remediation",
+          "text": "Flagged priority: this component sits on paperless-ngx's document/input-consumption trust boundary in the analyzed deployment's default configuration \u2014 see the evidence file's F6 section for the specific reachable code path."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-45031",
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "Upgrade imagemagick to 8:7.1.1.43+dfsg1-1+deb13u9 or later.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-45359 in imagemagick",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: imagemagick. Verdict: affected (remediation: exact fixed version). Decisive rung: F2. Severity (scanner): High. See evidence file CVE-2026-45359__imagemagick@deb-trixie.md for the full rung-by-rung analysis."
+        },
+        {
+          "category": "other",
+          "title": "Priority remediation",
+          "text": "Flagged priority: this component sits on paperless-ngx's document/input-consumption trust boundary in the analyzed deployment's default configuration \u2014 see the evidence file's F6 section for the specific reachable code path."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-45359",
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "Upgrade imagemagick to 8:7.1.1.43+dfsg1-1+deb13u9 or later.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-45664 in imagemagick",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: imagemagick. Verdict: affected (remediation: exact fixed version). Decisive rung: F2. Severity (scanner): High. See evidence file CVE-2026-45664__imagemagick@deb-trixie.md for the full rung-by-rung analysis."
+        },
+        {
+          "category": "other",
+          "title": "Priority remediation",
+          "text": "Flagged priority: this component sits on paperless-ngx's document/input-consumption trust boundary in the analyzed deployment's default configuration \u2014 see the evidence file's F6 section for the specific reachable code path."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-45664",
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "Upgrade imagemagick to 8:7.1.1.43+dfsg1-1+deb13u9 or later.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-46520 in imagemagick",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: imagemagick. Verdict: affected (remediation: exact fixed version). Decisive rung: F2. Severity (scanner): High. See evidence file CVE-2026-46520__imagemagick@deb-trixie.md for the full rung-by-rung analysis."
+        },
+        {
+          "category": "other",
+          "title": "Priority remediation",
+          "text": "Flagged priority: this component sits on paperless-ngx's document/input-consumption trust boundary in the analyzed deployment's default configuration \u2014 see the evidence file's F6 section for the specific reachable code path."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-46520",
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "Upgrade imagemagick to 8:7.1.1.43+dfsg1-1+deb13u9 or later.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-46522 in imagemagick",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: imagemagick. Verdict: affected (remediation: exact fixed version). Decisive rung: F2. Severity (scanner): High. See evidence file CVE-2026-46522__imagemagick@deb-trixie.md for the full rung-by-rung analysis."
+        },
+        {
+          "category": "other",
+          "title": "Priority remediation",
+          "text": "Flagged priority: this component sits on paperless-ngx's document/input-consumption trust boundary in the analyzed deployment's default configuration \u2014 see the evidence file's F6 section for the specific reachable code path."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-46522",
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "Upgrade imagemagick to 8:7.1.1.43+dfsg1-1+deb13u9 or later.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-46523 in imagemagick",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: imagemagick. Verdict: affected (remediation: exact fixed version). Decisive rung: F2. Severity (scanner): High. See evidence file CVE-2026-46523__imagemagick@deb-trixie.md for the full rung-by-rung analysis."
+        },
+        {
+          "category": "other",
+          "title": "Priority remediation",
+          "text": "Flagged priority: this component sits on paperless-ngx's document/input-consumption trust boundary in the analyzed deployment's default configuration \u2014 see the evidence file's F6 section for the specific reachable code path."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-46523",
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "Upgrade imagemagick to 8:7.1.1.43+dfsg1-1+deb13u9 or later.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-49218 in imagemagick",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: imagemagick. Verdict: affected (remediation: exact fixed version). Decisive rung: F2. Severity (scanner): High. See evidence file CVE-2026-49218__imagemagick@deb-trixie.md for the full rung-by-rung analysis."
+        },
+        {
+          "category": "other",
+          "title": "Priority remediation",
+          "text": "Flagged priority: this component sits on paperless-ngx's document/input-consumption trust boundary in the analyzed deployment's default configuration \u2014 see the evidence file's F6 section for the specific reachable code path."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-49218",
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "Upgrade imagemagick to 8:7.1.1.43+dfsg1-1+deb13u10 or later.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-53460 in imagemagick",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: imagemagick. Verdict: affected (remediation: exact fixed version). Decisive rung: F2. Severity (scanner): High. See evidence file CVE-2026-53460__imagemagick@deb-trixie.md for the full rung-by-rung analysis."
+        },
+        {
+          "category": "other",
+          "title": "Priority remediation",
+          "text": "Flagged priority: this component sits on paperless-ngx's document/input-consumption trust boundary in the analyzed deployment's default configuration \u2014 see the evidence file's F6 section for the specific reachable code path."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-53460",
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "Upgrade imagemagick to 8:7.1.1.43+dfsg1-1+deb13u10 or later.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-53461 in imagemagick",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: imagemagick. Verdict: affected (remediation: exact fixed version). Decisive rung: F2. Severity (scanner): High. See evidence file CVE-2026-53461__imagemagick@deb-trixie.md for the full rung-by-rung analysis."
+        },
+        {
+          "category": "other",
+          "title": "Priority remediation",
+          "text": "Flagged priority: this component sits on paperless-ngx's document/input-consumption trust boundary in the analyzed deployment's default configuration \u2014 see the evidence file's F6 section for the specific reachable code path."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-53461",
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "Upgrade imagemagick to 8:7.1.1.43+dfsg1-1+deb13u10 or later.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-56361 in imagemagick",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: imagemagick. Verdict: affected (remediation: exact fixed version). Decisive rung: F2. Severity (scanner): High. See evidence file CVE-2026-56361__imagemagick@deb-trixie.md for the full rung-by-rung analysis."
+        },
+        {
+          "category": "other",
+          "title": "Priority remediation",
+          "text": "Flagged priority: this component sits on paperless-ngx's document/input-consumption trust boundary in the analyzed deployment's default configuration \u2014 see the evidence file's F6 section for the specific reachable code path."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-56361",
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "Upgrade imagemagick to 8:7.1.1.43+dfsg1-1+deb13u11 or later.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-56367 in imagemagick",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: imagemagick. Verdict: affected (remediation: exact fixed version). Decisive rung: F2. Severity (scanner): Critical. See evidence file CVE-2026-56367__imagemagick@deb-trixie.md for the full rung-by-rung analysis."
+        },
+        {
+          "category": "other",
+          "title": "Priority remediation",
+          "text": "Flagged priority: this component sits on paperless-ngx's document/input-consumption trust boundary in the analyzed deployment's default configuration \u2014 see the evidence file's F6 section for the specific reachable code path."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-56367",
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "Upgrade imagemagick to 8:7.1.1.43+dfsg1-1+deb13u11 or later.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-56368 in imagemagick",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: imagemagick. Verdict: affected (remediation: exact fixed version). Decisive rung: F2. Severity (scanner): High. See evidence file CVE-2026-56368__imagemagick@deb-trixie.md for the full rung-by-rung analysis."
+        },
+        {
+          "category": "other",
+          "title": "Priority remediation",
+          "text": "Flagged priority: this component sits on paperless-ngx's document/input-consumption trust boundary in the analyzed deployment's default configuration \u2014 see the evidence file's F6 section for the specific reachable code path."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-56368",
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "Upgrade imagemagick to 8:7.1.1.43+dfsg1-1+deb13u11 or later.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-56370 in imagemagick",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: imagemagick. Verdict: affected (remediation: exact fixed version). Decisive rung: F2. Severity (scanner): High. See evidence file CVE-2026-56370__imagemagick@deb-trixie.md for the full rung-by-rung analysis."
+        },
+        {
+          "category": "other",
+          "title": "Priority remediation",
+          "text": "Flagged priority: this component sits on paperless-ngx's document/input-consumption trust boundary in the analyzed deployment's default configuration \u2014 see the evidence file's F6 section for the specific reachable code path."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-56370",
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "Upgrade imagemagick to 8:7.1.1.43+dfsg1-1+deb13u11 or later.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-56378 in imagemagick",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: imagemagick. Verdict: affected (remediation: exact fixed version). Decisive rung: F2. Severity (scanner): High. See evidence file CVE-2026-56378__imagemagick@deb-trixie.md for the full rung-by-rung analysis."
+        },
+        {
+          "category": "other",
+          "title": "Priority remediation",
+          "text": "Flagged priority: this component sits on paperless-ngx's document/input-consumption trust boundary in the analyzed deployment's default configuration \u2014 see the evidence file's F6 section for the specific reachable code path."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-56378",
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "Upgrade imagemagick to 8:7.1.1.43+dfsg1-1+deb13u11 or later.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-56379 in imagemagick",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: imagemagick. Verdict: affected (remediation: exact fixed version). Decisive rung: F2. Severity (scanner): High. See evidence file CVE-2026-56379__imagemagick@deb-trixie.md for the full rung-by-rung analysis."
+        },
+        {
+          "category": "other",
+          "title": "Priority remediation",
+          "text": "Flagged priority: this component sits on paperless-ngx's document/input-consumption trust boundary in the analyzed deployment's default configuration \u2014 see the evidence file's F6 section for the specific reachable code path."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-56379",
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "Upgrade imagemagick to 8:7.1.1.43+dfsg1-1+deb13u8 or later.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2025-70103 in jpeg-xl",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: jpeg-xl. Verdict: affected (remediation: exact fixed version). Decisive rung: F2. Severity (scanner): High. See evidence file CVE-2025-70103__jpeg-xl@deb-trixie.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2025-70103",
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "Upgrade jpeg-xl to 0.11.2-0.1~deb13u2 or later.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-1837 in jpeg-xl",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: jpeg-xl. Verdict: affected (remediation: exact fixed version). Decisive rung: F2. Severity (scanner): High. See evidence file CVE-2026-1837__jpeg-xl@deb-trixie.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-1837",
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "Upgrade jpeg-xl to 0.11.2-0.1~deb13u1 or later.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-41254 in lcms2",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: lcms2. Verdict: affected (remediation: exact fixed version). Decisive rung: F2. Severity (scanner): High. See evidence file CVE-2026-41254__lcms2@deb-trixie.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-41254",
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "Upgrade lcms2 to 2.16-2+deb13u2 or later.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-14164 in libarchive",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: libarchive. Verdict: affected (remediation: bump to fixed version (not yet released)). Decisive rung: F4. Severity (scanner): High. See evidence file CVE-2026-14164__libarchive@deb-trixie.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-14164",
+      "remediations": [
+        {
+          "category": "none_available",
+          "details": "No fixed version published upstream/by the distro as of this triage's DB snapshot. Monitor for a fix.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-4111 in libarchive",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: libarchive. Verdict: affected (remediation: exact fixed version). Decisive rung: F2. Severity (scanner): High. See evidence file CVE-2026-4111__libarchive@deb-trixie.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-4111",
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "Upgrade libarchive to 3.7.4-4+deb13u1 or later.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-4424 in libarchive",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: libarchive. Verdict: affected (remediation: exact fixed version). Decisive rung: F2. Severity (scanner): High. See evidence file CVE-2026-4424__libarchive@deb-trixie.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-4424",
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "Upgrade libarchive to 3.7.4-4+deb13u1 or later.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-5121 in libarchive",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: libarchive. Verdict: affected (remediation: exact fixed version). Decisive rung: F2. Severity (scanner): Critical. See evidence file CVE-2026-5121__libarchive@deb-trixie.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-5121",
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "Upgrade libarchive to 3.7.4-4+deb13u1 or later.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-4878 in libcap2",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: libcap2. Verdict: affected (remediation: exact fixed version). Decisive rung: F2. Severity (scanner): High. See evidence file CVE-2026-4878__libcap2@deb-trixie.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-4878",
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "Upgrade libcap2 to 1:2.75-10+deb13u1 or later.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-11527 in libconfig-inifiles-perl",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: libconfig-inifiles-perl. Verdict: affected (remediation: exact fixed version). Decisive rung: F2. Severity (scanner): High. See evidence file CVE-2026-11527__libconfig-inifiles-perl@deb-trixie.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-11527",
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "Upgrade libconfig-inifiles-perl to 3.000003-3+deb13u1 or later.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-33164 in libde265",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: libde265. Verdict: affected (remediation: bump to fixed version (not yet released)). Decisive rung: F4. Severity (scanner): High. See evidence file CVE-2026-33164__libde265@deb-trixie.md for the full rung-by-rung analysis."
+        },
+        {
+          "category": "other",
+          "title": "Priority remediation",
+          "text": "Flagged priority: this component sits on paperless-ngx's document/input-consumption trust boundary in the analyzed deployment's default configuration \u2014 see the evidence file's F6 section for the specific reachable code path."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-33164",
+      "remediations": [
+        {
+          "category": "none_available",
+          "details": "No fixed version published upstream/by the distro as of this triage's DB snapshot. Monitor for a fix.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-49295 in libde265",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: libde265. Verdict: affected (remediation: bump to fixed version (not yet released)). Decisive rung: F4. Severity (scanner): High. See evidence file CVE-2026-49295__libde265@deb-trixie.md for the full rung-by-rung analysis."
+        },
+        {
+          "category": "other",
+          "title": "Priority remediation",
+          "text": "Flagged priority: this component sits on paperless-ngx's document/input-consumption trust boundary in the analyzed deployment's default configuration \u2014 see the evidence file's F6 section for the specific reachable code path."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-49295",
+      "remediations": [
+        {
+          "category": "none_available",
+          "details": "No fixed version published upstream/by the distro as of this triage's DB snapshot. Monitor for a fix.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-49346 in libde265",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: libde265. Verdict: affected (remediation: bump to fixed version (not yet released)). Decisive rung: F4. Severity (scanner): High. See evidence file CVE-2026-49346__libde265@deb-trixie.md for the full rung-by-rung analysis."
+        },
+        {
+          "category": "other",
+          "title": "Priority remediation",
+          "text": "Flagged priority: this component sits on paperless-ngx's document/input-consumption trust boundary in the analyzed deployment's default configuration \u2014 see the evidence file's F6 section for the specific reachable code path."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-49346",
+      "remediations": [
+        {
+          "category": "none_available",
+          "details": "No fixed version published upstream/by the distro as of this triage's DB snapshot. Monitor for a fix.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2025-68431 in libheif",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: libheif. Verdict: affected (remediation: bump to fixed version (not yet released)). Decisive rung: F4. Severity (scanner): High. See evidence file CVE-2025-68431__libheif@deb-trixie.md for the full rung-by-rung analysis."
+        },
+        {
+          "category": "other",
+          "title": "Priority remediation",
+          "text": "Flagged priority: this component sits on paperless-ngx's document/input-consumption trust boundary in the analyzed deployment's default configuration \u2014 see the evidence file's F6 section for the specific reachable code path."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2025-68431",
+      "remediations": [
+        {
+          "category": "none_available",
+          "details": "No fixed version published upstream/by the distro as of this triage's DB snapshot. Monitor for a fix.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-32740 in libheif",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: libheif. Verdict: affected (remediation: bump to fixed version (not yet released)). Decisive rung: F4. Severity (scanner): High. See evidence file CVE-2026-32740__libheif@deb-trixie.md for the full rung-by-rung analysis."
+        },
+        {
+          "category": "other",
+          "title": "Priority remediation",
+          "text": "Flagged priority: this component sits on paperless-ngx's document/input-consumption trust boundary in the analyzed deployment's default configuration \u2014 see the evidence file's F6 section for the specific reachable code path."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-32740",
+      "remediations": [
+        {
+          "category": "none_available",
+          "details": "No fixed version published upstream/by the distro as of this triage's DB snapshot. Monitor for a fix.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-32741 in libheif",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: libheif. Verdict: affected (remediation: bump to fixed version (not yet released)). Decisive rung: F4. Severity (scanner): High. See evidence file CVE-2026-32741__libheif@deb-trixie.md for the full rung-by-rung analysis."
+        },
+        {
+          "category": "other",
+          "title": "Priority remediation",
+          "text": "Flagged priority: this component sits on paperless-ngx's document/input-consumption trust boundary in the analyzed deployment's default configuration \u2014 see the evidence file's F6 section for the specific reachable code path."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-32741",
+      "remediations": [
+        {
+          "category": "none_available",
+          "details": "No fixed version published upstream/by the distro as of this triage's DB snapshot. Monitor for a fix.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-32882 in libheif",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: libheif. Verdict: affected (remediation: bump to fixed version (not yet released)). Decisive rung: F4. Severity (scanner): High. See evidence file CVE-2026-32882__libheif@deb-trixie.md for the full rung-by-rung analysis."
+        },
+        {
+          "category": "other",
+          "title": "Priority remediation",
+          "text": "Flagged priority: this component sits on paperless-ngx's document/input-consumption trust boundary in the analyzed deployment's default configuration \u2014 see the evidence file's F6 section for the specific reachable code path."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-32882",
+      "remediations": [
+        {
+          "category": "none_available",
+          "details": "No fixed version published upstream/by the distro as of this triage's DB snapshot. Monitor for a fix.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-41071 in libheif",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: libheif. Verdict: affected (remediation: bump to fixed version (not yet released)). Decisive rung: F4. Severity (scanner): High. See evidence file CVE-2026-41071__libheif@deb-trixie.md for the full rung-by-rung analysis."
+        },
+        {
+          "category": "other",
+          "title": "Priority remediation",
+          "text": "Flagged priority: this component sits on paperless-ngx's document/input-consumption trust boundary in the analyzed deployment's default configuration \u2014 see the evidence file's F6 section for the specific reachable code path."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-41071",
+      "remediations": [
+        {
+          "category": "none_available",
+          "details": "No fixed version published upstream/by the distro as of this triage's DB snapshot. Monitor for a fix.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-20884 in libraw",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: libraw. Verdict: affected (remediation: bump to fixed version (not yet released)). Decisive rung: F4. Severity (scanner): Critical. See evidence file CVE-2026-20884__libraw@deb-trixie.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-20884",
+      "remediations": [
+        {
+          "category": "none_available",
+          "details": "No fixed version published upstream/by the distro as of this triage's DB snapshot. Monitor for a fix.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-20889 in libraw",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: libraw. Verdict: affected (remediation: bump to fixed version (not yet released)). Decisive rung: F4. Severity (scanner): Critical. See evidence file CVE-2026-20889__libraw@deb-trixie.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-20889",
+      "remediations": [
+        {
+          "category": "none_available",
+          "details": "No fixed version published upstream/by the distro as of this triage's DB snapshot. Monitor for a fix.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-21413 in libraw",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: libraw. Verdict: affected (remediation: bump to fixed version (not yet released)). Decisive rung: F4. Severity (scanner): Critical. See evidence file CVE-2026-21413__libraw@deb-trixie.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-21413",
+      "remediations": [
+        {
+          "category": "none_available",
+          "details": "No fixed version published upstream/by the distro as of this triage's DB snapshot. Monitor for a fix.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-24450 in libraw",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: libraw. Verdict: affected (remediation: bump to fixed version (not yet released)). Decisive rung: F4. Severity (scanner): Critical. See evidence file CVE-2026-24450__libraw@deb-trixie.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-24450",
+      "remediations": [
+        {
+          "category": "none_available",
+          "details": "No fixed version published upstream/by the distro as of this triage's DB snapshot. Monitor for a fix.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-24660 in libraw",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: libraw. Verdict: affected (remediation: bump to fixed version (not yet released)). Decisive rung: F4. Severity (scanner): High. See evidence file CVE-2026-24660__libraw@deb-trixie.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-24660",
+      "remediations": [
+        {
+          "category": "none_available",
+          "details": "No fixed version published upstream/by the distro as of this triage's DB snapshot. Monitor for a fix.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-55199 in libssh2",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: libssh2. Verdict: affected (remediation: exact fixed version). Decisive rung: F2. Severity (scanner): High. See evidence file CVE-2026-55199__libssh2@deb-trixie.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-55199",
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "Upgrade libssh2 to 1.11.1-1+deb13u1 or later.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-55200 in libssh2",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: libssh2. Verdict: affected (remediation: exact fixed version). Decisive rung: F2. Severity (scanner): High. See evidence file CVE-2026-55200__libssh2@deb-trixie.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-55200",
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "Upgrade libssh2 to 1.11.1-1+deb13u1 or later.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-7598 in libssh2",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: libssh2. Verdict: affected (remediation: exact fixed version). Decisive rung: F2. Severity (scanner): High. See evidence file CVE-2026-7598__libssh2@deb-trixie.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-7598",
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "Upgrade libssh2 to 1.11.1-1+deb13u1 or later.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-0966 in libssh",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: libssh. Verdict: affected (remediation: exact fixed version). Decisive rung: F2. Severity (scanner): High. See evidence file CVE-2026-0966__libssh@deb-trixie.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-0966",
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "Upgrade libssh to 0.11.5-0+deb13u1 or later.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-3731 in libssh",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: libssh. Verdict: affected (remediation: exact fixed version). Decisive rung: F2. Severity (scanner): High. See evidence file CVE-2026-3731__libssh@deb-trixie.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-3731",
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "Upgrade libssh to 0.11.5-0+deb13u1 or later.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2025-13151 in libtasn1-6",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: libtasn1-6. Verdict: affected (remediation: exact fixed version). Decisive rung: F2. Severity (scanner): High. See evidence file CVE-2025-13151__libtasn1-6@deb-trixie.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2025-13151",
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "Upgrade libtasn1-6 to 4.20.0-2+deb13u1 or later.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-5673 in libtheora",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: libtheora. Verdict: affected (remediation: bump to fixed version (not yet released)). Decisive rung: F4. Severity (scanner): High. See evidence file CVE-2026-5673__libtheora@deb-trixie.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-5673",
+      "remediations": [
+        {
+          "category": "none_available",
+          "details": "No fixed version published upstream/by the distro as of this triage's DB snapshot. Monitor for a fix.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-6653 in libxml2",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: libxml2. Verdict: affected (remediation: bump to fixed version (not yet released)). Decisive rung: F4. Severity (scanner): High. See evidence file CVE-2026-6653__libxml2@deb-trixie.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-6653",
+      "remediations": [
+        {
+          "category": "none_available",
+          "details": "No fixed version published upstream/by the distro as of this triage's DB snapshot. Monitor for a fix.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-44168 in mariadb",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: mariadb. Verdict: affected (remediation: bump to fixed version (not yet released)). Decisive rung: F4. Severity (scanner): High. See evidence file CVE-2026-44168__mariadb@deb-trixie.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-44168",
+      "remediations": [
+        {
+          "category": "none_available",
+          "details": "No fixed version published upstream/by the distro as of this triage's DB snapshot. Monitor for a fix.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-44171 in mariadb",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: mariadb. Verdict: affected (remediation: bump to fixed version (not yet released)). Decisive rung: F4. Severity (scanner): High. See evidence file CVE-2026-44171__mariadb@deb-trixie.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-44171",
+      "remediations": [
+        {
+          "category": "none_available",
+          "details": "No fixed version published upstream/by the distro as of this triage's DB snapshot. Monitor for a fix.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-44172 in mariadb",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: mariadb. Verdict: affected (remediation: bump to fixed version (not yet released)). Decisive rung: F4. Severity (scanner): Critical. See evidence file CVE-2026-44172__mariadb@deb-trixie.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-44172",
+      "remediations": [
+        {
+          "category": "none_available",
+          "details": "No fixed version published upstream/by the distro as of this triage's DB snapshot. Monitor for a fix.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-48163 in mariadb",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: mariadb. Verdict: affected (remediation: bump to fixed version (not yet released)). Decisive rung: F4. Severity (scanner): High. See evidence file CVE-2026-48163__mariadb@deb-trixie.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-48163",
+      "remediations": [
+        {
+          "category": "none_available",
+          "details": "No fixed version published upstream/by the distro as of this triage's DB snapshot. Monitor for a fix.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-48165 in mariadb",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: mariadb. Verdict: affected (remediation: bump to fixed version (not yet released)). Decisive rung: F4. Severity (scanner): High. See evidence file CVE-2026-48165__mariadb@deb-trixie.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-48165",
+      "remediations": [
+        {
+          "category": "none_available",
+          "details": "No fixed version published upstream/by the distro as of this triage's DB snapshot. Monitor for a fix.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-49261 in mariadb",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: mariadb. Verdict: affected (remediation: bump to fixed version (not yet released)). Decisive rung: F4. Severity (scanner): Critical. See evidence file CVE-2026-49261__mariadb@deb-trixie.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-49261",
+      "remediations": [
+        {
+          "category": "none_available",
+          "details": "No fixed version published upstream/by the distro as of this triage's DB snapshot. Monitor for a fix.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-25835 in mbedtls",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: mbedtls. Verdict: affected (remediation: bump to fixed version (not yet released)). Decisive rung: F4. Severity (scanner): High. See evidence file CVE-2026-25835__mbedtls@deb-trixie.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-25835",
+      "remediations": [
+        {
+          "category": "none_available",
+          "details": "No fixed version published upstream/by the distro as of this triage's DB snapshot. Monitor for a fix.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-34872 in mbedtls",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: mbedtls. Verdict: affected (remediation: bump to fixed version (not yet released)). Decisive rung: F4. Severity (scanner): Critical. See evidence file CVE-2026-34872__mbedtls@deb-trixie.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-34872",
+      "remediations": [
+        {
+          "category": "none_available",
+          "details": "No fixed version published upstream/by the distro as of this triage's DB snapshot. Monitor for a fix.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-34873 in mbedtls",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: mbedtls. Verdict: affected (remediation: bump to fixed version (not yet released)). Decisive rung: F4. Severity (scanner): Critical. See evidence file CVE-2026-34873__mbedtls@deb-trixie.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-34873",
+      "remediations": [
+        {
+          "category": "none_available",
+          "details": "No fixed version published upstream/by the distro as of this triage's DB snapshot. Monitor for a fix.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-34874 in mbedtls",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: mbedtls. Verdict: affected (remediation: bump to fixed version (not yet released)). Decisive rung: F4. Severity (scanner): High. See evidence file CVE-2026-34874__mbedtls@deb-trixie.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-34874",
+      "remediations": [
+        {
+          "category": "none_available",
+          "details": "No fixed version published upstream/by the distro as of this triage's DB snapshot. Monitor for a fix.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-34875 in mbedtls",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: mbedtls. Verdict: affected (remediation: bump to fixed version (not yet released)). Decisive rung: F4. Severity (scanner): Critical. See evidence file CVE-2026-34875__mbedtls@deb-trixie.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-34875",
+      "remediations": [
+        {
+          "category": "none_available",
+          "details": "No fixed version published upstream/by the distro as of this triage's DB snapshot. Monitor for a fix.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-34876 in mbedtls",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: mbedtls. Verdict: affected (remediation: bump to fixed version (not yet released)). Decisive rung: F4. Severity (scanner): High. See evidence file CVE-2026-34876__mbedtls@deb-trixie.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-34876",
+      "remediations": [
+        {
+          "category": "none_available",
+          "details": "No fixed version published upstream/by the distro as of this triage's DB snapshot. Monitor for a fix.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2025-69720 in ncurses",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: ncurses. Verdict: affected (remediation: bump to fixed version (not yet released)). Decisive rung: F4. Severity (scanner): High. See evidence file CVE-2025-69720__ncurses@deb-trixie.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2025-69720",
+      "remediations": [
+        {
+          "category": "none_available",
+          "details": "No fixed version published upstream/by the distro as of this triage's DB snapshot. Monitor for a fix.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-27135 in nghttp2",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: nghttp2. Verdict: affected (remediation: exact fixed version). Decisive rung: F2. Severity (scanner): High. See evidence file CVE-2026-27135__nghttp2@deb-trixie.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-27135",
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "Upgrade nghttp2 to 1.64.0-1.1+deb13u1 or later.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-12318 in nss",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: nss. Verdict: affected (remediation: exact fixed version). Decisive rung: F2. Severity (scanner): High. See evidence file CVE-2026-12318__nss@deb-trixie.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-12318",
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "Upgrade nss to 2:3.110-1+deb13u3 or later.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-6766 in nss",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: nss. Verdict: affected (remediation: exact fixed version). Decisive rung: F2. Severity (scanner): High. See evidence file CVE-2026-6766__nss@deb-trixie.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-6766",
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "Upgrade nss to 2:3.110-1+deb13u2 or later.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-6772 in nss",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: nss. Verdict: affected (remediation: exact fixed version). Decisive rung: F2. Severity (scanner): High. See evidence file CVE-2026-6772__nss@deb-trixie.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-6772",
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "Upgrade nss to 2:3.110-1+deb13u2 or later.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-34180 in openssl",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: openssl. Verdict: affected (remediation: exact fixed version). Decisive rung: F2. Severity (scanner): High. See evidence file CVE-2026-34180__openssl@deb-trixie.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-34180",
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "Upgrade openssl to 3.5.6-1~deb13u2 or later.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-34181 in openssl",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: openssl. Verdict: affected (remediation: exact fixed version). Decisive rung: F2. Severity (scanner): High. See evidence file CVE-2026-34181__openssl@deb-trixie.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-34181",
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "Upgrade openssl to 3.5.6-1~deb13u2 or later.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-34182 in openssl",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: openssl. Verdict: affected (remediation: exact fixed version). Decisive rung: F2. Severity (scanner): Critical. See evidence file CVE-2026-34182__openssl@deb-trixie.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-34182",
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "Upgrade openssl to 3.5.6-1~deb13u2 or later.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-34183 in openssl",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: openssl. Verdict: affected (remediation: exact fixed version). Decisive rung: F2. Severity (scanner): High. See evidence file CVE-2026-34183__openssl@deb-trixie.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-34183",
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "Upgrade openssl to 3.5.6-1~deb13u2 or later.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-42764 in openssl",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: openssl. Verdict: affected (remediation: exact fixed version). Decisive rung: F2. Severity (scanner): High. See evidence file CVE-2026-42764__openssl@deb-trixie.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-42764",
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "Upgrade openssl to 3.5.6-1~deb13u2 or later.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-45445 in openssl",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: openssl. Verdict: affected (remediation: exact fixed version). Decisive rung: F2. Severity (scanner): High. See evidence file CVE-2026-45445__openssl@deb-trixie.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-45445",
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "Upgrade openssl to 3.5.6-1~deb13u2 or later.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-45447 in openssl",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: openssl. Verdict: affected (remediation: exact fixed version). Decisive rung: F2. Severity (scanner): High. See evidence file CVE-2026-45447__openssl@deb-trixie.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-45447",
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "Upgrade openssl to 3.5.6-1~deb13u2 or later.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-7383 in openssl",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: openssl. Verdict: affected (remediation: exact fixed version). Decisive rung: F2. Severity (scanner): High. See evidence file CVE-2026-7383__openssl@deb-trixie.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-7383",
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "Upgrade openssl to 3.5.6-1~deb13u2 or later.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-9076 in openssl",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: openssl. Verdict: affected (remediation: exact fixed version). Decisive rung: F2. Severity (scanner): High. See evidence file CVE-2026-9076__openssl@deb-trixie.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-9076",
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "Upgrade openssl to 3.5.6-1~deb13u2 or later.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-12087 in perl",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: perl. Verdict: affected (remediation: bump to fixed version (not yet released)). Decisive rung: F4. Severity (scanner): Critical. See evidence file CVE-2026-12087__perl@deb-trixie.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-12087",
+      "remediations": [
+        {
+          "category": "none_available",
+          "details": "No fixed version published upstream/by the distro as of this triage's DB snapshot. Monitor for a fix.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-42496 in perl",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: perl. Verdict: affected (remediation: bump to fixed version (not yet released)). Decisive rung: F4. Severity (scanner): Critical. See evidence file CVE-2026-42496__perl@deb-trixie.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-42496",
+      "remediations": [
+        {
+          "category": "none_available",
+          "details": "No fixed version published upstream/by the distro as of this triage's DB snapshot. Monitor for a fix.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-42497 in perl",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: perl. Verdict: affected (remediation: bump to fixed version (not yet released)). Decisive rung: F4. Severity (scanner): High. See evidence file CVE-2026-42497__perl@deb-trixie.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-42497",
+      "remediations": [
+        {
+          "category": "none_available",
+          "details": "No fixed version published upstream/by the distro as of this triage's DB snapshot. Monitor for a fix.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-48959 in perl",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: perl. Verdict: affected (remediation: bump to fixed version (not yet released)). Decisive rung: F4. Severity (scanner): High. See evidence file CVE-2026-48959__perl@deb-trixie.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-48959",
+      "remediations": [
+        {
+          "category": "none_available",
+          "details": "No fixed version published upstream/by the distro as of this triage's DB snapshot. Monitor for a fix.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-48961 in perl",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: perl. Verdict: affected (remediation: bump to fixed version (not yet released)). Decisive rung: F4. Severity (scanner): High. See evidence file CVE-2026-48961__perl@deb-trixie.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-48961",
+      "remediations": [
+        {
+          "category": "none_available",
+          "details": "No fixed version published upstream/by the distro as of this triage's DB snapshot. Monitor for a fix.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-48962 in perl",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: perl. Verdict: affected (remediation: bump to fixed version (not yet released)). Decisive rung: F4. Severity (scanner): High. See evidence file CVE-2026-48962__perl@deb-trixie.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-48962",
+      "remediations": [
+        {
+          "category": "none_available",
+          "details": "No fixed version published upstream/by the distro as of this triage's DB snapshot. Monitor for a fix.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-8376 in perl",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: perl. Verdict: not_affected (vulnerable_code_cannot_be_controlled_by_adversary). Decisive rung: F4. Severity (scanner): Critical. See evidence file CVE-2026-8376__perl@deb-trixie.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_not_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-8376",
+      "flags": [
+        {
+          "label": "vulnerable_code_cannot_be_controlled_by_adversary",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-9538 in perl",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: perl. Verdict: affected (remediation: bump to fixed version (not yet released)). Decisive rung: F4. Severity (scanner): High. See evidence file CVE-2026-9538__perl@deb-trixie.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-9538",
+      "remediations": [
+        {
+          "category": "none_available",
+          "details": "No fixed version published upstream/by the distro as of this triage's DB snapshot. Monitor for a fix.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-10118 in poppler",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: poppler. Verdict: affected (remediation: exact fixed version). Decisive rung: F2. Severity (scanner): High. See evidence file CVE-2026-10118__poppler@deb-trixie.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-10118",
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "Upgrade poppler to 25.03.0-5+deb13u3 or later.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-6473 in postgresql-17",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: postgresql-17. Verdict: affected (remediation: exact fixed version). Decisive rung: F2. Severity (scanner): High. See evidence file CVE-2026-6473__postgresql-17@deb-trixie.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-6473",
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "Upgrade postgresql-17 to 17.10-0+deb13u1 or later.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-6475 in postgresql-17",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: postgresql-17. Verdict: affected (remediation: exact fixed version). Decisive rung: F2. Severity (scanner): High. See evidence file CVE-2026-6475__postgresql-17@deb-trixie.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-6475",
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "Upgrade postgresql-17 to 17.10-0+deb13u1 or later.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-6476 in postgresql-17",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: postgresql-17. Verdict: affected (remediation: exact fixed version). Decisive rung: F2. Severity (scanner): High. See evidence file CVE-2026-6476__postgresql-17@deb-trixie.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-6476",
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "Upgrade postgresql-17 to 17.10-0+deb13u1 or later.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-6477 in postgresql-17",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: postgresql-17. Verdict: affected (remediation: exact fixed version). Decisive rung: F2. Severity (scanner): High. See evidence file CVE-2026-6477__postgresql-17@deb-trixie.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-6477",
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "Upgrade postgresql-17 to 17.10-0+deb13u1 or later.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-6478 in postgresql-17",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: postgresql-17. Verdict: affected (remediation: exact fixed version). Decisive rung: F2. Severity (scanner): High. See evidence file CVE-2026-6478__postgresql-17@deb-trixie.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-6478",
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "Upgrade postgresql-17 to 17.10-0+deb13u1 or later.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-6479 in postgresql-17",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: postgresql-17. Verdict: affected (remediation: exact fixed version). Decisive rung: F2. Severity (scanner): High. See evidence file CVE-2026-6479__postgresql-17@deb-trixie.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-6479",
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "Upgrade postgresql-17 to 17.10-0+deb13u1 or later.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-6637 in postgresql-17",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: postgresql-17. Verdict: affected (remediation: exact fixed version). Decisive rung: F2. Severity (scanner): High. See evidence file CVE-2026-6637__postgresql-17@deb-trixie.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-6637",
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "Upgrade postgresql-17 to 17.10-0+deb13u1 or later.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-6638 in postgresql-17",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: postgresql-17. Verdict: affected (remediation: exact fixed version). Decisive rung: F2. Severity (scanner): High. See evidence file CVE-2026-6638__postgresql-17@deb-trixie.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-6638",
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "Upgrade postgresql-17 to 17.10-0+deb13u1 or later.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-11822 in sqlite3",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: sqlite3. Verdict: affected (remediation: bump to fixed version (not yet released)). Decisive rung: F4. Severity (scanner): High. See evidence file CVE-2026-11822__sqlite3@deb-trixie.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-11822",
+      "remediations": [
+        {
+          "category": "none_available",
+          "details": "No fixed version published upstream/by the distro as of this triage's DB snapshot. Monitor for a fix.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-11824 in sqlite3",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: sqlite3. Verdict: affected (remediation: bump to fixed version (not yet released)). Decisive rung: F4. Severity (scanner): High. See evidence file CVE-2026-11824__sqlite3@deb-trixie.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-11824",
+      "remediations": [
+        {
+          "category": "none_available",
+          "details": "No fixed version published upstream/by the distro as of this triage's DB snapshot. Monitor for a fix.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-12912 in tiff",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: tiff. Verdict: affected (remediation: exact fixed version). Decisive rung: F2. Severity (scanner): High. See evidence file CVE-2026-12912__tiff@deb-trixie.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-12912",
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "Upgrade tiff to 4.7.0-3+deb13u3 or later.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "GHSA-2qfp-q593-8484 in brotli",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: brotli. Verdict: not_affected (vulnerable_code_not_in_execute_path). Decisive rung: F5. Severity (scanner): High. See evidence file GHSA-2qfp-q593-8484__brotli@python-site-packages.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_not_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "ids": [
+        {
+          "system_name": "GitHub Security Advisory",
+          "text": "GHSA-2qfp-q593-8484"
+        }
+      ],
+      "flags": [
+        {
+          "label": "vulnerable_code_not_in_execute_path",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "GHSA-2xpw-w6gg-jr37 in urllib3",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: urllib3. Verdict: affected (remediation: bump to fixed version). Decisive rung: F4. Severity (scanner): High. See evidence file GHSA-2xpw-w6gg-jr37__urllib3@python-site-packages.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "ids": [
+        {
+          "system_name": "GitHub Security Advisory",
+          "text": "GHSA-2xpw-w6gg-jr37"
+        }
+      ],
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "Upgrade urllib3 to 2.6.0 or later.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "GHSA-38jv-5279-wg99 in urllib3",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: urllib3. Verdict: affected (remediation: bump to fixed version). Decisive rung: F4. Severity (scanner): High. See evidence file GHSA-38jv-5279-wg99__urllib3@python-site-packages.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "ids": [
+        {
+          "system_name": "GitHub Security Advisory",
+          "text": "GHSA-38jv-5279-wg99"
+        }
+      ],
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "Upgrade urllib3 to 2.6.3 or later.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "GHSA-3x9g-8vmp-wqvf in tornado",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: tornado. Verdict: affected (remediation: bump to fixed version). Decisive rung: F4. Severity (scanner): High. See evidence file GHSA-3x9g-8vmp-wqvf__tornado@python-site-packages.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "ids": [
+        {
+          "system_name": "GitHub Security Advisory",
+          "text": "GHSA-3x9g-8vmp-wqvf"
+        }
+      ],
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "Upgrade tornado to 6.5.6 or later.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "GHSA-469j-vmhf-r6v7 in nltk",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: nltk. Verdict: not_affected (vulnerable_code_not_in_execute_path). Decisive rung: F5. Severity (scanner): High. See evidence file GHSA-469j-vmhf-r6v7__nltk@python-site-packages.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_not_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "ids": [
+        {
+          "system_name": "GitHub Security Advisory",
+          "text": "GHSA-469j-vmhf-r6v7"
+        }
+      ],
+      "flags": [
+        {
+          "label": "vulnerable_code_not_in_execute_path",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "GHSA-537c-gmf6-5ccf in cryptography",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: cryptography. Verdict: affected (remediation: bump to fixed version). Decisive rung: F4. Severity (scanner): High. See evidence file GHSA-537c-gmf6-5ccf__cryptography@python-site-packages.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "ids": [
+        {
+          "system_name": "GitHub Security Advisory",
+          "text": "GHSA-537c-gmf6-5ccf"
+        }
+      ],
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "Upgrade cryptography to 48.0.1 or later.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "GHSA-68j8-pq59-fqgm in nltk",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: nltk. Verdict: not_affected (vulnerable_code_not_in_execute_path). Decisive rung: F5. Severity (scanner): High. See evidence file GHSA-68j8-pq59-fqgm__nltk@python-site-packages.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_not_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "ids": [
+        {
+          "system_name": "GitHub Security Advisory",
+          "text": "GHSA-68j8-pq59-fqgm"
+        }
+      ],
+      "flags": [
+        {
+          "label": "vulnerable_code_not_in_execute_path",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "GHSA-6v7p-g79w-8964 in msgpack",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: msgpack. Verdict: affected (remediation: bump to fixed version). Decisive rung: F4. Severity (scanner): High. See evidence file GHSA-6v7p-g79w-8964__msgpack@python-site-packages.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "ids": [
+        {
+          "system_name": "GitHub Security Advisory",
+          "text": "GHSA-6v7p-g79w-8964"
+        }
+      ],
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "Upgrade msgpack to 1.2.1 or later.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "GHSA-752w-5fwx-jx9f in pyjwt",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: pyjwt. Verdict: affected (remediation: bump to fixed version). Decisive rung: F4. Severity (scanner): High. See evidence file GHSA-752w-5fwx-jx9f__pyjwt@python-site-packages.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "ids": [
+        {
+          "system_name": "GitHub Security Advisory",
+          "text": "GHSA-752w-5fwx-jx9f"
+        }
+      ],
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "Upgrade pyjwt to 2.12.0 or later.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "GHSA-7p94-766c-hgjp in nltk",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: nltk. Verdict: not_affected (vulnerable_code_not_in_execute_path). Decisive rung: F5. Severity (scanner): Critical. See evidence file GHSA-7p94-766c-hgjp__nltk@python-site-packages.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_not_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "ids": [
+        {
+          "system_name": "GitHub Security Advisory",
+          "text": "GHSA-7p94-766c-hgjp"
+        }
+      ],
+      "flags": [
+        {
+          "label": "vulnerable_code_not_in_execute_path",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "GHSA-8p8v-wh79-9r56 in django",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: django. Verdict: not_affected (vulnerable_code_cannot_be_controlled_by_adversary). Decisive rung: F4. Severity (scanner): High. See evidence file GHSA-8p8v-wh79-9r56__django@python-site-packages.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_not_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "ids": [
+        {
+          "system_name": "GitHub Security Advisory",
+          "text": "GHSA-8p8v-wh79-9r56"
+        }
+      ],
+      "flags": [
+        {
+          "label": "vulnerable_code_cannot_be_controlled_by_adversary",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "GHSA-933h-hp56-hf7m in django",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: django. Verdict: affected (remediation: bump to fixed version). Decisive rung: F4. Severity (scanner): High. See evidence file GHSA-933h-hp56-hf7m__django@python-site-packages.md for the full rung-by-rung analysis."
+        },
+        {
+          "category": "other",
+          "title": "Priority remediation",
+          "text": "Flagged priority: this component sits on paperless-ngx's document/input-consumption trust boundary in the analyzed deployment's default configuration \u2014 see the evidence file's F6 section for the specific reachable code path."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "ids": [
+        {
+          "system_name": "GitHub Security Advisory",
+          "text": "GHSA-933h-hp56-hf7m"
+        }
+      ],
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "Upgrade django to 5.2.13 or later.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "GHSA-cfh3-3jmp-rvhc in pillow",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: pillow. Verdict: affected (remediation: bump to fixed version). Decisive rung: F5. Severity (scanner): High. See evidence file GHSA-cfh3-3jmp-rvhc__pillow@python-site-packages.md for the full rung-by-rung analysis."
+        },
+        {
+          "category": "other",
+          "title": "Priority remediation",
+          "text": "Flagged priority: this component sits on paperless-ngx's document/input-consumption trust boundary in the analyzed deployment's default configuration \u2014 see the evidence file's F6 section for the specific reachable code path."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "ids": [
+        {
+          "system_name": "GitHub Security Advisory",
+          "text": "GHSA-cfh3-3jmp-rvhc"
+        }
+      ],
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "Upgrade pillow to 12.1.1 or later.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "GHSA-f83h-ghpp-7wcc in pdfminer-six",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: pdfminer-six. Verdict: affected (remediation: bump to fixed version). Decisive rung: F5. Severity (scanner): High. See evidence file GHSA-f83h-ghpp-7wcc__pdfminer-six@python-site-packages.md for the full rung-by-rung analysis."
+        },
+        {
+          "category": "other",
+          "title": "Priority remediation",
+          "text": "Flagged priority: this component sits on paperless-ngx's document/input-consumption trust boundary in the analyzed deployment's default configuration \u2014 see the evidence file's F6 section for the specific reachable code path."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "ids": [
+        {
+          "system_name": "GitHub Security Advisory",
+          "text": "GHSA-f83h-ghpp-7wcc"
+        }
+      ],
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "Upgrade pdfminer-six to 20251230 or later.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "GHSA-fqwm-6jpj-5wxc in tornado",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: tornado. Verdict: affected (remediation: bump to fixed version). Decisive rung: F4. Severity (scanner): High. See evidence file GHSA-fqwm-6jpj-5wxc__tornado@python-site-packages.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "ids": [
+        {
+          "system_name": "GitHub Security Advisory",
+          "text": "GHSA-fqwm-6jpj-5wxc"
+        }
+      ],
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "Upgrade tornado to 6.5.5 or later.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "GHSA-frmv-pr5f-9mcr in django",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: django. Verdict: not_affected (vulnerable_code_not_in_execute_path). Decisive rung: F5. Severity (scanner): Critical. See evidence file GHSA-frmv-pr5f-9mcr__django@python-site-packages.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_not_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "ids": [
+        {
+          "system_name": "GitHub Security Advisory",
+          "text": "GHSA-frmv-pr5f-9mcr"
+        }
+      ],
+      "flags": [
+        {
+          "label": "vulnerable_code_not_in_execute_path",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "GHSA-gm62-xv2j-4w53 in urllib3",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: urllib3. Verdict: affected (remediation: bump to fixed version). Decisive rung: F4. Severity (scanner): High. See evidence file GHSA-gm62-xv2j-4w53__urllib3@python-site-packages.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "ids": [
+        {
+          "system_name": "GitHub Security Advisory",
+          "text": "GHSA-gm62-xv2j-4w53"
+        }
+      ],
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "Upgrade urllib3 to 2.6.0 or later.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "GHSA-gvg8-93h5-g6qq in django",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: django. Verdict: not_affected (vulnerable_code_not_in_execute_path). Decisive rung: F5. Severity (scanner): High. See evidence file GHSA-gvg8-93h5-g6qq__django@python-site-packages.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_not_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "ids": [
+        {
+          "system_name": "GitHub Security Advisory",
+          "text": "GHSA-gvg8-93h5-g6qq"
+        }
+      ],
+      "flags": [
+        {
+          "label": "vulnerable_code_not_in_execute_path",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "GHSA-h8wq-7xc4-p3qx in nltk",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: nltk. Verdict: not_affected (vulnerable_code_not_in_execute_path). Decisive rung: F5. Severity (scanner): High. See evidence file GHSA-h8wq-7xc4-p3qx__nltk@python-site-packages.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_not_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "ids": [
+        {
+          "system_name": "GitHub Security Advisory",
+          "text": "GHSA-h8wq-7xc4-p3qx"
+        }
+      ],
+      "flags": [
+        {
+          "label": "vulnerable_code_not_in_execute_path",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "GHSA-jm6w-m3j8-898g in nltk",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: nltk. Verdict: not_affected (vulnerable_code_not_in_execute_path). Decisive rung: F5. Severity (scanner): High. See evidence file GHSA-jm6w-m3j8-898g__nltk@python-site-packages.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_not_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "ids": [
+        {
+          "system_name": "GitHub Security Advisory",
+          "text": "GHSA-jm6w-m3j8-898g"
+        }
+      ],
+      "flags": [
+        {
+          "label": "vulnerable_code_not_in_execute_path",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "GHSA-mgf9-4vpg-hj56 in tornado",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: tornado. Verdict: affected (remediation: bump to fixed version). Decisive rung: F4. Severity (scanner): High. See evidence file GHSA-mgf9-4vpg-hj56__tornado@python-site-packages.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "ids": [
+        {
+          "system_name": "GitHub Security Advisory",
+          "text": "GHSA-mgf9-4vpg-hj56"
+        }
+      ],
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "Upgrade tornado to 6.5.6 or later.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "GHSA-mvfq-ggxm-9mc5 in django",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: django. Verdict: affected (remediation: bump to fixed version). Decisive rung: F4. Severity (scanner): High. See evidence file GHSA-mvfq-ggxm-9mc5__django@python-site-packages.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "ids": [
+        {
+          "system_name": "GitHub Security Advisory",
+          "text": "GHSA-mvfq-ggxm-9mc5"
+        }
+      ],
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "Upgrade django to 5.2.13 or later.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "GHSA-mwm9-4648-f68q in django",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: django. Verdict: not_affected (vulnerable_code_not_in_execute_path). Decisive rung: F4. Severity (scanner): High. See evidence file GHSA-mwm9-4648-f68q__django@python-site-packages.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_not_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "ids": [
+        {
+          "system_name": "GitHub Security Advisory",
+          "text": "GHSA-mwm9-4648-f68q"
+        }
+      ],
+      "flags": [
+        {
+          "label": "vulnerable_code_not_in_execute_path",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "GHSA-p4gq-832x-fm9v in nltk",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: nltk. Verdict: not_affected (vulnerable_code_cannot_be_controlled_by_adversary). Decisive rung: F5. Severity (scanner): High. See evidence file GHSA-p4gq-832x-fm9v__nltk@python-site-packages.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_not_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "ids": [
+        {
+          "system_name": "GitHub Security Advisory",
+          "text": "GHSA-p4gq-832x-fm9v"
+        }
+      ],
+      "flags": [
+        {
+          "label": "vulnerable_code_cannot_be_controlled_by_adversary",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "GHSA-pwv6-vv43-88gr in pillow",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: pillow. Verdict: affected (remediation: bump to fixed version). Decisive rung: F5. Severity (scanner): High. See evidence file GHSA-pwv6-vv43-88gr__pillow@python-site-packages.md for the full rung-by-rung analysis."
+        },
+        {
+          "category": "other",
+          "title": "Priority remediation",
+          "text": "Flagged priority: this component sits on paperless-ngx's document/input-consumption trust boundary in the analyzed deployment's default configuration \u2014 see the evidence file's F6 section for the specific reachable code path."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "ids": [
+        {
+          "system_name": "GitHub Security Advisory",
+          "text": "GHSA-pwv6-vv43-88gr"
+        }
+      ],
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "Upgrade pillow to 12.2.0 or later.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "GHSA-qccp-gfcp-xxvc in urllib3",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: urllib3. Verdict: affected (remediation: bump to fixed version). Decisive rung: F4. Severity (scanner): High. See evidence file GHSA-qccp-gfcp-xxvc__urllib3@python-site-packages.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "ids": [
+        {
+          "system_name": "GitHub Security Advisory",
+          "text": "GHSA-qccp-gfcp-xxvc"
+        }
+      ],
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "Upgrade urllib3 to 2.7.0 or later.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "GHSA-qjxf-f2mg-c6mc in tornado",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: tornado. Verdict: affected (remediation: bump to fixed version). Decisive rung: F4. Severity (scanner): High. See evidence file GHSA-qjxf-f2mg-c6mc__tornado@python-site-packages.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "ids": [
+        {
+          "system_name": "GitHub Security Advisory",
+          "text": "GHSA-qjxf-f2mg-c6mc"
+        }
+      ],
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "Upgrade tornado to 6.5.5 or later.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "GHSA-qw25-v68c-qjf3 in django",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: django. Verdict: not_affected (vulnerable_code_cannot_be_controlled_by_adversary). Decisive rung: F4. Severity (scanner): High. See evidence file GHSA-qw25-v68c-qjf3__django@python-site-packages.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_not_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "ids": [
+        {
+          "system_name": "GitHub Security Advisory",
+          "text": "GHSA-qw25-v68c-qjf3"
+        }
+      ],
+      "flags": [
+        {
+          "label": "vulnerable_code_cannot_be_controlled_by_adversary",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "GHSA-r6ph-v2qm-q3c2 in cryptography",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: cryptography. Verdict: affected (remediation: bump to fixed version). Decisive rung: F4. Severity (scanner): High. See evidence file GHSA-r6ph-v2qm-q3c2__cryptography@python-site-packages.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "ids": [
+        {
+          "system_name": "GitHub Security Advisory",
+          "text": "GHSA-r6ph-v2qm-q3c2"
+        }
+      ],
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "Upgrade cryptography to 46.0.5 or later.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "GHSA-vfmq-68hx-4jfw in lxml",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: lxml. Verdict: not_affected (inline_mitigations_already_exist). Decisive rung: F5. Severity (scanner): High. See evidence file GHSA-vfmq-68hx-4jfw__lxml@python-site-packages.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_not_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "ids": [
+        {
+          "system_name": "GitHub Security Advisory",
+          "text": "GHSA-vfmq-68hx-4jfw"
+        }
+      ],
+      "flags": [
+        {
+          "label": "inline_mitigations_already_exist",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "GHSA-vrg7-482j-p6f6 in granian",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: granian. Verdict: affected (remediation: bump to fixed version). Decisive rung: F5. Severity (scanner): High. See evidence file GHSA-vrg7-482j-p6f6__granian@python-site-packages.md for the full rung-by-rung analysis."
+        },
+        {
+          "category": "other",
+          "title": "Priority remediation",
+          "text": "Flagged priority: this component sits on paperless-ngx's document/input-consumption trust boundary in the analyzed deployment's default configuration \u2014 see the evidence file's F6 section for the specific reachable code path."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "ids": [
+        {
+          "system_name": "GitHub Security Advisory",
+          "text": "GHSA-vrg7-482j-p6f6"
+        }
+      ],
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "Upgrade granian to 2.7.4 or later.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "GHSA-wf5f-4jwr-ppcp in pdfminer-six",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: pdfminer-six. Verdict: affected (remediation: bump to fixed version). Decisive rung: F5. Severity (scanner): High. See evidence file GHSA-wf5f-4jwr-ppcp__pdfminer-six@python-site-packages.md for the full rung-by-rung analysis."
+        },
+        {
+          "category": "other",
+          "title": "Priority remediation",
+          "text": "Flagged priority: this component sits on paperless-ngx's document/input-consumption trust boundary in the analyzed deployment's default configuration \u2014 see the evidence file's F6 section for the specific reachable code path."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "ids": [
+        {
+          "system_name": "GitHub Security Advisory",
+          "text": "GHSA-wf5f-4jwr-ppcp"
+        }
+      ],
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "Upgrade pdfminer-six to 20251107 or later.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "GHSA-whj4-6x5x-4v2j in pillow",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: pillow. Verdict: affected (remediation: bump to fixed version). Decisive rung: F5. Severity (scanner): High. See evidence file GHSA-whj4-6x5x-4v2j__pillow@python-site-packages.md for the full rung-by-rung analysis."
+        },
+        {
+          "category": "other",
+          "title": "Priority remediation",
+          "text": "Flagged priority: this component sits on paperless-ngx's document/input-consumption trust boundary in the analyzed deployment's default configuration \u2014 see the evidence file's F6 section for the specific reachable code path."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "ids": [
+        {
+          "system_name": "GitHub Security Advisory",
+          "text": "GHSA-whj4-6x5x-4v2j"
+        }
+      ],
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "Upgrade pillow to 12.2.0 or later.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "GHSA-xgmm-8j9v-c9wx in pyjwt",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: pyjwt. Verdict: affected (remediation: bump to fixed version). Decisive rung: F4. Severity (scanner): High. See evidence file GHSA-xgmm-8j9v-c9wx__pyjwt@python-site-packages.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "ids": [
+        {
+          "system_name": "GitHub Security Advisory",
+          "text": "GHSA-xgmm-8j9v-c9wx"
+        }
+      ],
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "Upgrade pyjwt to 2.13.0 or later.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "GO-2025-3849 in stdlib (gosu)",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: stdlib (gosu). Verdict: not_affected (vulnerable_code_not_in_execute_path). Decisive rung: F5. Severity (scanner): High. See evidence file GO-2025-3849__stdlib@gosu-usr-sbin-gosu.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_not_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "ids": [
+        {
+          "system_name": "GitHub Security Advisory",
+          "text": "GO-2025-3849"
+        }
+      ],
+      "flags": [
+        {
+          "label": "vulnerable_code_not_in_execute_path",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "GO-2025-4006 in stdlib (gosu)",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: stdlib (gosu). Verdict: not_affected (vulnerable_code_not_in_execute_path). Decisive rung: F5. Severity (scanner): High. See evidence file GO-2025-4006__stdlib@gosu-usr-sbin-gosu.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_not_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "ids": [
+        {
+          "system_name": "GitHub Security Advisory",
+          "text": "GO-2025-4006"
+        }
+      ],
+      "flags": [
+        {
+          "label": "vulnerable_code_not_in_execute_path",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "GO-2025-4007 in stdlib (gosu)",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: stdlib (gosu). Verdict: not_affected (vulnerable_code_not_in_execute_path). Decisive rung: F5. Severity (scanner): High. See evidence file GO-2025-4007__stdlib@gosu-usr-sbin-gosu.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_not_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "ids": [
+        {
+          "system_name": "GitHub Security Advisory",
+          "text": "GO-2025-4007"
+        }
+      ],
+      "flags": [
+        {
+          "label": "vulnerable_code_not_in_execute_path",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "GO-2025-4009 in stdlib (gosu)",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: stdlib (gosu). Verdict: not_affected (vulnerable_code_not_in_execute_path). Decisive rung: F5. Severity (scanner): High. See evidence file GO-2025-4009__stdlib@gosu-usr-sbin-gosu.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_not_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "ids": [
+        {
+          "system_name": "GitHub Security Advisory",
+          "text": "GO-2025-4009"
+        }
+      ],
+      "flags": [
+        {
+          "label": "vulnerable_code_not_in_execute_path",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "GO-2025-4013 in stdlib (gosu)",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: stdlib (gosu). Verdict: not_affected (vulnerable_code_not_in_execute_path). Decisive rung: F5. Severity (scanner): High. See evidence file GO-2025-4013__stdlib@gosu-usr-sbin-gosu.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_not_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "ids": [
+        {
+          "system_name": "GitHub Security Advisory",
+          "text": "GO-2025-4013"
+        }
+      ],
+      "flags": [
+        {
+          "label": "vulnerable_code_not_in_execute_path",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "GO-2025-4155 in stdlib (gosu)",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: stdlib (gosu). Verdict: not_affected (vulnerable_code_not_in_execute_path). Decisive rung: F5. Severity (scanner): High. See evidence file GO-2025-4155__stdlib@gosu-usr-sbin-gosu.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_not_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "ids": [
+        {
+          "system_name": "GitHub Security Advisory",
+          "text": "GO-2025-4155"
+        }
+      ],
+      "flags": [
+        {
+          "label": "vulnerable_code_not_in_execute_path",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "GO-2026-4337 in stdlib (gosu)",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: stdlib (gosu). Verdict: not_affected (vulnerable_code_not_in_execute_path). Decisive rung: F5. Severity (scanner): Critical. See evidence file GO-2026-4337__stdlib@gosu-usr-sbin-gosu.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_not_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "ids": [
+        {
+          "system_name": "GitHub Security Advisory",
+          "text": "GO-2026-4337"
+        }
+      ],
+      "flags": [
+        {
+          "label": "vulnerable_code_not_in_execute_path",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "GO-2026-4341 in stdlib (gosu)",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: stdlib (gosu). Verdict: not_affected (vulnerable_code_not_in_execute_path). Decisive rung: F5. Severity (scanner): High. See evidence file GO-2026-4341__stdlib@gosu-usr-sbin-gosu.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_not_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "ids": [
+        {
+          "system_name": "GitHub Security Advisory",
+          "text": "GO-2026-4341"
+        }
+      ],
+      "flags": [
+        {
+          "label": "vulnerable_code_not_in_execute_path",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "GO-2026-4601 in stdlib (gosu)",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: stdlib (gosu). Verdict: not_affected (vulnerable_code_not_in_execute_path). Decisive rung: F5. Severity (scanner): High. See evidence file GO-2026-4601__stdlib@gosu-usr-sbin-gosu.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_not_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "ids": [
+        {
+          "system_name": "GitHub Security Advisory",
+          "text": "GO-2026-4601"
+        }
+      ],
+      "flags": [
+        {
+          "label": "vulnerable_code_not_in_execute_path",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "GO-2026-4870 in stdlib (gosu)",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: stdlib (gosu). Verdict: not_affected (vulnerable_code_not_in_execute_path). Decisive rung: F5. Severity (scanner): High. See evidence file GO-2026-4870__stdlib@gosu-usr-sbin-gosu.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_not_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "ids": [
+        {
+          "system_name": "GitHub Security Advisory",
+          "text": "GO-2026-4870"
+        }
+      ],
+      "flags": [
+        {
+          "label": "vulnerable_code_not_in_execute_path",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "GO-2026-4918 in stdlib (gosu)",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: stdlib (gosu). Verdict: not_affected (vulnerable_code_not_in_execute_path). Decisive rung: F5. Severity (scanner): High. See evidence file GO-2026-4918__stdlib@gosu-usr-sbin-gosu.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_not_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "ids": [
+        {
+          "system_name": "GitHub Security Advisory",
+          "text": "GO-2026-4918"
+        }
+      ],
+      "flags": [
+        {
+          "label": "vulnerable_code_not_in_execute_path",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "GO-2026-4946 in stdlib (gosu)",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: stdlib (gosu). Verdict: not_affected (vulnerable_code_not_in_execute_path). Decisive rung: F5. Severity (scanner): High. See evidence file GO-2026-4946__stdlib@gosu-usr-sbin-gosu.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_not_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "ids": [
+        {
+          "system_name": "GitHub Security Advisory",
+          "text": "GO-2026-4946"
+        }
+      ],
+      "flags": [
+        {
+          "label": "vulnerable_code_not_in_execute_path",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "GO-2026-4947 in stdlib (gosu)",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: stdlib (gosu). Verdict: not_affected (vulnerable_code_not_in_execute_path). Decisive rung: F5. Severity (scanner): High. See evidence file GO-2026-4947__stdlib@gosu-usr-sbin-gosu.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_not_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "ids": [
+        {
+          "system_name": "GitHub Security Advisory",
+          "text": "GO-2026-4947"
+        }
+      ],
+      "flags": [
+        {
+          "label": "vulnerable_code_not_in_execute_path",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "GO-2026-4971 in stdlib (gosu)",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: stdlib (gosu). Verdict: not_affected (vulnerable_code_not_in_execute_path). Decisive rung: F5. Severity (scanner): High. See evidence file GO-2026-4971__stdlib@gosu-usr-sbin-gosu.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_not_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "ids": [
+        {
+          "system_name": "GitHub Security Advisory",
+          "text": "GO-2026-4971"
+        }
+      ],
+      "flags": [
+        {
+          "label": "vulnerable_code_not_in_execute_path",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "GO-2026-4977 in stdlib (gosu)",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: stdlib (gosu). Verdict: not_affected (vulnerable_code_not_in_execute_path). Decisive rung: F5. Severity (scanner): High. See evidence file GO-2026-4977__stdlib@gosu-usr-sbin-gosu.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_not_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "ids": [
+        {
+          "system_name": "GitHub Security Advisory",
+          "text": "GO-2026-4977"
+        }
+      ],
+      "flags": [
+        {
+          "label": "vulnerable_code_not_in_execute_path",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "GO-2026-4981 in stdlib (gosu)",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: stdlib (gosu). Verdict: not_affected (vulnerable_code_not_in_execute_path). Decisive rung: F5. Severity (scanner): High. See evidence file GO-2026-4981__stdlib@gosu-usr-sbin-gosu.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_not_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "ids": [
+        {
+          "system_name": "GitHub Security Advisory",
+          "text": "GO-2026-4981"
+        }
+      ],
+      "flags": [
+        {
+          "label": "vulnerable_code_not_in_execute_path",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "GO-2026-4986 in stdlib (gosu)",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: stdlib (gosu). Verdict: not_affected (vulnerable_code_not_in_execute_path). Decisive rung: F5. Severity (scanner): High. See evidence file GO-2026-4986__stdlib@gosu-usr-sbin-gosu.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_not_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "ids": [
+        {
+          "system_name": "GitHub Security Advisory",
+          "text": "GO-2026-4986"
+        }
+      ],
+      "flags": [
+        {
+          "label": "vulnerable_code_not_in_execute_path",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "GO-2026-5037 in stdlib (gosu)",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: stdlib (gosu). Verdict: not_affected (vulnerable_code_not_in_execute_path). Decisive rung: F5. Severity (scanner): High. See evidence file GO-2026-5037__stdlib@gosu-usr-sbin-gosu.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_not_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "ids": [
+        {
+          "system_name": "GitHub Security Advisory",
+          "text": "GO-2026-5037"
+        }
+      ],
+      "flags": [
+        {
+          "label": "vulnerable_code_not_in_execute_path",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "GO-2026-5038 in stdlib (gosu)",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: stdlib (gosu). Verdict: not_affected (vulnerable_code_not_in_execute_path). Decisive rung: F5. Severity (scanner): High. See evidence file GO-2026-5038__stdlib@gosu-usr-sbin-gosu.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_not_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "ids": [
+        {
+          "system_name": "GitHub Security Advisory",
+          "text": "GO-2026-5038"
+        }
+      ],
+      "flags": [
+        {
+          "label": "vulnerable_code_not_in_execute_path",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2025-13836 in python",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: python. Verdict: affected (remediation: bump to fixed version). Decisive rung: F4. Severity (scanner): High. See evidence file CVE-2025-13836__python@usr-local-bin-python3.12.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2025-13836",
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "Upgrade python to 3.10.20 or later.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-11940 in python",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: python. Verdict: not_affected (vulnerable_code_not_in_execute_path). Decisive rung: F5. Severity (scanner): High. See evidence file CVE-2026-11940__python@usr-local-bin-python3.12.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_not_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-11940",
+      "flags": [
+        {
+          "label": "vulnerable_code_not_in_execute_path",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-11972 in python",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: python. Verdict: not_affected (vulnerable_code_not_in_execute_path). Decisive rung: F5. Severity (scanner): High. See evidence file CVE-2026-11972__python@usr-local-bin-python3.12.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_not_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-11972",
+      "flags": [
+        {
+          "label": "vulnerable_code_not_in_execute_path",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-3298 in python",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: python. Verdict: affected (remediation: bump to fixed version). Decisive rung: F4. Severity (scanner): High. See evidence file CVE-2026-3298__python@usr-local-bin-python3.12.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-3298",
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "Upgrade python to 3.13.14 or later.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-3644 in python",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: python. Verdict: affected (remediation: bump to fixed version). Decisive rung: F4. Severity (scanner): High. See evidence file CVE-2026-3644__python@usr-local-bin-python3.12.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-3644",
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "Upgrade python to 3.13.13 or later.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-4224 in python",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: python. Verdict: affected (remediation: bump to fixed version). Decisive rung: F4. Severity (scanner): High. See evidence file CVE-2026-4224__python@usr-local-bin-python3.12.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-4224",
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "Upgrade python to 3.13.13 or later.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-4786 in python",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: python. Verdict: affected (remediation: bump to fixed version). Decisive rung: F4. Severity (scanner): High. See evidence file CVE-2026-4786__python@usr-local-bin-python3.12.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-4786",
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "Upgrade python to 3.13.14 or later.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-6100 in python",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: python. Verdict: affected (remediation: bump to fixed version). Decisive rung: F4. Severity (scanner): High. See evidence file CVE-2026-6100__python@usr-local-bin-python3.12.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-6100",
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "Upgrade python to 3.13.14 or later.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-7210 in python",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: python. Verdict: affected (remediation: bump to fixed version). Decisive rung: F4. Severity (scanner): High. See evidence file CVE-2026-7210__python@usr-local-bin-python3.12.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-7210",
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "Upgrade python to 3.13.14 or later.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CVE-2026-9669 in python",
+      "notes": [
+        {
+          "category": "description",
+          "title": "VEX triage summary",
+          "text": "Component: python. Verdict: affected (remediation: bump to fixed version). Decisive rung: F4. Severity (scanner): High. See evidence file CVE-2026-9669__python@usr-local-bin-python3.12.md for the full rung-by-rung analysis."
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "CSAFPID-paperless-ngx-2.20.15-image"
+        ]
+      },
+      "cve": "CVE-2026-9669",
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "Upgrade python to 3.13.14 or later.",
+          "product_ids": [
+            "CSAFPID-paperless-ngx-2.20.15-image"
+          ]
+        }
+      ]
+    }
+  ]
+}
