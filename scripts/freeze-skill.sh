@@ -10,13 +10,13 @@
 #
 # Usage:
 #   scripts/freeze-skill.sh <pilot-slug>
-#   e.g. scripts/freeze-skill.sh pilot-03-django-debian
+#   e.g. scripts/freeze-skill.sh pilot-NN-<app>-<distro>
 #
 # Override the destination root with TRIAGE_RUNS_ROOT (default: ~/triage-runs).
 
 set -euo pipefail
 
-usage() { echo "usage: $0 <pilot-slug>   e.g. $0 pilot-03-django-debian" >&2; exit 1; }
+usage() { echo "usage: $0 <pilot-slug>   e.g. $0 pilot-NN-<app>-<distro>" >&2; exit 1; }
 [ "$#" -eq 1 ] || usage
 SLUG="$1"
 

@@ -22,9 +22,20 @@ writes `vex-out/`, copy that into `eval/runs/<slug>/` and grade it here against
 `suite/`.
 
 ```
-scripts/freeze-skill.sh pilot-03-django-debian   # freeze skill -> ~/triage-runs/
+# pilot-03 v1
+
+scripts/freeze-skill.sh pilot-03-paperless-debian   # freeze skill -> ~/triage-runs/
 # ... drop triage-input/, run a fresh `claude` session there, it writes vex-out/ ...
-cp -R ~/triage-runs/pilot-03-django-debian/vex-out eval/runs/pilot-03-django-debian
+cp -R ~/triage-runs/pilot-03-paperless-debian/vex-out eval/runs/pilot-03-paperless-debian
+# ... grade eval/runs/pilot-03-.../ against eval/suite/ ...
+
+
+# pilot-03 v2 — regression re-run at the F5-exhaustiveness edit SHA (protocol §5)
+
+scripts/freeze-skill.sh pilot-03-paperless-debian-v2   # freeze skill -> ~/triage-runs/
+# ... rebuild triage-input/ IDENTICALLY (same findings.json, repo commit, image digest) ...
+# ... run a fresh `claude` session there, it writes vex-out/ ...
+cp -R ~/triage-runs/pilot-03-paperless-debian-v2/vex-out eval/runs/pilot-03-paperless-debian-v2
 # ... grade eval/runs/pilot-03-.../ against eval/suite/ ...
 ```
 
