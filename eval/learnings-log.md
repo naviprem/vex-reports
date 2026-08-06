@@ -91,3 +91,13 @@ F2-decisive lane.** Protocol implication (needs a §3/§4 amendment, human decis
 date per F2-decisive suite entry, and either pin a tracker dump for re-runs or re-adjudicate F2 entries whose
 snapshot has aged. Also noted: `govulncheck` was absent in the v2 pre-flight (present in v1) — no effect on
 the graded 18, but it makes the gosu lane non-comparable too.
+
+**RESOLVED 2026-08-05 (human decision — both measures adopted).** Protocol amended at §1, §3 and §4:
+tracker-dependent suite entries now carry `tracker_snapshot` (fetch date · tracker+release · status then ·
+`drift_risk: stable|volatile`), and re-runs pin the earlier run's tracker data via
+`freeze-skill.sh --trackers`. 10 entries stamped across pilots 1–3; 4 are `volatile` (expat, libheif, perl,
+glib2.0) and must be re-checked before any comparison run. expat is marked **stale** — verdict stays
+`affected`, but the decisive rung moved F5→F2 when the fix landed, so its anchor needs re-adjudication and
+it must be excluded from the v2-vs-v3 comparison. §4 now runs a staleness check ahead of the confidence gate.
+This does not change the v2 grade: the edit failed on django (−10) and 7 regressions, none of which are
+tracker-dependent.
