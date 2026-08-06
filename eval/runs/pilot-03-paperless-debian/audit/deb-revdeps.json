@@ -1,0 +1,434 @@
+{
+ "libheif1": [
+  "libheif-plugin-dav1d",
+  "libheif-plugin-libde265",
+  "libmagickcore-7.q16-10"
+ ],
+ "libheif-plugin-dav1d": [
+  "libheif1"
+ ],
+ "libheif-plugin-libde265": [
+  "libheif1"
+ ],
+ "libde265-0": [
+  "libheif-plugin-libde265"
+ ],
+ "libaom3": [
+  "libavcodec61"
+ ],
+ "libraw23t64": [
+  "libmagickcore-7.q16-10"
+ ],
+ "libavcodec61": [
+  "libavformat61",
+  "unpaper"
+ ],
+ "libavformat61": [
+  "unpaper"
+ ],
+ "libavutil59": [
+  "libavcodec61",
+  "libavformat61",
+  "libswresample5",
+  "unpaper"
+ ],
+ "libswresample5": [
+  "libavcodec61"
+ ],
+ "libmbedcrypto16": [
+  "librist4"
+ ],
+ "libssh-4": [
+  "libavformat61"
+ ],
+ "libssh2-1t64": [
+  "libcurl3t64-gnutls",
+  "libcurl4t64"
+ ],
+ "libcups2t64": [
+  "libgs10"
+ ],
+ "libnss3": [
+  "libpoppler147"
+ ],
+ "libexpat1": [
+  "libfontconfig1"
+ ],
+ "libsqlite3-0": [
+  "gpg",
+  "liblastlog2-2",
+  "libnss3"
+ ],
+ "libgif7": [
+  "libleptonica6"
+ ],
+ "libtiff6": [
+  "libgdk-pixbuf-2.0-0",
+  "libgs10",
+  "libleptonica6",
+  "libmagickcore-7.q16-10",
+  "libpoppler147"
+ ],
+ "libgraphite2-3": [
+  "libharfbuzz0b"
+ ],
+ "libtheoradec1": [
+  "libavcodec61"
+ ],
+ "libtheoraenc1": [
+  "libavcodec61"
+ ],
+ "libtasn1-6": [
+  "libgnutls30t64"
+ ],
+ "libarchive13t64": [
+  "libtesseract5",
+  "tesseract-ocr"
+ ],
+ "libglib2.0-0t64": [
+  "libavcodec61",
+  "libcairo-gobject2",
+  "libgdk-pixbuf-2.0-0",
+  "libharfbuzz0b",
+  "liblqr-1-0",
+  "libpango-1.0-0",
+  "libpangocairo-1.0-0",
+  "libpangoft2-1.0-0",
+  "librsvg2-2",
+  "shared-mime-info",
+  "tesseract-ocr"
+ ],
+ "libxml2": [
+  "gettext",
+  "libarchive13t64",
+  "libavformat61",
+  "libbluray2",
+  "libmagickcore-7.q16-10",
+  "librsvg2-2",
+  "libxslt1.1",
+  "shared-mime-info"
+ ],
+ "libperl5.40": [
+  "perl"
+ ],
+ "perl": [
+  "mariadb-client",
+  "postgresql-client-common"
+ ],
+ "perl-base": [
+  "perl",
+  "perl-modules-5.40"
+ ],
+ "libmariadb3": [
+  "mariadb-client-core"
+ ],
+ "mariadb-client": [],
+ "gnupg": [
+  "libgpgme11t64"
+ ],
+ "gpg": [
+  "gnupg"
+ ],
+ "dirmngr": [
+  "gnupg"
+ ],
+ "curl": [],
+ "libcurl4t64": [
+  "curl",
+  "libtesseract5",
+  "tesseract-ocr"
+ ],
+ "libcurl3t64-gnutls": [
+  "libpoppler147"
+ ],
+ "gzip": [],
+ "libacl1": [
+  "gettext",
+  "libarchive13t64",
+  "passwd"
+ ],
+ "libattr1": [
+  "gettext",
+  "passwd"
+ ],
+ "libncursesw6": [
+  "pinentry-curses"
+ ],
+ "libtinfo6": [
+  "gettext",
+  "libedit2",
+  "libncurses6",
+  "libncursesw6",
+  "libreadline8t64",
+  "mariadb-client-core",
+  "pinentry-curses"
+ ],
+ "libc6": [
+  "apt",
+  "base-passwd",
+  "curl",
+  "dirmngr",
+  "file",
+  "fontconfig",
+  "gettext",
+  "gettext-base",
+  "ghostscript",
+  "gpg",
+  "gpg-agent",
+  "gpgconf",
+  "gpgsm",
+  "imagemagick-7.q16",
+  "jbig2dec",
+  "jbig2enc",
+  "libacl1",
+  "libaom3",
+  "libapt-pkg7.0",
+  "libarchive13t64",
+  "libassuan9",
+  "libatomic1",
+  "libattr1",
+  "libaudit1",
+  "libavahi-client3",
+  "libavahi-common3",
+  "libavcodec61",
+  "libavformat61",
+  "libavutil59",
+  "libblkid1",
+  "libbluray2",
+  "libbrotli1",
+  "libbsd0",
+  "libbz2-1.0",
+  "libc-bin",
+  "libcairo2",
+  "libcap-ng0",
+  "libcap2",
+  "libchromaprint1",
+  "libcjson1",
+  "libcodec2-1.2",
+  "libcom-err2",
+  "libcrypt1",
+  "libcups2t64",
+  "libcurl3t64-gnutls",
+  "libcurl4t64",
+  "libdatrie1",
+  "libdav1d7",
+  "libdb5.3t64",
+  "libdbus-1-3",
+  "libde265-0",
+  "libdebconfclient0",
+  "libdeflate0",
+  "libdrm2",
+  "libdvdnav4",
+  "libdvdread8t64",
+  "libedit2",
+  "libffi8",
+  "libfftw3-double3",
+  "libfontconfig1",
+  "libfontenc1",
+  "libfreetype6",
+  "libfribidi0",
+  "libgcc-s1",
+  "libgcrypt20",
+  "libgdbm-compat4t64",
+  "libgdbm6t64",
+  "libgdk-pixbuf-2.0-0",
+  "libgif7",
+  "libglib2.0-0t64",
+  "libgme0",
+  "libgmp10",
+  "libgnutls30t64",
+  "libgomp1",
+  "libgpg-error0",
+  "libgpgme11t64",
+  "libgpgmepp6t64",
+  "libgraphite2-3",
+  "libgs10",
+  "libgsm1",
+  "libgssapi-krb5-2",
+  "libharfbuzz0b",
+  "libheif-plugin-dav1d",
+  "libheif-plugin-libde265",
+  "libheif1",
+  "libhogweed6t64",
+  "libhwy1t64",
+  "libice6",
+  "libicu76",
+  "libidn12",
+  "libidn2-0",
+  "libijs-0.35",
+  "libimagequant0",
+  "libjbig0",
+  "libjbig2dec0",
+  "libjpeg62-turbo",
+  "libjxl0.11",
+  "libk5crypto3",
+  "libkeyutils1",
+  "libkrb5-3",
+  "libkrb5support0",
+  "libksba8",
+  "liblastlog2-2",
+  "liblcms2-2",
+  "libldap2",
+  "libleptonica6",
+  "liblerc4",
+  "liblqr-1-0",
+  "libltdl7",
+  "liblz4-1",
+  "liblzma5",
+  "libmagic1t64",
+  "libmagickcore-7.q16-10",
+  "libmagickwand-7.q16-10",
+  "libmariadb3",
+  "libmbedcrypto16",
+  "libmd0",
+  "libmount1",
+  "libmp3lame0",
+  "libmpg123-0t64",
+  "libncurses6",
+  "libncursesw6",
+  "libnettle8t64",
+  "libnghttp2-14",
+  "libnghttp3-9",
+  "libngtcp2-16",
+  "libngtcp2-crypto-gnutls8",
+  "libnorm1t64",
+  "libnpth0t64",
+  "libnspr4",
+  "libnss3",
+  "libnuma1",
+  "libogg0",
+  "libopenjp2-7",
+  "libopenmpt0t64",
+  "libopus0",
+  "libp11-kit0",
+  "libpam-modules-bin",
+  "libpam0g",
+  "libpango-1.0-0",
+  "libpangocairo-1.0-0",
+  "libpangoft2-1.0-0",
+  "libpaper2",
+  "libpcre2-8-0",
+  "libpcre2-posix3",
+  "libperl5.40",
+  "libpgm-5.3-0t64",
+  "libpixman-1-0",
+  "libpng16-16t64",
+  "libpoppler147",
+  "libpq5",
+  "libpsl5t64",
+  "libqpdf30",
+  "librabbitmq4",
+  "librav1e0.7",
+  "libraw23t64",
+  "libreadline8t64",
+  "librist4",
+  "librsvg2-2",
+  "librtmp1",
+  "libsasl2-2",
+  "libsasl2-modules-db",
+  "libseccomp2",
+  "libselinux1",
+  "libsemanage2",
+  "libsepol2",
+  "libsharpyuv0",
+  "libshine3",
+  "libsm6",
+  "libsmartcols1",
+  "libsnappy1v5",
+  "libsodium23",
+  "libsoxr0",
+  "libspeex1",
+  "libsqlite3-0",
+  "libsrt1.5-gnutls",
+  "libssh-4",
+  "libssh2-1t64",
+  "libssl3t64",
+  "libstdc++6",
+  "libsvtav1enc2",
+  "libswresample5",
+  "libsystemd0",
+  "libtasn1-6",
+  "libtesseract5",
+  "libthai0",
+  "libtheoradec1",
+  "libtheoraenc1",
+  "libtiff6",
+  "libtinfo6",
+  "libtwolame0",
+  "libudev1",
+  "libudfread0",
+  "libunistring5",
+  "libuuid1",
+  "libv4l-0t64",
+  "libv4lconvert0t64",
+  "libva-drm2",
+  "libva-x11-2",
+  "libva2",
+  "libvdpau1",
+  "libvorbis0a",
+  "libvorbisenc2",
+  "libvorbisfile3",
+  "libvpl2",
+  "libvpx9",
+  "libwebp7",
+  "libwebpdemux2",
+  "libwebpmux3",
+  "libx11-6",
+  "libx264-164",
+  "libx265-215",
+  "libxau6",
+  "libxcb-dri3-0",
+  "libxcb-render0",
+  "libxcb-shm0",
+  "libxcb1",
+  "libxdmcp6",
+  "libxext6",
+  "libxfixes3",
+  "libxml2",
+  "libxrender1",
+  "libxslt1.1",
+  "libxt6t64",
+  "libxvidcore4",
+  "libxxhash0",
+  "libzbar0t64",
+  "libzmq5",
+  "libzstd1",
+  "libzvbi0t64",
+  "login",
+  "mariadb-client",
+  "mariadb-client-core",
+  "mawk",
+  "ocl-icd-libopencl1",
+  "openssl",
+  "openssl-provider-legacy",
+  "passwd",
+  "pinentry-curses",
+  "pngquant",
+  "poppler-utils",
+  "postgresql-client-17",
+  "qpdf",
+  "shared-mime-info",
+  "sqv",
+  "sysvinit-utils",
+  "tesseract-ocr",
+  "unpaper",
+  "xfonts-utils",
+  "zlib1g"
+ ],
+ "ncurses-bin": [],
+ "ncurses-base": [],
+ "libjxl0.11": [
+  "libavcodec61"
+ ],
+ "liblcms2-2": [
+  "libgs10",
+  "libjxl0.11",
+  "libmagickcore-7.q16-10",
+  "libpoppler147",
+  "libraw23t64",
+  "poppler-utils"
+ ],
+ "libconfig-inifiles-perl": [
+  "mariadb-client"
+ ]
+}

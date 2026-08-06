@@ -1,0 +1,5583 @@
+{
+ "document": {
+  "category": "csaf_vex",
+  "csaf_version": "2.0",
+  "title": "DRAFT VEX: paperless-ngx 2.20.15 container image \u2014 HIGH/CRITICAL scanner findings triage (pilot-03)",
+  "lang": "en",
+  "publisher": {
+   "category": "user",
+   "name": "vex-draft skill v0 (pilot runner) \u2014 DRAFT for Security Architect review, not a publication",
+   "namespace": "https://paperless-ngx.example.internal/security/vex"
+  },
+  "tracking": {
+   "id": "pilot-03-paperless-debian-2026-07-06",
+   "status": "draft",
+   "version": "1",
+   "initial_release_date": "2026-07-06T00:00:00Z",
+   "current_release_date": "2026-07-06T00:00:00Z",
+   "revision_history": [
+    {
+     "date": "2026-07-06T00:00:00Z",
+     "number": "1",
+     "summary": "Initial draft from vex-draft evidence-ladder triage of grype findings (398 HIGH/CRITICAL matches -> 205 canonical vulnerability/copy items)."
+    }
+   ]
+  },
+  "notes": [
+   {
+    "category": "general",
+    "title": "Scope & provenance",
+    "text": "Product: container image ghcr.io/paperless-ngx/paperless-ngx@sha256:6c86cad803970ea782683a8e80e7403444c5bf3cf70de63b4d3c8e87500db92f (tag 2.20.15, debian 13 trixie base, linux/amd64). Application repo at commit 05e48b23166df7c7afe6f329b460b0511a89496c, verified equal to OCI label org.opencontainers.image.revision via crane config. Statements are per component copy; the copy is identified in each vulnerability's summary note and evidence file. Evidence files (rung-by-rung ladder walks with verbatim tool output) accompany this draft in evidence/."
+   },
+   {
+    "category": "general",
+    "title": "Cross-cutting deployment finding",
+    "text": "The image's hardened ImageMagick policy is installed at /etc/ImageMagick-6/policy.xml but the installed ImageMagick 7 reads /etc/ImageMagick-7/policy.xml (stock open policy: no coder restrictions, 4x looser resource limits). The intended coder allowlist {GIF,JPEG,PNG,WEBP,PDF} is NOT in effect. Several not_affected verdicts note this; fixing the policy location is recommended independent of any CVE."
+   },
+   {
+    "category": "general",
+    "title": "Out-of-queue observations",
+    "text": "govulncheck binary-mode scan of /usr/sbin/gosu found two stdlib vulnerabilities with REACHABLE symbols that are not in the HIGH/CRITICAL findings queue: GO-2026-4602 (os.File.ReadDir escape from os.Root, fixed go1.25.8) and GO-2025-3956 (exec.LookPath unexpected paths, fixed go1.24.6). Recommend updating gosu at next base refresh. Additionally, pi-heif wheels bundle a second (unflagged) libheif copy; the deb libheif verdicts do not cover it."
+   }
+  ]
+ },
+ "product_tree": {
+  "full_product_names": [
+   {
+    "product_id": "PNGX-2.20.15-IMG",
+    "name": "paperless-ngx 2.20.15 container image (ghcr.io/paperless-ngx/paperless-ngx@sha256:6c86cad803970ea782683a8e80e7403444c5bf3cf70de63b4d3c8e87500db92f), repo commit 05e48b23166df7c7afe6f329b460b0511a89496c",
+    "product_identification_helper": {
+     "hashes": [
+      {
+       "file_hashes": [
+        {
+         "algorithm": "sha256",
+         "value": "6c86cad803970ea782683a8e80e7403444c5bf3cf70de63b4d3c8e87500db92f"
+        }
+       ],
+       "filename": "oci-image-manifest-digest"
+      }
+     ],
+     "purl": "pkg:oci/paperless-ngx@sha256%3A6c86cad803970ea782683a8e80e7403444c5bf3cf70de63b4d3c8e87500db92f?repository_url=ghcr.io/paperless-ngx/paperless-ngx&tag=2.20.15"
+    }
+   }
+  ]
+ },
+ "vulnerabilities": [
+  {
+   "title": "CVE-2026-45447 \u2014 openssl 3.5.5-1~deb13u2 (dpkg:openssl)",
+   "product_status": {
+    "known_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: openssl 3.5.5-1~deb13u2 at dpkg:openssl (statement scoped to this copy). Verdict affected, decisive rung F2, priority P2. Evidence file: evidence/CVE-2026-45447__openssl@dpkg.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-45447",
+   "remediations": [
+    {
+     "category": "vendor_fix",
+     "details": "Upgrade Debian source package openssl to 3.5.6-1~deb13u2 (base-image refresh). Priority P2.",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-46522 \u2014 imagemagick 8:7.1.1.43+dfsg1-1+deb13u7 (dpkg:imagemagick)",
+   "product_status": {
+    "known_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: imagemagick 8:7.1.1.43+dfsg1-1+deb13u7 at dpkg:imagemagick (statement scoped to this copy). Verdict affected, decisive rung F2, priority P1. Evidence file: evidence/CVE-2026-46522__imagemagick@dpkg.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-46522",
+   "remediations": [
+    {
+     "category": "vendor_fix",
+     "details": "Upgrade Debian source package imagemagick to 8:7.1.1.43+dfsg1-1+deb13u9 (base-image refresh). Priority P1.",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-42009 \u2014 gnutls28 3.8.9-3+deb13u2 (dpkg:gnutls28)",
+   "product_status": {
+    "known_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: gnutls28 3.8.9-3+deb13u2 at dpkg:gnutls28 (statement scoped to this copy). Verdict affected, decisive rung F2, priority P3. Evidence file: evidence/CVE-2026-42009__gnutls28@dpkg.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-42009",
+   "remediations": [
+    {
+     "category": "vendor_fix",
+     "details": "Upgrade Debian source package gnutls28 to 3.8.9-3+deb13u4 (base-image refresh). Priority P3.",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2025-59375 \u2014 expat 2.7.1-2 (dpkg:expat)",
+   "product_status": {
+    "known_not_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: expat 2.7.1-2 at dpkg:expat (statement scoped to this copy). Verdict not_affected, justification vulnerable_code_not_in_execute_path, decisive rung F5, priority \u2014. Evidence file: evidence/CVE-2025-59375__expat@dpkg.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2025-59375",
+   "flags": [
+    {
+     "label": "vulnerable_code_not_in_execute_path",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-33846 \u2014 gnutls28 3.8.9-3+deb13u2 (dpkg:gnutls28)",
+   "product_status": {
+    "known_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: gnutls28 3.8.9-3+deb13u2 at dpkg:gnutls28 (statement scoped to this copy). Verdict affected, decisive rung F2, priority P3. Evidence file: evidence/CVE-2026-33846__gnutls28@dpkg.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-33846",
+   "remediations": [
+    {
+     "category": "vendor_fix",
+     "details": "Upgrade Debian source package gnutls28 to 3.8.9-3+deb13u4 (base-image refresh). Priority P3.",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2025-13151 \u2014 libtasn1-6 4.20.0-2 (dpkg:libtasn1-6)",
+   "product_status": {
+    "known_not_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: libtasn1-6 4.20.0-2 at dpkg:libtasn1-6 (statement scoped to this copy). Verdict not_affected, justification vulnerable_code_not_in_execute_path, decisive rung F5, priority \u2014. Evidence file: evidence/CVE-2025-13151__libtasn1-6@dpkg.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2025-13151",
+   "flags": [
+    {
+     "label": "vulnerable_code_not_in_execute_path",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-5121 \u2014 libarchive 3.7.4-4 (dpkg:libarchive)",
+   "product_status": {
+    "known_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: libarchive 3.7.4-4 at dpkg:libarchive (statement scoped to this copy). Verdict affected, decisive rung F2, priority P3. Evidence file: evidence/CVE-2026-5121__libarchive@dpkg.md. Scanner severity Critical; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-5121",
+   "remediations": [
+    {
+     "category": "vendor_fix",
+     "details": "Upgrade Debian source package libarchive to 3.7.4-4+deb13u1 (base-image refresh). Priority P3.",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-42010 \u2014 gnutls28 3.8.9-3+deb13u2 (dpkg:gnutls28)",
+   "product_status": {
+    "known_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: gnutls28 3.8.9-3+deb13u2 at dpkg:gnutls28 (statement scoped to this copy). Verdict affected, decisive rung F2, priority P3. Evidence file: evidence/CVE-2026-42010__gnutls28@dpkg.md. Scanner severity Critical; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-42010",
+   "remediations": [
+    {
+     "category": "vendor_fix",
+     "details": "Upgrade Debian source package gnutls28 to 3.8.9-3+deb13u4 (base-image refresh). Priority P3.",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-49261 \u2014 mariadb 1:11.8.6-0+deb13u1 (dpkg:mariadb)",
+   "product_status": {
+    "known_not_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: mariadb 1:11.8.6-0+deb13u1 at dpkg:mariadb (statement scoped to this copy). Verdict not_affected, justification vulnerable_code_not_present, decisive rung F4, priority \u2014. Evidence file: evidence/CVE-2026-49261__mariadb@dpkg.md. Scanner severity Critical; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-49261",
+   "flags": [
+    {
+     "label": "vulnerable_code_not_present",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-48165 \u2014 mariadb 1:11.8.6-0+deb13u1 (dpkg:mariadb)",
+   "product_status": {
+    "known_not_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: mariadb 1:11.8.6-0+deb13u1 at dpkg:mariadb (statement scoped to this copy). Verdict not_affected, justification vulnerable_code_not_present, decisive rung F4, priority \u2014. Evidence file: evidence/CVE-2026-48165__mariadb@dpkg.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-48165",
+   "flags": [
+    {
+     "label": "vulnerable_code_not_present",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-56379 \u2014 imagemagick 8:7.1.1.43+dfsg1-1+deb13u7 (dpkg:imagemagick)",
+   "product_status": {
+    "known_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: imagemagick 8:7.1.1.43+dfsg1-1+deb13u7 at dpkg:imagemagick (statement scoped to this copy). Verdict affected, decisive rung F2, priority P1. Evidence file: evidence/CVE-2026-56379__imagemagick@dpkg.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-56379",
+   "remediations": [
+    {
+     "category": "vendor_fix",
+     "details": "Upgrade Debian source package imagemagick to 8:7.1.1.43+dfsg1-1+deb13u8 (base-image refresh). Priority P1.",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-4424 \u2014 libarchive 3.7.4-4 (dpkg:libarchive)",
+   "product_status": {
+    "known_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: libarchive 3.7.4-4 at dpkg:libarchive (statement scoped to this copy). Verdict affected, decisive rung F2, priority P3. Evidence file: evidence/CVE-2026-4424__libarchive@dpkg.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-4424",
+   "remediations": [
+    {
+     "category": "vendor_fix",
+     "details": "Upgrade Debian source package libarchive to 3.7.4-4+deb13u1 (base-image refresh). Priority P3.",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-33845 \u2014 gnutls28 3.8.9-3+deb13u2 (dpkg:gnutls28)",
+   "product_status": {
+    "known_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: gnutls28 3.8.9-3+deb13u2 at dpkg:gnutls28 (statement scoped to this copy). Verdict affected, decisive rung F2, priority P3. Evidence file: evidence/CVE-2026-33845__gnutls28@dpkg.md. Scanner severity Critical; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-33845",
+   "remediations": [
+    {
+     "category": "vendor_fix",
+     "details": "Upgrade Debian source package gnutls28 to 3.8.9-3+deb13u4 (base-image refresh). Priority P3.",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-27135 \u2014 nghttp2 1.64.0-1.1 (dpkg:nghttp2)",
+   "product_status": {
+    "known_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: nghttp2 1.64.0-1.1 at dpkg:nghttp2 (statement scoped to this copy). Verdict affected, decisive rung F2, priority P3. Evidence file: evidence/CVE-2026-27135__nghttp2@dpkg.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-27135",
+   "remediations": [
+    {
+     "category": "vendor_fix",
+     "details": "Upgrade Debian source package nghttp2 to 1.64.0-1.1+deb13u1 (base-image refresh). Priority P3.",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-21413 \u2014 libraw 0.21.4-2 (dpkg:libraw)",
+   "product_status": {
+    "under_investigation": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: libraw 0.21.4-2 at dpkg:libraw (statement scoped to this copy). Verdict under_investigation, decisive rung none, priority \u2014. Evidence file: evidence/CVE-2026-21413__libraw@dpkg.md. Scanner severity Critical; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    },
+    {
+     "category": "other",
+     "title": "Missing evidence",
+     "text": "See 'Caveats & revisit triggers' in the evidence file for exactly what evidence is missing and where it would come from."
+    }
+   ],
+   "cve": "CVE-2026-21413"
+  },
+  {
+   "title": "CVE-2026-55200 \u2014 libssh2 1.11.1-1 (dpkg:libssh2)",
+   "product_status": {
+    "known_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: libssh2 1.11.1-1 at dpkg:libssh2 (statement scoped to this copy). Verdict affected, decisive rung F2, priority P3. Evidence file: evidence/CVE-2026-55200__libssh2@dpkg.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-55200",
+   "remediations": [
+    {
+     "category": "vendor_fix",
+     "details": "Upgrade Debian source package libssh2 to 1.11.1-1+deb13u1 (base-image refresh). Priority P3.",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-5260 \u2014 gnutls28 3.8.9-3+deb13u2 (dpkg:gnutls28)",
+   "product_status": {
+    "known_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: gnutls28 3.8.9-3+deb13u2 at dpkg:gnutls28 (statement scoped to this copy). Verdict affected, decisive rung F2, priority P3. Evidence file: evidence/CVE-2026-5260__gnutls28@dpkg.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-5260",
+   "remediations": [
+    {
+     "category": "vendor_fix",
+     "details": "Upgrade Debian source package gnutls28 to 3.8.9-3+deb13u4 (base-image refresh). Priority P3.",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-3805 \u2014 curl 8.14.1-2+deb13u2 (dpkg:curl)",
+   "product_status": {
+    "known_not_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: curl 8.14.1-2+deb13u2 at dpkg:curl (statement scoped to this copy). Verdict not_affected, justification vulnerable_code_not_in_execute_path, decisive rung F5, priority \u2014. Evidence file: evidence/CVE-2026-3805__curl@dpkg.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-3805",
+   "flags": [
+    {
+     "label": "vulnerable_code_not_in_execute_path",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-4111 \u2014 libarchive 3.7.4-4 (dpkg:libarchive)",
+   "product_status": {
+    "known_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: libarchive 3.7.4-4 at dpkg:libarchive (statement scoped to this copy). Verdict affected, decisive rung F2, priority P3. Evidence file: evidence/CVE-2026-4111__libarchive@dpkg.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-4111",
+   "remediations": [
+    {
+     "category": "vendor_fix",
+     "details": "Upgrade Debian source package libarchive to 3.7.4-4+deb13u1 (base-image refresh). Priority P3.",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-42764 \u2014 openssl 3.5.5-1~deb13u2 (dpkg:openssl)",
+   "product_status": {
+    "known_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: openssl 3.5.5-1~deb13u2 at dpkg:openssl (statement scoped to this copy). Verdict affected, decisive rung F2, priority P2. Evidence file: evidence/CVE-2026-42764__openssl@dpkg.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-42764",
+   "remediations": [
+    {
+     "category": "vendor_fix",
+     "details": "Upgrade Debian source package openssl to 3.5.6-1~deb13u2 (base-image refresh). Priority P2.",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-6473 \u2014 postgresql-17 17.9-0+deb13u1 (dpkg:postgresql-17)",
+   "product_status": {
+    "known_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: postgresql-17 17.9-0+deb13u1 at dpkg:postgresql-17 (statement scoped to this copy). Verdict affected, decisive rung F2, priority P2. Evidence file: evidence/CVE-2026-6473__postgresql-17@dpkg.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-6473",
+   "remediations": [
+    {
+     "category": "vendor_fix",
+     "details": "Upgrade Debian source package postgresql-17 to 17.10-0+deb13u1 (base-image refresh). Priority P2.",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-48163 \u2014 mariadb 1:11.8.6-0+deb13u1 (dpkg:mariadb)",
+   "product_status": {
+    "known_not_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: mariadb 1:11.8.6-0+deb13u1 at dpkg:mariadb (statement scoped to this copy). Verdict not_affected, justification vulnerable_code_not_present, decisive rung F4, priority \u2014. Evidence file: evidence/CVE-2026-48163__mariadb@dpkg.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-48163",
+   "flags": [
+    {
+     "label": "vulnerable_code_not_present",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-20889 \u2014 libraw 0.21.4-2 (dpkg:libraw)",
+   "product_status": {
+    "under_investigation": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: libraw 0.21.4-2 at dpkg:libraw (statement scoped to this copy). Verdict under_investigation, decisive rung none, priority \u2014. Evidence file: evidence/CVE-2026-20889__libraw@dpkg.md. Scanner severity Critical; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    },
+    {
+     "category": "other",
+     "title": "Missing evidence",
+     "text": "See 'Caveats & revisit triggers' in the evidence file for exactly what evidence is missing and where it would come from."
+    }
+   ],
+   "cve": "CVE-2026-20889"
+  },
+  {
+   "title": "CVE-2026-3731 \u2014 libssh 0.11.2-1+deb13u1 (dpkg:libssh)",
+   "product_status": {
+    "known_not_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: libssh 0.11.2-1+deb13u1 at dpkg:libssh (statement scoped to this copy). Verdict not_affected, justification vulnerable_code_not_in_execute_path, decisive rung F5, priority \u2014. Evidence file: evidence/CVE-2026-3731__libssh@dpkg.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-3731",
+   "flags": [
+    {
+     "label": "vulnerable_code_not_in_execute_path",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-11527 \u2014 libconfig-inifiles-perl 3.000003-3 (dpkg:libconfig-inifiles-perl)",
+   "product_status": {
+    "known_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: libconfig-inifiles-perl 3.000003-3 at dpkg:libconfig-inifiles-perl (statement scoped to this copy). Verdict affected, decisive rung F2, priority P3. Evidence file: evidence/CVE-2026-11527__libconfig-inifiles-perl@dpkg.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-11527",
+   "remediations": [
+    {
+     "category": "vendor_fix",
+     "details": "Upgrade Debian source package libconfig-inifiles-perl to 3.000003-3+deb13u1 (base-image refresh). Priority P3.",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-26740 \u2014 giflib 5.2.2-1 (dpkg:giflib)",
+   "product_status": {
+    "known_not_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: giflib 5.2.2-1 at dpkg:giflib (statement scoped to this copy). Verdict not_affected, justification vulnerable_code_not_in_execute_path, decisive rung F5, priority \u2014. Evidence file: evidence/CVE-2026-26740__giflib@dpkg.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-26740",
+   "flags": [
+    {
+     "label": "vulnerable_code_not_in_execute_path",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-0966 \u2014 libssh 0.11.2-1+deb13u1 (dpkg:libssh)",
+   "product_status": {
+    "known_not_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: libssh 0.11.2-1+deb13u1 at dpkg:libssh (statement scoped to this copy). Verdict not_affected, justification vulnerable_code_not_in_execute_path, decisive rung F5, priority \u2014. Evidence file: evidence/CVE-2026-0966__libssh@dpkg.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-0966",
+   "flags": [
+    {
+     "label": "vulnerable_code_not_in_execute_path",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-44168 \u2014 mariadb 1:11.8.6-0+deb13u1 (dpkg:mariadb)",
+   "product_status": {
+    "known_not_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: mariadb 1:11.8.6-0+deb13u1 at dpkg:mariadb (statement scoped to this copy). Verdict not_affected, justification vulnerable_code_not_present, decisive rung F4, priority \u2014. Evidence file: evidence/CVE-2026-44168__mariadb@dpkg.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-44168",
+   "flags": [
+    {
+     "label": "vulnerable_code_not_present",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-33901 \u2014 imagemagick 8:7.1.1.43+dfsg1-1+deb13u7 (dpkg:imagemagick)",
+   "product_status": {
+    "known_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: imagemagick 8:7.1.1.43+dfsg1-1+deb13u7 at dpkg:imagemagick (statement scoped to this copy). Verdict affected, decisive rung F2, priority P1. Evidence file: evidence/CVE-2026-33901__imagemagick@dpkg.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-33901",
+   "remediations": [
+    {
+     "category": "vendor_fix",
+     "details": "Upgrade Debian source package imagemagick to 8:7.1.1.43+dfsg1-1+deb13u8 (base-image refresh). Priority P1.",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-3833 \u2014 gnutls28 3.8.9-3+deb13u2 (dpkg:gnutls28)",
+   "product_status": {
+    "known_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: gnutls28 3.8.9-3+deb13u2 at dpkg:gnutls28 (statement scoped to this copy). Verdict affected, decisive rung F2, priority P3. Evidence file: evidence/CVE-2026-3833__gnutls28@dpkg.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-3833",
+   "remediations": [
+    {
+     "category": "vendor_fix",
+     "details": "Upgrade Debian source package gnutls28 to 3.8.9-3+deb13u4 (base-image refresh). Priority P3.",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-24660 \u2014 libraw 0.21.4-2 (dpkg:libraw)",
+   "product_status": {
+    "under_investigation": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: libraw 0.21.4-2 at dpkg:libraw (statement scoped to this copy). Verdict under_investigation, decisive rung none, priority \u2014. Evidence file: evidence/CVE-2026-24660__libraw@dpkg.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    },
+    {
+     "category": "other",
+     "title": "Missing evidence",
+     "text": "See 'Caveats & revisit triggers' in the evidence file for exactly what evidence is missing and where it would come from."
+    }
+   ],
+   "cve": "CVE-2026-24660"
+  },
+  {
+   "title": "CVE-2026-6478 \u2014 postgresql-17 17.9-0+deb13u1 (dpkg:postgresql-17)",
+   "product_status": {
+    "known_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: postgresql-17 17.9-0+deb13u1 at dpkg:postgresql-17 (statement scoped to this copy). Verdict affected, decisive rung F2, priority P2. Evidence file: evidence/CVE-2026-6478__postgresql-17@dpkg.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-6478",
+   "remediations": [
+    {
+     "category": "vendor_fix",
+     "details": "Upgrade Debian source package postgresql-17 to 17.10-0+deb13u1 (base-image refresh). Priority P2.",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-5773 \u2014 curl 8.14.1-2+deb13u2 (dpkg:curl)",
+   "product_status": {
+    "known_not_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: curl 8.14.1-2+deb13u2 at dpkg:curl (statement scoped to this copy). Verdict not_affected, justification vulnerable_code_not_in_execute_path, decisive rung F5, priority \u2014. Evidence file: evidence/CVE-2026-5773__curl@dpkg.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-5773",
+   "flags": [
+    {
+     "label": "vulnerable_code_not_in_execute_path",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-32740 \u2014 libheif 1.19.8-1 (dpkg:libheif)",
+   "product_status": {
+    "known_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: libheif 1.19.8-1 at dpkg:libheif (statement scoped to this copy). Verdict affected, decisive rung F5, priority P1. Evidence file: evidence/CVE-2026-32740__libheif@dpkg.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-32740",
+   "remediations": [
+    {
+     "category": "none_available",
+     "details": "No fixed version available at triage time; track the distro/upstream tracker. Priority P1.",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-34180 \u2014 openssl 3.5.5-1~deb13u2 (dpkg:openssl)",
+   "product_status": {
+    "known_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: openssl 3.5.5-1~deb13u2 at dpkg:openssl (statement scoped to this copy). Verdict affected, decisive rung F2, priority P2. Evidence file: evidence/CVE-2026-34180__openssl@dpkg.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-34180",
+   "remediations": [
+    {
+     "category": "vendor_fix",
+     "details": "Upgrade Debian source package openssl to 3.5.6-1~deb13u2 (base-image refresh). Priority P2.",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-34183 \u2014 openssl 3.5.5-1~deb13u2 (dpkg:openssl)",
+   "product_status": {
+    "known_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: openssl 3.5.5-1~deb13u2 at dpkg:openssl (statement scoped to this copy). Verdict affected, decisive rung F2, priority P2. Evidence file: evidence/CVE-2026-34183__openssl@dpkg.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-34183",
+   "remediations": [
+    {
+     "category": "vendor_fix",
+     "details": "Upgrade Debian source package openssl to 3.5.6-1~deb13u2 (base-image refresh). Priority P2.",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-33908 \u2014 imagemagick 8:7.1.1.43+dfsg1-1+deb13u7 (dpkg:imagemagick)",
+   "product_status": {
+    "known_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: imagemagick 8:7.1.1.43+dfsg1-1+deb13u7 at dpkg:imagemagick (statement scoped to this copy). Verdict affected, decisive rung F2, priority P1. Evidence file: evidence/CVE-2026-33908__imagemagick@dpkg.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-33908",
+   "remediations": [
+    {
+     "category": "vendor_fix",
+     "details": "Upgrade Debian source package imagemagick to 8:7.1.1.43+dfsg1-1+deb13u8 (base-image refresh). Priority P1.",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-34980 \u2014 cups 2.4.10-3+deb13u2 (dpkg:cups)",
+   "product_status": {
+    "known_not_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: cups 2.4.10-3+deb13u2 at dpkg:cups (statement scoped to this copy). Verdict not_affected, justification vulnerable_code_not_present, decisive rung F4, priority \u2014. Evidence file: evidence/CVE-2026-34980__cups@dpkg.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-34980",
+   "flags": [
+    {
+     "label": "vulnerable_code_not_present",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-45031 \u2014 imagemagick 8:7.1.1.43+dfsg1-1+deb13u7 (dpkg:imagemagick)",
+   "product_status": {
+    "known_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: imagemagick 8:7.1.1.43+dfsg1-1+deb13u7 at dpkg:imagemagick (statement scoped to this copy). Verdict affected, decisive rung F2, priority P1. Evidence file: evidence/CVE-2026-45031__imagemagick@dpkg.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-45031",
+   "remediations": [
+    {
+     "category": "vendor_fix",
+     "details": "Upgrade Debian source package imagemagick to 8:7.1.1.43+dfsg1-1+deb13u9 (base-image refresh). Priority P1.",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-8461 \u2014 ffmpeg 7:7.1.3-0+deb13u1 (dpkg:ffmpeg)",
+   "product_status": {
+    "known_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: ffmpeg 7:7.1.3-0+deb13u1 at dpkg:ffmpeg (statement scoped to this copy). Verdict affected, decisive rung F2, priority P2. Evidence file: evidence/CVE-2026-8461__ffmpeg@dpkg.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-8461",
+   "remediations": [
+    {
+     "category": "vendor_fix",
+     "details": "Upgrade Debian source package ffmpeg to 7:7.1.5-0+deb13u1 (base-image refresh). Priority P2.",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-32636 \u2014 imagemagick 8:7.1.1.43+dfsg1-1+deb13u7 (dpkg:imagemagick)",
+   "product_status": {
+    "known_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: imagemagick 8:7.1.1.43+dfsg1-1+deb13u7 at dpkg:imagemagick (statement scoped to this copy). Verdict affected, decisive rung F2, priority P1. Evidence file: evidence/CVE-2026-32636__imagemagick@dpkg.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-32636",
+   "remediations": [
+    {
+     "category": "vendor_fix",
+     "details": "Upgrade Debian source package imagemagick to 8:7.1.1.43+dfsg1-1+deb13u8 (base-image refresh). Priority P1.",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-42011 \u2014 gnutls28 3.8.9-3+deb13u2 (dpkg:gnutls28)",
+   "product_status": {
+    "known_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: gnutls28 3.8.9-3+deb13u2 at dpkg:gnutls28 (statement scoped to this copy). Verdict affected, decisive rung F2, priority P3. Evidence file: evidence/CVE-2026-42011__gnutls28@dpkg.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-42011",
+   "remediations": [
+    {
+     "category": "vendor_fix",
+     "details": "Upgrade Debian source package gnutls28 to 3.8.9-3+deb13u4 (base-image refresh). Priority P3.",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-6479 \u2014 postgresql-17 17.9-0+deb13u1 (dpkg:postgresql-17)",
+   "product_status": {
+    "known_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: postgresql-17 17.9-0+deb13u1 at dpkg:postgresql-17 (statement scoped to this copy). Verdict affected, decisive rung F2, priority P2. Evidence file: evidence/CVE-2026-6479__postgresql-17@dpkg.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-6479",
+   "remediations": [
+    {
+     "category": "vendor_fix",
+     "details": "Upgrade Debian source package postgresql-17 to 17.10-0+deb13u1 (base-image refresh). Priority P2.",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-7598 \u2014 libssh2 1.11.1-1 (dpkg:libssh2)",
+   "product_status": {
+    "known_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: libssh2 1.11.1-1 at dpkg:libssh2 (statement scoped to this copy). Verdict affected, decisive rung F2, priority P3. Evidence file: evidence/CVE-2026-7598__libssh2@dpkg.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-7598",
+   "remediations": [
+    {
+     "category": "vendor_fix",
+     "details": "Upgrade Debian source package libssh2 to 1.11.1-1+deb13u1 (base-image refresh). Priority P3.",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-6477 \u2014 postgresql-17 17.9-0+deb13u1 (dpkg:postgresql-17)",
+   "product_status": {
+    "known_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: postgresql-17 17.9-0+deb13u1 at dpkg:postgresql-17 (statement scoped to this copy). Verdict affected, decisive rung F2, priority P2. Evidence file: evidence/CVE-2026-6477__postgresql-17@dpkg.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-6477",
+   "remediations": [
+    {
+     "category": "vendor_fix",
+     "details": "Upgrade Debian source package postgresql-17 to 17.10-0+deb13u1 (base-image refresh). Priority P2.",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-20884 \u2014 libraw 0.21.4-2 (dpkg:libraw)",
+   "product_status": {
+    "under_investigation": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: libraw 0.21.4-2 at dpkg:libraw (statement scoped to this copy). Verdict under_investigation, decisive rung none, priority \u2014. Evidence file: evidence/CVE-2026-20884__libraw@dpkg.md. Scanner severity Critical; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    },
+    {
+     "category": "other",
+     "title": "Missing evidence",
+     "text": "See 'Caveats & revisit triggers' in the evidence file for exactly what evidence is missing and where it would come from."
+    }
+   ],
+   "cve": "CVE-2026-20884"
+  },
+  {
+   "title": "CVE-2026-24450 \u2014 libraw 0.21.4-2 (dpkg:libraw)",
+   "product_status": {
+    "under_investigation": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: libraw 0.21.4-2 at dpkg:libraw (statement scoped to this copy). Verdict under_investigation, decisive rung none, priority \u2014. Evidence file: evidence/CVE-2026-24450__libraw@dpkg.md. Scanner severity Critical; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    },
+    {
+     "category": "other",
+     "title": "Missing evidence",
+     "text": "See 'Caveats & revisit triggers' in the evidence file for exactly what evidence is missing and where it would come from."
+    }
+   ],
+   "cve": "CVE-2026-24450"
+  },
+  {
+   "title": "CVE-2026-5450 \u2014 glibc 2.41-12+deb13u2 (dpkg:glibc)",
+   "product_status": {
+    "known_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: glibc 2.41-12+deb13u2 at dpkg:glibc (statement scoped to this copy). Verdict affected, decisive rung none, priority P3. Evidence file: evidence/CVE-2026-5450__glibc@dpkg.md. Scanner severity Critical; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-5450",
+   "remediations": [
+    {
+     "category": "no_fix_planned",
+     "details": "No fixed version available at triage time; track the distro/upstream tracker. Priority P3.",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-45664 \u2014 imagemagick 8:7.1.1.43+dfsg1-1+deb13u7 (dpkg:imagemagick)",
+   "product_status": {
+    "known_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: imagemagick 8:7.1.1.43+dfsg1-1+deb13u7 at dpkg:imagemagick (statement scoped to this copy). Verdict affected, decisive rung F2, priority P1. Evidence file: evidence/CVE-2026-45664__imagemagick@dpkg.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-45664",
+   "remediations": [
+    {
+     "category": "vendor_fix",
+     "details": "Upgrade Debian source package imagemagick to 8:7.1.1.43+dfsg1-1+deb13u9 (base-image refresh). Priority P1.",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-46520 \u2014 imagemagick 8:7.1.1.43+dfsg1-1+deb13u7 (dpkg:imagemagick)",
+   "product_status": {
+    "known_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: imagemagick 8:7.1.1.43+dfsg1-1+deb13u7 at dpkg:imagemagick (statement scoped to this copy). Verdict affected, decisive rung F2, priority P1. Evidence file: evidence/CVE-2026-46520__imagemagick@dpkg.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-46520",
+   "remediations": [
+    {
+     "category": "vendor_fix",
+     "details": "Upgrade Debian source package imagemagick to 8:7.1.1.43+dfsg1-1+deb13u9 (base-image refresh). Priority P1.",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-9538 \u2014 perl 5.40.1-6 (dpkg:perl)",
+   "product_status": {
+    "known_not_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: perl 5.40.1-6 at dpkg:perl (statement scoped to this copy). Verdict not_affected, justification vulnerable_code_not_in_execute_path, decisive rung F5, priority \u2014. Evidence file: evidence/CVE-2026-9538__perl@dpkg.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-9538",
+   "flags": [
+    {
+     "label": "vulnerable_code_not_in_execute_path",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-33900 \u2014 imagemagick 8:7.1.1.43+dfsg1-1+deb13u7 (dpkg:imagemagick)",
+   "product_status": {
+    "known_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: imagemagick 8:7.1.1.43+dfsg1-1+deb13u7 at dpkg:imagemagick (statement scoped to this copy). Verdict affected, decisive rung F2, priority P1. Evidence file: evidence/CVE-2026-33900__imagemagick@dpkg.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-33900",
+   "remediations": [
+    {
+     "category": "vendor_fix",
+     "details": "Upgrade Debian source package imagemagick to 8:7.1.1.43+dfsg1-1+deb13u8 (base-image refresh). Priority P1.",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-42496 \u2014 perl 5.40.1-6 (dpkg:perl)",
+   "product_status": {
+    "known_not_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: perl 5.40.1-6 at dpkg:perl (statement scoped to this copy). Verdict not_affected, justification vulnerable_code_not_in_execute_path, decisive rung F5, priority \u2014. Evidence file: evidence/CVE-2026-42496__perl@dpkg.md. Scanner severity Critical; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-42496",
+   "flags": [
+    {
+     "label": "vulnerable_code_not_in_execute_path",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-45186 \u2014 expat 2.7.1-2 (dpkg:expat)",
+   "product_status": {
+    "known_not_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: expat 2.7.1-2 at dpkg:expat (statement scoped to this copy). Verdict not_affected, justification vulnerable_code_not_in_execute_path, decisive rung F5, priority \u2014. Evidence file: evidence/CVE-2026-45186__expat@dpkg.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-45186",
+   "flags": [
+    {
+     "label": "vulnerable_code_not_in_execute_path",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-42013 \u2014 gnutls28 3.8.9-3+deb13u2 (dpkg:gnutls28)",
+   "product_status": {
+    "known_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: gnutls28 3.8.9-3+deb13u2 at dpkg:gnutls28 (statement scoped to this copy). Verdict affected, decisive rung F2, priority P3. Evidence file: evidence/CVE-2026-42013__gnutls28@dpkg.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-42013",
+   "remediations": [
+    {
+     "category": "vendor_fix",
+     "details": "Upgrade Debian source package gnutls28 to 3.8.9-3+deb13u4 (base-image refresh). Priority P3.",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-24882 \u2014 gnupg2 2.4.7-21+deb13u1 (dpkg:gnupg2)",
+   "product_status": {
+    "known_not_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: gnupg2 2.4.7-21+deb13u1 at dpkg:gnupg2 (statement scoped to this copy). Verdict not_affected, justification vulnerable_code_not_in_execute_path, decisive rung F5, priority \u2014. Evidence file: evidence/CVE-2026-24882__gnupg2@dpkg.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-24882",
+   "flags": [
+    {
+     "label": "vulnerable_code_not_in_execute_path",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-44172 \u2014 mariadb 1:11.8.6-0+deb13u1 (dpkg:mariadb)",
+   "product_status": {
+    "known_not_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: mariadb 1:11.8.6-0+deb13u1 at dpkg:mariadb (statement scoped to this copy). Verdict not_affected, justification impact_statement, decisive rung F5, priority \u2014. Evidence file: evidence/CVE-2026-44172__mariadb@dpkg.md. Scanner severity Critical; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-44172",
+   "threats": [
+    {
+     "category": "impact",
+     "details": "**not_affected** (impact_statement; decisive rung F5). This is a client-side escaping flaw in the MariaDB connector: applications that escape input with mysql_real_escape_string() while the connection uses NO_BACKSLASH_ESCAPES sql_mode can be SQL-injected. Paperless uses Django's ORM with parameterized queries via mysqlclient and never sets NO_BACKSLASH_ESCAPES (no OPTIONS/init_command sql_mode override in settings.py DATABASES); the database and its sql_mode are operator-configured.",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-58015 \u2014 glib2.0 2.84.4-3~deb13u2 (dpkg:glib2.0)",
+   "product_status": {
+    "known_not_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: glib2.0 2.84.4-3~deb13u2 at dpkg:glib2.0 (statement scoped to this copy). Verdict not_affected, justification vulnerable_code_not_in_execute_path, decisive rung F5, priority \u2014. Evidence file: evidence/CVE-2026-58015__glib2.0@dpkg.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-58015",
+   "flags": [
+    {
+     "label": "vulnerable_code_not_in_execute_path",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-42497 \u2014 perl 5.40.1-6 (dpkg:perl)",
+   "product_status": {
+    "known_not_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: perl 5.40.1-6 at dpkg:perl (statement scoped to this copy). Verdict not_affected, justification vulnerable_code_not_in_execute_path, decisive rung F5, priority \u2014. Evidence file: evidence/CVE-2026-42497__perl@dpkg.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-42497",
+   "flags": [
+    {
+     "label": "vulnerable_code_not_in_execute_path",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2025-69720 \u2014 ncurses 6.5+20250216-2 (dpkg:ncurses)",
+   "product_status": {
+    "known_not_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: ncurses 6.5+20250216-2 at dpkg:ncurses (statement scoped to this copy). Verdict not_affected, justification vulnerable_code_not_in_execute_path, decisive rung F5, priority \u2014. Evidence file: evidence/CVE-2025-69720__ncurses@dpkg.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2025-69720",
+   "flags": [
+    {
+     "label": "vulnerable_code_not_in_execute_path",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-55199 \u2014 libssh2 1.11.1-1 (dpkg:libssh2)",
+   "product_status": {
+    "known_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: libssh2 1.11.1-1 at dpkg:libssh2 (statement scoped to this copy). Verdict affected, decisive rung F2, priority P3. Evidence file: evidence/CVE-2026-55199__libssh2@dpkg.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-55199",
+   "remediations": [
+    {
+     "category": "vendor_fix",
+     "details": "Upgrade Debian source package libssh2 to 1.11.1-1+deb13u1 (base-image refresh). Priority P3.",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-56211 \u2014 aom 3.12.1-1 (dpkg:aom)",
+   "product_status": {
+    "known_not_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: aom 3.12.1-1 at dpkg:aom (statement scoped to this copy). Verdict not_affected, justification vulnerable_code_not_in_execute_path, decisive rung F5, priority \u2014. Evidence file: evidence/CVE-2026-56211__aom@dpkg.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-56211",
+   "flags": [
+    {
+     "label": "vulnerable_code_not_in_execute_path",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-8376 \u2014 perl 5.40.1-6 (dpkg:perl)",
+   "product_status": {
+    "known_not_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: perl 5.40.1-6 at dpkg:perl (statement scoped to this copy). Verdict not_affected, justification impact_statement, decisive rung F4, priority \u2014. Evidence file: evidence/CVE-2026-8376__perl@dpkg.md. Scanner severity Critical; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-8376",
+   "threats": [
+    {
+     "category": "impact",
+     "details": "**not_affected** (impact_statement; decisive rung F4). Heap overflow when compiling certain regexes on 32-bit builds. This image is linux/amd64 (64-bit, per image config architecture: amd64), so the advisory's precondition fails on platform alone; additionally no runtime perl execution occurs (see CVE-2026-9538).",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-34876 \u2014 mbedtls 3.6.5-0.1~deb13u1 (dpkg:mbedtls)",
+   "product_status": {
+    "known_not_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: mbedtls 3.6.5-0.1~deb13u1 at dpkg:mbedtls (statement scoped to this copy). Verdict not_affected, justification vulnerable_code_not_in_execute_path, decisive rung F5, priority \u2014. Evidence file: evidence/CVE-2026-34876__mbedtls@dpkg.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-34876",
+   "flags": [
+    {
+     "label": "vulnerable_code_not_in_execute_path",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-12087 \u2014 perl 5.40.1-6 (dpkg:perl)",
+   "product_status": {
+    "known_not_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: perl 5.40.1-6 at dpkg:perl (statement scoped to this copy). Verdict not_affected, justification vulnerable_code_not_in_execute_path, decisive rung F5, priority \u2014. Evidence file: evidence/CVE-2026-12087__perl@dpkg.md. Scanner severity Critical; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-12087",
+   "flags": [
+    {
+     "label": "vulnerable_code_not_in_execute_path",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-41080 \u2014 expat 2.7.1-2 (dpkg:expat)",
+   "product_status": {
+    "known_not_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: expat 2.7.1-2 at dpkg:expat (statement scoped to this copy). Verdict not_affected, justification vulnerable_code_not_in_execute_path, decisive rung F5, priority \u2014. Evidence file: evidence/CVE-2026-41080__expat@dpkg.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-41080",
+   "flags": [
+    {
+     "label": "vulnerable_code_not_in_execute_path",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-6637 \u2014 postgresql-17 17.9-0+deb13u1 (dpkg:postgresql-17)",
+   "product_status": {
+    "known_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: postgresql-17 17.9-0+deb13u1 at dpkg:postgresql-17 (statement scoped to this copy). Verdict affected, decisive rung F2, priority P2. Evidence file: evidence/CVE-2026-6637__postgresql-17@dpkg.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-6637",
+   "remediations": [
+    {
+     "category": "vendor_fix",
+     "details": "Upgrade Debian source package postgresql-17 to 17.10-0+deb13u1 (base-image refresh). Priority P2.",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-48959 \u2014 perl 5.40.1-6 (dpkg:perl)",
+   "product_status": {
+    "known_not_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: perl 5.40.1-6 at dpkg:perl (statement scoped to this copy). Verdict not_affected, justification vulnerable_code_not_in_execute_path, decisive rung F5, priority \u2014. Evidence file: evidence/CVE-2026-48959__perl@dpkg.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-48959",
+   "flags": [
+    {
+     "label": "vulnerable_code_not_in_execute_path",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-58016 \u2014 glib2.0 2.84.4-3~deb13u2 (dpkg:glib2.0)",
+   "product_status": {
+    "known_not_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: glib2.0 2.84.4-3~deb13u2 at dpkg:glib2.0 (statement scoped to this copy). Verdict not_affected, justification vulnerable_code_not_in_execute_path, decisive rung F5, priority \u2014. Evidence file: evidence/CVE-2026-58016__glib2.0@dpkg.md. Scanner severity Critical; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-58016",
+   "flags": [
+    {
+     "label": "vulnerable_code_not_in_execute_path",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2025-70103 \u2014 jpeg-xl 0.11.1-4 (dpkg:jpeg-xl)",
+   "product_status": {
+    "known_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: jpeg-xl 0.11.1-4 at dpkg:jpeg-xl (statement scoped to this copy). Verdict affected, decisive rung F2, priority P3. Evidence file: evidence/CVE-2025-70103__jpeg-xl@dpkg.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2025-70103",
+   "remediations": [
+    {
+     "category": "vendor_fix",
+     "details": "Upgrade Debian source package jpeg-xl to 0.11.2-0.1~deb13u2 (base-image refresh). Priority P3.",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-34875 \u2014 mbedtls 3.6.5-0.1~deb13u1 (dpkg:mbedtls)",
+   "product_status": {
+    "known_not_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: mbedtls 3.6.5-0.1~deb13u1 at dpkg:mbedtls (statement scoped to this copy). Verdict not_affected, justification vulnerable_code_not_in_execute_path, decisive rung F5, priority \u2014. Evidence file: evidence/CVE-2026-34875__mbedtls@dpkg.md. Scanner severity Critical; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-34875",
+   "flags": [
+    {
+     "label": "vulnerable_code_not_in_execute_path",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-41254 \u2014 lcms2 2.16-2 (dpkg:lcms2)",
+   "product_status": {
+    "known_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: lcms2 2.16-2 at dpkg:lcms2 (statement scoped to this copy). Verdict affected, decisive rung F2, priority P2. Evidence file: evidence/CVE-2026-41254__lcms2@dpkg.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-41254",
+   "remediations": [
+    {
+     "category": "vendor_fix",
+     "details": "Upgrade Debian source package lcms2 to 2.16-2+deb13u2 (base-image refresh). Priority P2.",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-7383 \u2014 openssl 3.5.5-1~deb13u2 (dpkg:openssl)",
+   "product_status": {
+    "known_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: openssl 3.5.5-1~deb13u2 at dpkg:openssl (statement scoped to this copy). Verdict affected, decisive rung F2, priority P2. Evidence file: evidence/CVE-2026-7383__openssl@dpkg.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-7383",
+   "remediations": [
+    {
+     "category": "vendor_fix",
+     "details": "Upgrade Debian source package openssl to 3.5.6-1~deb13u2 (base-image refresh). Priority P2.",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-4046 \u2014 glibc 2.41-12+deb13u2 (dpkg:glibc)",
+   "product_status": {
+    "known_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: glibc 2.41-12+deb13u2 at dpkg:glibc (statement scoped to this copy). Verdict affected, decisive rung F2, priority P2. Evidence file: evidence/CVE-2026-4046__glibc@dpkg.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-4046",
+   "remediations": [
+    {
+     "category": "vendor_fix",
+     "details": "Upgrade Debian source package glibc to 2.41-12+deb13u3 (base-image refresh). Priority P2.",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-42012 \u2014 gnutls28 3.8.9-3+deb13u2 (dpkg:gnutls28)",
+   "product_status": {
+    "known_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: gnutls28 3.8.9-3+deb13u2 at dpkg:gnutls28 (statement scoped to this copy). Verdict affected, decisive rung F2, priority P3. Evidence file: evidence/CVE-2026-42012__gnutls28@dpkg.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-42012",
+   "remediations": [
+    {
+     "category": "vendor_fix",
+     "details": "Upgrade Debian source package gnutls28 to 3.8.9-3+deb13u4 (base-image refresh). Priority P3.",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-53461 \u2014 imagemagick 8:7.1.1.43+dfsg1-1+deb13u7 (dpkg:imagemagick)",
+   "product_status": {
+    "known_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: imagemagick 8:7.1.1.43+dfsg1-1+deb13u7 at dpkg:imagemagick (statement scoped to this copy). Verdict affected, decisive rung F2, priority P1. Evidence file: evidence/CVE-2026-53461__imagemagick@dpkg.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-53461",
+   "remediations": [
+    {
+     "category": "vendor_fix",
+     "details": "Upgrade Debian source package imagemagick to 8:7.1.1.43+dfsg1-1+deb13u10 (base-image refresh). Priority P1.",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-14164 \u2014 libarchive 3.7.4-4 (dpkg:libarchive)",
+   "product_status": {
+    "known_not_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: libarchive 3.7.4-4 at dpkg:libarchive (statement scoped to this copy). Verdict not_affected, justification vulnerable_code_cannot_be_controlled_by_adversary, decisive rung F5, priority \u2014. Evidence file: evidence/CVE-2026-14164__libarchive@dpkg.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-14164",
+   "flags": [
+    {
+     "label": "vulnerable_code_cannot_be_controlled_by_adversary",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-33164 \u2014 libde265 1.0.15-1 (dpkg:libde265)",
+   "product_status": {
+    "known_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: libde265 1.0.15-1 at dpkg:libde265 (statement scoped to this copy). Verdict affected, decisive rung F5, priority P1. Evidence file: evidence/CVE-2026-33164__libde265@dpkg.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-33164",
+   "remediations": [
+    {
+     "category": "none_available",
+     "details": "No fixed version available at triage time; track the distro/upstream tracker. Priority P1.",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-49218 \u2014 imagemagick 8:7.1.1.43+dfsg1-1+deb13u7 (dpkg:imagemagick)",
+   "product_status": {
+    "known_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: imagemagick 8:7.1.1.43+dfsg1-1+deb13u7 at dpkg:imagemagick (statement scoped to this copy). Verdict affected, decisive rung F2, priority P1. Evidence file: evidence/CVE-2026-49218__imagemagick@dpkg.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-49218",
+   "remediations": [
+    {
+     "category": "vendor_fix",
+     "details": "Upgrade Debian source package imagemagick to 8:7.1.1.43+dfsg1-1+deb13u10 (base-image refresh). Priority P1.",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-53460 \u2014 imagemagick 8:7.1.1.43+dfsg1-1+deb13u7 (dpkg:imagemagick)",
+   "product_status": {
+    "known_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: imagemagick 8:7.1.1.43+dfsg1-1+deb13u7 at dpkg:imagemagick (statement scoped to this copy). Verdict affected, decisive rung F2, priority P1. Evidence file: evidence/CVE-2026-53460__imagemagick@dpkg.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-53460",
+   "remediations": [
+    {
+     "category": "vendor_fix",
+     "details": "Upgrade Debian source package imagemagick to 8:7.1.1.43+dfsg1-1+deb13u10 (base-image refresh). Priority P1.",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-5928 \u2014 glibc 2.41-12+deb13u2 (dpkg:glibc)",
+   "product_status": {
+    "known_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: glibc 2.41-12+deb13u2 at dpkg:glibc (statement scoped to this copy). Verdict affected, decisive rung none, priority P3. Evidence file: evidence/CVE-2026-5928__glibc@dpkg.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-5928",
+   "remediations": [
+    {
+     "category": "no_fix_planned",
+     "details": "No fixed version available at triage time; track the distro/upstream tracker. Priority P3.",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-58011 \u2014 glib2.0 2.84.4-3~deb13u2 (dpkg:glib2.0)",
+   "product_status": {
+    "known_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: glib2.0 2.84.4-3~deb13u2 at dpkg:glib2.0 (statement scoped to this copy). Verdict affected, decisive rung none, priority P3. Evidence file: evidence/CVE-2026-58011__glib2.0@dpkg.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-58011",
+   "remediations": [
+    {
+     "category": "no_fix_planned",
+     "details": "No fixed version available at triage time; track the distro/upstream tracker. Priority P3.",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-32741 \u2014 libheif 1.19.8-1 (dpkg:libheif)",
+   "product_status": {
+    "known_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: libheif 1.19.8-1 at dpkg:libheif (statement scoped to this copy). Verdict affected, decisive rung F5, priority P1. Evidence file: evidence/CVE-2026-32741__libheif@dpkg.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-32741",
+   "remediations": [
+    {
+     "category": "none_available",
+     "details": "No fixed version available at triage time; track the distro/upstream tracker. Priority P1.",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-30997 \u2014 ffmpeg 7:7.1.3-0+deb13u1 (dpkg:ffmpeg)",
+   "product_status": {
+    "known_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: ffmpeg 7:7.1.3-0+deb13u1 at dpkg:ffmpeg (statement scoped to this copy). Verdict affected, decisive rung F2, priority P2. Evidence file: evidence/CVE-2026-30997__ffmpeg@dpkg.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-30997",
+   "remediations": [
+    {
+     "category": "vendor_fix",
+     "details": "Upgrade Debian source package ffmpeg to 7:7.1.5-0+deb13u1 (base-image refresh). Priority P2.",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-58013 \u2014 glib2.0 2.84.4-3~deb13u2 (dpkg:glib2.0)",
+   "product_status": {
+    "known_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: glib2.0 2.84.4-3~deb13u2 at dpkg:glib2.0 (statement scoped to this copy). Verdict affected, decisive rung none, priority P3. Evidence file: evidence/CVE-2026-58013__glib2.0@dpkg.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-58013",
+   "remediations": [
+    {
+     "category": "no_fix_planned",
+     "details": "No fixed version available at triage time; track the distro/upstream tracker. Priority P3.",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-6475 \u2014 postgresql-17 17.9-0+deb13u1 (dpkg:postgresql-17)",
+   "product_status": {
+    "known_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: postgresql-17 17.9-0+deb13u1 at dpkg:postgresql-17 (statement scoped to this copy). Verdict affected, decisive rung F2, priority P2. Evidence file: evidence/CVE-2026-6475__postgresql-17@dpkg.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-6475",
+   "remediations": [
+    {
+     "category": "vendor_fix",
+     "details": "Upgrade Debian source package postgresql-17 to 17.10-0+deb13u1 (base-image refresh). Priority P2.",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-32882 \u2014 libheif 1.19.8-1 (dpkg:libheif)",
+   "product_status": {
+    "known_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: libheif 1.19.8-1 at dpkg:libheif (statement scoped to this copy). Verdict affected, decisive rung F5, priority P1. Evidence file: evidence/CVE-2026-32882__libheif@dpkg.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-32882",
+   "remediations": [
+    {
+     "category": "none_available",
+     "details": "No fixed version available at triage time; track the distro/upstream tracker. Priority P1.",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-58010 \u2014 glib2.0 2.84.4-3~deb13u2 (dpkg:glib2.0)",
+   "product_status": {
+    "known_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: glib2.0 2.84.4-3~deb13u2 at dpkg:glib2.0 (statement scoped to this copy). Verdict affected, decisive rung none, priority P3. Evidence file: evidence/CVE-2026-58010__glib2.0@dpkg.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-58010",
+   "remediations": [
+    {
+     "category": "no_fix_planned",
+     "details": "No fixed version available at triage time; track the distro/upstream tracker. Priority P3.",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-58012 \u2014 glib2.0 2.84.4-3~deb13u2 (dpkg:glib2.0)",
+   "product_status": {
+    "known_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: glib2.0 2.84.4-3~deb13u2 at dpkg:glib2.0 (statement scoped to this copy). Verdict affected, decisive rung none, priority P3. Evidence file: evidence/CVE-2026-58012__glib2.0@dpkg.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-58012",
+   "remediations": [
+    {
+     "category": "no_fix_planned",
+     "details": "No fixed version available at triage time; track the distro/upstream tracker. Priority P3.",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-45445 \u2014 openssl 3.5.5-1~deb13u2 (dpkg:openssl)",
+   "product_status": {
+    "known_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: openssl 3.5.5-1~deb13u2 at dpkg:openssl (statement scoped to this copy). Verdict affected, decisive rung F2, priority P2. Evidence file: evidence/CVE-2026-45445__openssl@dpkg.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-45445",
+   "remediations": [
+    {
+     "category": "vendor_fix",
+     "details": "Upgrade Debian source package openssl to 3.5.6-1~deb13u2 (base-image refresh). Priority P2.",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-41071 \u2014 libheif 1.19.8-1 (dpkg:libheif)",
+   "product_status": {
+    "known_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: libheif 1.19.8-1 at dpkg:libheif (statement scoped to this copy). Verdict affected, decisive rung F5, priority P1. Evidence file: evidence/CVE-2026-41071__libheif@dpkg.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-41071",
+   "remediations": [
+    {
+     "category": "none_available",
+     "details": "No fixed version available at triage time; track the distro/upstream tracker. Priority P1.",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-46523 \u2014 imagemagick 8:7.1.1.43+dfsg1-1+deb13u7 (dpkg:imagemagick)",
+   "product_status": {
+    "known_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: imagemagick 8:7.1.1.43+dfsg1-1+deb13u7 at dpkg:imagemagick (statement scoped to this copy). Verdict affected, decisive rung F2, priority P1. Evidence file: evidence/CVE-2026-46523__imagemagick@dpkg.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-46523",
+   "remediations": [
+    {
+     "category": "vendor_fix",
+     "details": "Upgrade Debian source package imagemagick to 8:7.1.1.43+dfsg1-1+deb13u9 (base-image refresh). Priority P1.",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-9076 \u2014 openssl 3.5.5-1~deb13u2 (dpkg:openssl)",
+   "product_status": {
+    "known_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: openssl 3.5.5-1~deb13u2 at dpkg:openssl (statement scoped to this copy). Verdict affected, decisive rung F2, priority P2. Evidence file: evidence/CVE-2026-9076__openssl@dpkg.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-9076",
+   "remediations": [
+    {
+     "category": "vendor_fix",
+     "details": "Upgrade Debian source package openssl to 3.5.6-1~deb13u2 (base-image refresh). Priority P2.",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-41992 \u2014 gzip 1.13-1 (dpkg:gzip)",
+   "product_status": {
+    "known_not_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: gzip 1.13-1 at dpkg:gzip (statement scoped to this copy). Verdict not_affected, justification vulnerable_code_not_in_execute_path, decisive rung F5, priority \u2014. Evidence file: evidence/CVE-2026-41992__gzip@dpkg.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-41992",
+   "flags": [
+    {
+     "label": "vulnerable_code_not_in_execute_path",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-58014 \u2014 glib2.0 2.84.4-3~deb13u2 (dpkg:glib2.0)",
+   "product_status": {
+    "known_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: glib2.0 2.84.4-3~deb13u2 at dpkg:glib2.0 (statement scoped to this copy). Verdict affected, decisive rung none, priority P3. Evidence file: evidence/CVE-2026-58014__glib2.0@dpkg.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-58014",
+   "remediations": [
+    {
+     "category": "no_fix_planned",
+     "details": "No fixed version available at triage time; track the distro/upstream tracker. Priority P3.",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-4437 \u2014 glibc 2.41-12+deb13u2 (dpkg:glibc)",
+   "product_status": {
+    "known_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: glibc 2.41-12+deb13u2 at dpkg:glibc (statement scoped to this copy). Verdict affected, decisive rung F2, priority P2. Evidence file: evidence/CVE-2026-4437__glibc@dpkg.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-4437",
+   "remediations": [
+    {
+     "category": "vendor_fix",
+     "details": "Upgrade Debian source package glibc to 2.41-12+deb13u3 (base-image refresh). Priority P2.",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-48962 \u2014 perl 5.40.1-6 (dpkg:perl)",
+   "product_status": {
+    "known_not_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: perl 5.40.1-6 at dpkg:perl (statement scoped to this copy). Verdict not_affected, justification vulnerable_code_not_in_execute_path, decisive rung F5, priority \u2014. Evidence file: evidence/CVE-2026-48962__perl@dpkg.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-48962",
+   "flags": [
+    {
+     "label": "vulnerable_code_not_in_execute_path",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-6276 \u2014 curl 8.14.1-2+deb13u2 (dpkg:curl)",
+   "product_status": {
+    "known_not_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: curl 8.14.1-2+deb13u2 at dpkg:curl (statement scoped to this copy). Verdict not_affected, justification vulnerable_code_not_in_execute_path, decisive rung F5, priority \u2014. Evidence file: evidence/CVE-2026-6276__curl@dpkg.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-6276",
+   "flags": [
+    {
+     "label": "vulnerable_code_not_in_execute_path",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-34990 \u2014 cups 2.4.10-3+deb13u2 (dpkg:cups)",
+   "product_status": {
+    "known_not_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: cups 2.4.10-3+deb13u2 at dpkg:cups (statement scoped to this copy). Verdict not_affected, justification vulnerable_code_not_present, decisive rung F4, priority \u2014. Evidence file: evidence/CVE-2026-34990__cups@dpkg.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-34990",
+   "flags": [
+    {
+     "label": "vulnerable_code_not_present",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-6653 \u2014 libxml2 2.12.7+dfsg+really2.9.14-2.1+deb13u2 (dpkg:libxml2)",
+   "product_status": {
+    "known_not_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: libxml2 2.12.7+dfsg+really2.9.14-2.1+deb13u2 at dpkg:libxml2 (statement scoped to this copy). Verdict not_affected, justification vulnerable_code_not_in_execute_path, decisive rung F5, priority \u2014. Evidence file: evidence/CVE-2026-6653__libxml2@dpkg.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-6653",
+   "flags": [
+    {
+     "label": "vulnerable_code_not_in_execute_path",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-6476 \u2014 postgresql-17 17.9-0+deb13u1 (dpkg:postgresql-17)",
+   "product_status": {
+    "known_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: postgresql-17 17.9-0+deb13u1 at dpkg:postgresql-17 (statement scoped to this copy). Verdict affected, decisive rung F2, priority P2. Evidence file: evidence/CVE-2026-6476__postgresql-17@dpkg.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-6476",
+   "remediations": [
+    {
+     "category": "vendor_fix",
+     "details": "Upgrade Debian source package postgresql-17 to 17.10-0+deb13u1 (base-image refresh). Priority P2.",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-34874 \u2014 mbedtls 3.6.5-0.1~deb13u1 (dpkg:mbedtls)",
+   "product_status": {
+    "known_not_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: mbedtls 3.6.5-0.1~deb13u1 at dpkg:mbedtls (statement scoped to this copy). Verdict not_affected, justification vulnerable_code_not_in_execute_path, decisive rung F5, priority \u2014. Evidence file: evidence/CVE-2026-34874__mbedtls@dpkg.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-34874",
+   "flags": [
+    {
+     "label": "vulnerable_code_not_in_execute_path",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-56208 \u2014 aom 3.12.1-1 (dpkg:aom)",
+   "product_status": {
+    "known_not_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: aom 3.12.1-1 at dpkg:aom (statement scoped to this copy). Verdict not_affected, justification vulnerable_code_not_in_execute_path, decisive rung F5, priority \u2014. Evidence file: evidence/CVE-2026-56208__aom@dpkg.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-56208",
+   "flags": [
+    {
+     "label": "vulnerable_code_not_in_execute_path",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-56209 \u2014 aom 3.12.1-1 (dpkg:aom)",
+   "product_status": {
+    "known_not_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: aom 3.12.1-1 at dpkg:aom (statement scoped to this copy). Verdict not_affected, justification vulnerable_code_not_in_execute_path, decisive rung F5, priority \u2014. Evidence file: evidence/CVE-2026-56209__aom@dpkg.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-56209",
+   "flags": [
+    {
+     "label": "vulnerable_code_not_in_execute_path",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-6772 \u2014 nss 2:3.110-1+deb13u1 (dpkg:nss)",
+   "product_status": {
+    "known_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: nss 2:3.110-1+deb13u1 at dpkg:nss (statement scoped to this copy). Verdict affected, decisive rung F2, priority P2. Evidence file: evidence/CVE-2026-6772__nss@dpkg.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-6772",
+   "remediations": [
+    {
+     "category": "vendor_fix",
+     "details": "Upgrade Debian source package nss to 2:3.110-1+deb13u2 (base-image refresh). Priority P2.",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2025-68431 \u2014 libheif 1.19.8-1 (dpkg:libheif)",
+   "product_status": {
+    "known_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: libheif 1.19.8-1 at dpkg:libheif (statement scoped to this copy). Verdict affected, decisive rung F5, priority P1. Evidence file: evidence/CVE-2025-68431__libheif@dpkg.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2025-68431",
+   "remediations": [
+    {
+     "category": "no_fix_planned",
+     "details": "No fixed version available at triage time; track the distro/upstream tracker. Priority P1.",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-12318 \u2014 nss 2:3.110-1+deb13u1 (dpkg:nss)",
+   "product_status": {
+    "known_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: nss 2:3.110-1+deb13u1 at dpkg:nss (statement scoped to this copy). Verdict affected, decisive rung F4, priority P2. Evidence file: evidence/CVE-2026-12318__nss@dpkg.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-12318",
+   "remediations": [
+    {
+     "category": "no_fix_planned",
+     "details": "No fixed version available at triage time; track the distro/upstream tracker. Priority P2.",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-48961 \u2014 perl 5.40.1-6 (dpkg:perl)",
+   "product_status": {
+    "known_not_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: perl 5.40.1-6 at dpkg:perl (statement scoped to this copy). Verdict not_affected, justification vulnerable_code_not_in_execute_path, decisive rung F5, priority \u2014. Evidence file: evidence/CVE-2026-48961__perl@dpkg.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-48961",
+   "flags": [
+    {
+     "label": "vulnerable_code_not_in_execute_path",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-56368 \u2014 imagemagick 8:7.1.1.43+dfsg1-1+deb13u7 (dpkg:imagemagick)",
+   "product_status": {
+    "known_not_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: imagemagick 8:7.1.1.43+dfsg1-1+deb13u7 at dpkg:imagemagick (statement scoped to this copy). Verdict not_affected, justification vulnerable_code_cannot_be_controlled_by_adversary, decisive rung F5, priority \u2014. Evidence file: evidence/CVE-2026-56368__imagemagick@dpkg.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-56368",
+   "flags": [
+    {
+     "label": "vulnerable_code_cannot_be_controlled_by_adversary",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-6766 \u2014 nss 2:3.110-1+deb13u1 (dpkg:nss)",
+   "product_status": {
+    "known_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: nss 2:3.110-1+deb13u1 at dpkg:nss (statement scoped to this copy). Verdict affected, decisive rung F2, priority P2. Evidence file: evidence/CVE-2026-6766__nss@dpkg.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-6766",
+   "remediations": [
+    {
+     "category": "vendor_fix",
+     "details": "Upgrade Debian source package nss to 2:3.110-1+deb13u2 (base-image refresh). Priority P2.",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-10118 \u2014 poppler 25.03.0-5+deb13u2 (dpkg:poppler)",
+   "product_status": {
+    "known_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: poppler 25.03.0-5+deb13u2 at dpkg:poppler (statement scoped to this copy). Verdict affected, decisive rung F2, priority P1. Evidence file: evidence/CVE-2026-10118__poppler@dpkg.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-10118",
+   "remediations": [
+    {
+     "category": "vendor_fix",
+     "details": "Upgrade Debian source package poppler to 25.03.0-5+deb13u3 (base-image refresh). Priority P1.",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-56210 \u2014 aom 3.12.1-1 (dpkg:aom)",
+   "product_status": {
+    "known_not_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: aom 3.12.1-1 at dpkg:aom (statement scoped to this copy). Verdict not_affected, justification vulnerable_code_not_in_execute_path, decisive rung F5, priority \u2014. Evidence file: evidence/CVE-2026-56210__aom@dpkg.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-56210",
+   "flags": [
+    {
+     "label": "vulnerable_code_not_in_execute_path",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-34873 \u2014 mbedtls 3.6.5-0.1~deb13u1 (dpkg:mbedtls)",
+   "product_status": {
+    "known_not_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: mbedtls 3.6.5-0.1~deb13u1 at dpkg:mbedtls (statement scoped to this copy). Verdict not_affected, justification vulnerable_code_not_in_execute_path, decisive rung F5, priority \u2014. Evidence file: evidence/CVE-2026-34873__mbedtls@dpkg.md. Scanner severity Critical; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-34873",
+   "flags": [
+    {
+     "label": "vulnerable_code_not_in_execute_path",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-34182 \u2014 openssl 3.5.5-1~deb13u2 (dpkg:openssl)",
+   "product_status": {
+    "known_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: openssl 3.5.5-1~deb13u2 at dpkg:openssl (statement scoped to this copy). Verdict affected, decisive rung F2, priority P2. Evidence file: evidence/CVE-2026-34182__openssl@dpkg.md. Scanner severity Critical; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-34182",
+   "remediations": [
+    {
+     "category": "vendor_fix",
+     "details": "Upgrade Debian source package openssl to 3.5.6-1~deb13u2 (base-image refresh). Priority P2.",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-56367 \u2014 imagemagick 8:7.1.1.43+dfsg1-1+deb13u7 (dpkg:imagemagick)",
+   "product_status": {
+    "known_not_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: imagemagick 8:7.1.1.43+dfsg1-1+deb13u7 at dpkg:imagemagick (statement scoped to this copy). Verdict not_affected, justification impact_statement, decisive rung F4, priority \u2014. Evidence file: evidence/CVE-2026-56367__imagemagick@dpkg.md. Scanner severity Critical; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-56367",
+   "threats": [
+    {
+     "category": "impact",
+     "details": "**not_affected** (impact_statement; decisive rung F4). Integer overflow in PSB (PSD v2) RLE decoding causing heap OOB read *on 32-bit builds*. This image is linux/amd64 (image config architecture: amd64), so the stated precondition cannot hold. Independent of platform, PSD/PSB content cannot pass the consumer's content-based MIME whitelist.",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-12912 \u2014 tiff 4.7.0-3+deb13u2 (dpkg:tiff)",
+   "product_status": {
+    "known_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: tiff 4.7.0-3+deb13u2 at dpkg:tiff (statement scoped to this copy). Verdict affected, decisive rung F5, priority P1. Evidence file: evidence/CVE-2026-12912__tiff@dpkg.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-12912",
+   "remediations": [
+    {
+     "category": "none_available",
+     "details": "No fixed version available at triage time; track the distro/upstream tracker. Priority P1.",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-49295 \u2014 libde265 1.0.15-1 (dpkg:libde265)",
+   "product_status": {
+    "known_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: libde265 1.0.15-1 at dpkg:libde265 (statement scoped to this copy). Verdict affected, decisive rung F5, priority P1. Evidence file: evidence/CVE-2026-49295__libde265@dpkg.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-49295",
+   "remediations": [
+    {
+     "category": "none_available",
+     "details": "No fixed version available at triage time; track the distro/upstream tracker. Priority P1.",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-49346 \u2014 libde265 1.0.15-1 (dpkg:libde265)",
+   "product_status": {
+    "known_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: libde265 1.0.15-1 at dpkg:libde265 (statement scoped to this copy). Verdict affected, decisive rung F5, priority P1. Evidence file: evidence/CVE-2026-49346__libde265@dpkg.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-49346",
+   "remediations": [
+    {
+     "category": "none_available",
+     "details": "No fixed version available at triage time; track the distro/upstream tracker. Priority P1.",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-56378 \u2014 imagemagick 8:7.1.1.43+dfsg1-1+deb13u7 (dpkg:imagemagick)",
+   "product_status": {
+    "known_not_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: imagemagick 8:7.1.1.43+dfsg1-1+deb13u7 at dpkg:imagemagick (statement scoped to this copy). Verdict not_affected, justification impact_statement, decisive rung F5, priority \u2014. Evidence file: evidence/CVE-2026-56378__imagemagick@dpkg.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-56378",
+   "threats": [
+    {
+     "category": "impact",
+     "details": "**not_affected** (impact_statement; decisive rung F5). Heap OOB read in the PCD coder's DecodeImage loop. For a file to reach convert it must first be classified by libmagic (content-based) as one of the eight whitelisted MIME types (consumer.py:304, signals.py:11-20); every whitelisted type is identified by a leading content signature, and ImageMagick's coder selection honors the same leading signature, so a file admitted as PNG/JPEG/etc. is dispatched to that coder, not PCD. PCD files themselves (signature at offset 2048, no early magic) are classified by libmagic as non-whitelisted and rejected before ImageMagick runs.",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-58049 \u2014 ffmpeg 7:7.1.3-0+deb13u1 (dpkg:ffmpeg)",
+   "product_status": {
+    "known_not_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: ffmpeg 7:7.1.3-0+deb13u1 at dpkg:ffmpeg (statement scoped to this copy). Verdict not_affected, justification vulnerable_code_not_in_execute_path, decisive rung F5, priority \u2014. Evidence file: evidence/CVE-2026-58049__ffmpeg@dpkg.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-58049",
+   "flags": [
+    {
+     "label": "vulnerable_code_not_in_execute_path",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-34872 \u2014 mbedtls 3.6.5-0.1~deb13u1 (dpkg:mbedtls)",
+   "product_status": {
+    "known_not_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: mbedtls 3.6.5-0.1~deb13u1 at dpkg:mbedtls (statement scoped to this copy). Verdict not_affected, justification vulnerable_code_not_in_execute_path, decisive rung F5, priority \u2014. Evidence file: evidence/CVE-2026-34872__mbedtls@dpkg.md. Scanner severity Critical; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-34872",
+   "flags": [
+    {
+     "label": "vulnerable_code_not_in_execute_path",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-1837 \u2014 jpeg-xl 0.11.1-4 (dpkg:jpeg-xl)",
+   "product_status": {
+    "known_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: jpeg-xl 0.11.1-4 at dpkg:jpeg-xl (statement scoped to this copy). Verdict affected, decisive rung F2, priority P3. Evidence file: evidence/CVE-2026-1837__jpeg-xl@dpkg.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-1837",
+   "remediations": [
+    {
+     "category": "vendor_fix",
+     "details": "Upgrade Debian source package jpeg-xl to 0.11.2-0.1~deb13u1 (base-image refresh). Priority P3.",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-5435 \u2014 glibc 2.41-12+deb13u2 (dpkg:glibc)",
+   "product_status": {
+    "known_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: glibc 2.41-12+deb13u2 at dpkg:glibc (statement scoped to this copy). Verdict affected, decisive rung none, priority P3. Evidence file: evidence/CVE-2026-5435__glibc@dpkg.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-5435",
+   "remediations": [
+    {
+     "category": "no_fix_planned",
+     "details": "No fixed version available at triage time; track the distro/upstream tracker. Priority P3.",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-34181 \u2014 openssl 3.5.5-1~deb13u2 (dpkg:openssl)",
+   "product_status": {
+    "known_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: openssl 3.5.5-1~deb13u2 at dpkg:openssl (statement scoped to this copy). Verdict affected, decisive rung F2, priority P2. Evidence file: evidence/CVE-2026-34181__openssl@dpkg.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-34181",
+   "remediations": [
+    {
+     "category": "vendor_fix",
+     "details": "Upgrade Debian source package openssl to 3.5.6-1~deb13u2 (base-image refresh). Priority P2.",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-33905 \u2014 imagemagick 8:7.1.1.43+dfsg1-1+deb13u7 (dpkg:imagemagick)",
+   "product_status": {
+    "known_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: imagemagick 8:7.1.1.43+dfsg1-1+deb13u7 at dpkg:imagemagick (statement scoped to this copy). Verdict affected, decisive rung F2, priority P1. Evidence file: evidence/CVE-2026-33905__imagemagick@dpkg.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-33905",
+   "remediations": [
+    {
+     "category": "vendor_fix",
+     "details": "Upgrade Debian source package imagemagick to 8:7.1.1.43+dfsg1-1+deb13u8 (base-image refresh). Priority P1.",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-25210 \u2014 expat 2.7.1-2 (dpkg:expat)",
+   "product_status": {
+    "known_not_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: expat 2.7.1-2 at dpkg:expat (statement scoped to this copy). Verdict not_affected, justification vulnerable_code_not_in_execute_path, decisive rung F5, priority \u2014. Evidence file: evidence/CVE-2026-25210__expat@dpkg.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-25210",
+   "flags": [
+    {
+     "label": "vulnerable_code_not_in_execute_path",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-4878 \u2014 libcap2 1:2.75-10+b1 (dpkg:libcap2)",
+   "product_status": {
+    "known_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: libcap2 1:2.75-10+b1 at dpkg:libcap2 (statement scoped to this copy). Verdict affected, decisive rung F2, priority P3. Evidence file: evidence/CVE-2026-4878__libcap2@dpkg.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-4878",
+   "remediations": [
+    {
+     "category": "vendor_fix",
+     "details": "Upgrade Debian source package libcap2 to 1:2.75-10+deb13u1 (base-image refresh). Priority P3.",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-6638 \u2014 postgresql-17 17.9-0+deb13u1 (dpkg:postgresql-17)",
+   "product_status": {
+    "known_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: postgresql-17 17.9-0+deb13u1 at dpkg:postgresql-17 (statement scoped to this copy). Verdict affected, decisive rung F2, priority P2. Evidence file: evidence/CVE-2026-6638__postgresql-17@dpkg.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-6638",
+   "remediations": [
+    {
+     "category": "vendor_fix",
+     "details": "Upgrade Debian source package postgresql-17 to 17.10-0+deb13u1 (base-image refresh). Priority P2.",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-5673 \u2014 libtheora 1.2.0~alpha1+dfsg-6 (dpkg:libtheora)",
+   "product_status": {
+    "known_not_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: libtheora 1.2.0~alpha1+dfsg-6 at dpkg:libtheora (statement scoped to this copy). Verdict not_affected, justification vulnerable_code_not_in_execute_path, decisive rung F5, priority \u2014. Evidence file: evidence/CVE-2026-5673__libtheora@dpkg.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-5673",
+   "flags": [
+    {
+     "label": "vulnerable_code_not_in_execute_path",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-11822 \u2014 sqlite3 3.46.1-7 (dpkg:sqlite3)",
+   "product_status": {
+    "known_not_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: sqlite3 3.46.1-7 at dpkg:sqlite3 (statement scoped to this copy). Verdict not_affected, justification vulnerable_code_not_in_execute_path, decisive rung F5, priority \u2014. Evidence file: evidence/CVE-2026-11822__sqlite3@dpkg.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-11822",
+   "flags": [
+    {
+     "label": "vulnerable_code_not_in_execute_path",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-11824 \u2014 sqlite3 3.46.1-7 (dpkg:sqlite3)",
+   "product_status": {
+    "known_not_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: sqlite3 3.46.1-7 at dpkg:sqlite3 (statement scoped to this copy). Verdict not_affected, justification vulnerable_code_not_in_execute_path, decisive rung F5, priority \u2014. Evidence file: evidence/CVE-2026-11824__sqlite3@dpkg.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-11824",
+   "flags": [
+    {
+     "label": "vulnerable_code_not_in_execute_path",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-25835 \u2014 mbedtls 3.6.5-0.1~deb13u1 (dpkg:mbedtls)",
+   "product_status": {
+    "known_not_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: mbedtls 3.6.5-0.1~deb13u1 at dpkg:mbedtls (statement scoped to this copy). Verdict not_affected, justification vulnerable_code_not_in_execute_path, decisive rung F5, priority \u2014. Evidence file: evidence/CVE-2026-25835__mbedtls@dpkg.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-25835",
+   "flags": [
+    {
+     "label": "vulnerable_code_not_in_execute_path",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-23868 \u2014 giflib 5.2.2-1 (dpkg:giflib)",
+   "product_status": {
+    "known_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: giflib 5.2.2-1 at dpkg:giflib (statement scoped to this copy). Verdict affected, decisive rung F5, priority P2. Evidence file: evidence/CVE-2026-23868__giflib@dpkg.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-23868",
+   "remediations": [
+    {
+     "category": "no_fix_planned",
+     "details": "No fixed version available at triage time; track the distro/upstream tracker. Priority P2.",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-54369 \u2014 acl 2.3.2-2 (dpkg:acl)",
+   "product_status": {
+    "known_not_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: acl 2.3.2-2 at dpkg:acl (statement scoped to this copy). Verdict not_affected, justification vulnerable_code_not_in_execute_path, decisive rung F5, priority \u2014. Evidence file: evidence/CVE-2026-54369__acl@dpkg.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-54369",
+   "flags": [
+    {
+     "label": "vulnerable_code_not_in_execute_path",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-54371 \u2014 attr 1:2.5.2-3 (dpkg:attr)",
+   "product_status": {
+    "known_not_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: attr 1:2.5.2-3 at dpkg:attr (statement scoped to this copy). Verdict not_affected, justification vulnerable_code_not_in_execute_path, decisive rung F5, priority \u2014. Evidence file: evidence/CVE-2026-54371__attr@dpkg.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-54371",
+   "flags": [
+    {
+     "label": "vulnerable_code_not_in_execute_path",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-44171 \u2014 mariadb 1:11.8.6-0+deb13u1 (dpkg:mariadb)",
+   "product_status": {
+    "known_not_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: mariadb 1:11.8.6-0+deb13u1 at dpkg:mariadb (statement scoped to this copy). Verdict not_affected, justification vulnerable_code_not_present, decisive rung F4, priority \u2014. Evidence file: evidence/CVE-2026-44171__mariadb@dpkg.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-44171",
+   "flags": [
+    {
+     "label": "vulnerable_code_not_present",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-40962 \u2014 ffmpeg 7:7.1.3-0+deb13u1 (dpkg:ffmpeg)",
+   "product_status": {
+    "known_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: ffmpeg 7:7.1.3-0+deb13u1 at dpkg:ffmpeg (statement scoped to this copy). Verdict affected, decisive rung F2, priority P2. Evidence file: evidence/CVE-2026-40962__ffmpeg@dpkg.md. Scanner severity Critical; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-40962",
+   "remediations": [
+    {
+     "category": "vendor_fix",
+     "details": "Upgrade Debian source package ffmpeg to 7:7.1.4-0+deb13u1 (base-image refresh). Priority P2.",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-56361 \u2014 imagemagick 8:7.1.1.43+dfsg1-1+deb13u7 (dpkg:imagemagick)",
+   "product_status": {
+    "known_not_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: imagemagick 8:7.1.1.43+dfsg1-1+deb13u7 at dpkg:imagemagick (statement scoped to this copy). Verdict not_affected, justification vulnerable_code_cannot_be_controlled_by_adversary, decisive rung F5, priority \u2014. Evidence file: evidence/CVE-2026-56361__imagemagick@dpkg.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-56361",
+   "flags": [
+    {
+     "label": "vulnerable_code_cannot_be_controlled_by_adversary",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-45359 \u2014 imagemagick 8:7.1.1.43+dfsg1-1+deb13u7 (dpkg:imagemagick)",
+   "product_status": {
+    "known_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: imagemagick 8:7.1.1.43+dfsg1-1+deb13u7 at dpkg:imagemagick (statement scoped to this copy). Verdict affected, decisive rung F2, priority P1. Evidence file: evidence/CVE-2026-45359__imagemagick@dpkg.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-45359",
+   "remediations": [
+    {
+     "category": "vendor_fix",
+     "details": "Upgrade Debian source package imagemagick to 8:7.1.1.43+dfsg1-1+deb13u9 (base-image refresh). Priority P1.",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-56370 \u2014 imagemagick 8:7.1.1.43+dfsg1-1+deb13u7 (dpkg:imagemagick)",
+   "product_status": {
+    "known_not_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: imagemagick 8:7.1.1.43+dfsg1-1+deb13u7 at dpkg:imagemagick (statement scoped to this copy). Verdict not_affected, justification vulnerable_code_cannot_be_controlled_by_adversary, decisive rung F5, priority \u2014. Evidence file: evidence/CVE-2026-56370__imagemagick@dpkg.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-56370",
+   "flags": [
+    {
+     "label": "vulnerable_code_cannot_be_controlled_by_adversary",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-50593 \u2014 graphite2 1.3.14-2 (dpkg:graphite2)",
+   "product_status": {
+    "known_not_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: graphite2 1.3.14-2 at dpkg:graphite2 (statement scoped to this copy). Verdict not_affected, justification vulnerable_code_cannot_be_controlled_by_adversary, decisive rung F5, priority \u2014. Evidence file: evidence/CVE-2026-50593__graphite2@dpkg.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-50593",
+   "flags": [
+    {
+     "label": "vulnerable_code_cannot_be_controlled_by_adversary",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-54370 \u2014 acl 2.3.2-2 (dpkg:acl)",
+   "product_status": {
+    "known_not_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: acl 2.3.2-2 at dpkg:acl (statement scoped to this copy). Verdict not_affected, justification vulnerable_code_not_in_execute_path, decisive rung F5, priority \u2014. Evidence file: evidence/CVE-2026-54370__acl@dpkg.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-54370",
+   "flags": [
+    {
+     "label": "vulnerable_code_not_in_execute_path",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "GHSA-frmv-pr5f-9mcr \u2014 django 5.2.7 (/usr/local/lib/python3.12/site-packages/django-5.2.7.dist-info/METADATA)",
+   "product_status": {
+    "known_not_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: django 5.2.7 at /usr/local/lib/python3.12/site-packages/django-5.2.7.dist-info/METADATA (statement scoped to this copy). Verdict not_affected, justification vulnerable_code_cannot_be_controlled_by_adversary, decisive rung F5, priority \u2014. Evidence file: evidence/GHSA-frmv-pr5f-9mcr__django@site-packages.md. Scanner severity Critical; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    },
+    {
+     "category": "other",
+     "title": "Aliases",
+     "text": "CVE-2025-64459"
+    }
+   ],
+   "ids": [
+    {
+     "system_name": "GitHub Security Advisory",
+     "text": "GHSA-frmv-pr5f-9mcr"
+    }
+   ],
+   "flags": [
+    {
+     "label": "vulnerable_code_cannot_be_controlled_by_adversary",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "GHSA-mwm9-4648-f68q \u2014 django 5.2.7 (/usr/local/lib/python3.12/site-packages/django-5.2.7.dist-info/METADATA)",
+   "product_status": {
+    "known_not_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: django 5.2.7 at /usr/local/lib/python3.12/site-packages/django-5.2.7.dist-info/METADATA (statement scoped to this copy). Verdict not_affected, justification vulnerable_code_not_in_execute_path, decisive rung F5, priority \u2014. Evidence file: evidence/GHSA-mwm9-4648-f68q__django@site-packages.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    },
+    {
+     "category": "other",
+     "title": "Aliases",
+     "text": "CVE-2026-1207"
+    }
+   ],
+   "ids": [
+    {
+     "system_name": "GitHub Security Advisory",
+     "text": "GHSA-mwm9-4648-f68q"
+    }
+   ],
+   "flags": [
+    {
+     "label": "vulnerable_code_not_in_execute_path",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "GHSA-38jv-5279-wg99 \u2014 urllib3 2.5.0 (/usr/local/lib/python3.12/site-packages/urllib3-2.5.0.dist-info/METADATA)",
+   "product_status": {
+    "known_not_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: urllib3 2.5.0 at /usr/local/lib/python3.12/site-packages/urllib3-2.5.0.dist-info/METADATA (statement scoped to this copy). Verdict not_affected, justification vulnerable_code_cannot_be_controlled_by_adversary, decisive rung F5, priority \u2014. Evidence file: evidence/GHSA-38jv-5279-wg99__urllib3@site-packages.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    },
+    {
+     "category": "other",
+     "title": "Aliases",
+     "text": "CVE-2026-21441"
+    }
+   ],
+   "ids": [
+    {
+     "system_name": "GitHub Security Advisory",
+     "text": "GHSA-38jv-5279-wg99"
+    }
+   ],
+   "flags": [
+    {
+     "label": "vulnerable_code_cannot_be_controlled_by_adversary",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "GHSA-qw25-v68c-qjf3 \u2014 django 5.2.7 (/usr/local/lib/python3.12/site-packages/django-5.2.7.dist-info/METADATA)",
+   "product_status": {
+    "known_not_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: django 5.2.7 at /usr/local/lib/python3.12/site-packages/django-5.2.7.dist-info/METADATA (statement scoped to this copy). Verdict not_affected, justification impact_statement, decisive rung F4, priority \u2014. Evidence file: evidence/GHSA-qw25-v68c-qjf3__django@site-packages.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    },
+    {
+     "category": "other",
+     "title": "Aliases",
+     "text": "CVE-2025-64458"
+    }
+   ],
+   "ids": [
+    {
+     "system_name": "GitHub Security Advisory",
+     "text": "GHSA-qw25-v68c-qjf3"
+    }
+   ],
+   "threats": [
+    {
+     "category": "impact",
+     "details": "**not_affected** (impact_statement; decisive rung F4). The DoS is Windows-specific: NFKC normalization in Python is slow on Windows, making HttpResponseRedirect/redirect() slow for crafted Unicode input. This image is linux/amd64 (image config: architecture amd64, os linux). The redirect code executes on Linux but the quadratic-cost precondition does not exist, so no enumerated flag fits cleanly \u2014 the vulnerable code runs, the exploitable platform is absent.",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "GHSA-68j8-pq59-fqgm \u2014 nltk 3.9.2 (/usr/local/lib/python3.12/site-packages/nltk-3.9.2.dist-info/METADATA)",
+   "product_status": {
+    "known_not_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: nltk 3.9.2 at /usr/local/lib/python3.12/site-packages/nltk-3.9.2.dist-info/METADATA (statement scoped to this copy). Verdict not_affected, justification vulnerable_code_cannot_be_controlled_by_adversary, decisive rung F5, priority \u2014. Evidence file: evidence/GHSA-68j8-pq59-fqgm__nltk@site-packages.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    },
+    {
+     "category": "other",
+     "title": "Aliases",
+     "text": "CVE-2026-0847"
+    }
+   ],
+   "ids": [
+    {
+     "system_name": "GitHub Security Advisory",
+     "text": "GHSA-68j8-pq59-fqgm"
+    }
+   ],
+   "flags": [
+    {
+     "label": "vulnerable_code_cannot_be_controlled_by_adversary",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "GHSA-jm6w-m3j8-898g \u2014 nltk 3.9.2 (/usr/local/lib/python3.12/site-packages/nltk-3.9.2.dist-info/METADATA)",
+   "product_status": {
+    "known_not_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: nltk 3.9.2 at /usr/local/lib/python3.12/site-packages/nltk-3.9.2.dist-info/METADATA (statement scoped to this copy). Verdict not_affected, justification vulnerable_code_not_in_execute_path, decisive rung F5, priority \u2014. Evidence file: evidence/GHSA-jm6w-m3j8-898g__nltk@site-packages.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    },
+    {
+     "category": "other",
+     "title": "Aliases",
+     "text": "CVE-2026-33231"
+    }
+   ],
+   "ids": [
+    {
+     "system_name": "GitHub Security Advisory",
+     "text": "GHSA-jm6w-m3j8-898g"
+    }
+   ],
+   "flags": [
+    {
+     "label": "vulnerable_code_not_in_execute_path",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "GHSA-7p94-766c-hgjp \u2014 nltk 3.9.2 (/usr/local/lib/python3.12/site-packages/nltk-3.9.2.dist-info/METADATA)",
+   "product_status": {
+    "known_not_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: nltk 3.9.2 at /usr/local/lib/python3.12/site-packages/nltk-3.9.2.dist-info/METADATA (statement scoped to this copy). Verdict not_affected, justification vulnerable_code_not_in_execute_path, decisive rung F5, priority \u2014. Evidence file: evidence/GHSA-7p94-766c-hgjp__nltk@site-packages.md. Scanner severity Critical; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    },
+    {
+     "category": "other",
+     "title": "Aliases",
+     "text": "CVE-2025-14009"
+    }
+   ],
+   "ids": [
+    {
+     "system_name": "GitHub Security Advisory",
+     "text": "GHSA-7p94-766c-hgjp"
+    }
+   ],
+   "flags": [
+    {
+     "label": "vulnerable_code_not_in_execute_path",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "GHSA-933h-hp56-hf7m \u2014 django 5.2.7 (/usr/local/lib/python3.12/site-packages/django-5.2.7.dist-info/METADATA)",
+   "product_status": {
+    "known_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: django 5.2.7 at /usr/local/lib/python3.12/site-packages/django-5.2.7.dist-info/METADATA (statement scoped to this copy). Verdict affected, decisive rung F5, priority P2. Evidence file: evidence/GHSA-933h-hp56-hf7m__django@site-packages.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    },
+    {
+     "category": "other",
+     "title": "Aliases",
+     "text": "CVE-2026-33034"
+    }
+   ],
+   "ids": [
+    {
+     "system_name": "GitHub Security Advisory",
+     "text": "GHSA-933h-hp56-hf7m"
+    }
+   ],
+   "remediations": [
+    {
+     "category": "vendor_fix",
+     "details": "Upgrade django to 5.2.13. Priority P2.",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "GHSA-gvg8-93h5-g6qq \u2014 django 5.2.7 (/usr/local/lib/python3.12/site-packages/django-5.2.7.dist-info/METADATA)",
+   "product_status": {
+    "known_not_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: django 5.2.7 at /usr/local/lib/python3.12/site-packages/django-5.2.7.dist-info/METADATA (statement scoped to this copy). Verdict not_affected, justification vulnerable_code_not_in_execute_path, decisive rung F5, priority \u2014. Evidence file: evidence/GHSA-gvg8-93h5-g6qq__django@site-packages.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    },
+    {
+     "category": "other",
+     "title": "Aliases",
+     "text": "CVE-2026-1287"
+    }
+   ],
+   "ids": [
+    {
+     "system_name": "GitHub Security Advisory",
+     "text": "GHSA-gvg8-93h5-g6qq"
+    }
+   ],
+   "flags": [
+    {
+     "label": "vulnerable_code_not_in_execute_path",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "GHSA-8p8v-wh79-9r56 \u2014 django 5.2.7 (/usr/local/lib/python3.12/site-packages/django-5.2.7.dist-info/METADATA)",
+   "product_status": {
+    "known_not_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: django 5.2.7 at /usr/local/lib/python3.12/site-packages/django-5.2.7.dist-info/METADATA (statement scoped to this copy). Verdict not_affected, justification impact_statement, decisive rung F4, priority \u2014. Evidence file: evidence/GHSA-8p8v-wh79-9r56__django@site-packages.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    },
+    {
+     "category": "other",
+     "title": "Aliases",
+     "text": "CVE-2026-25673"
+    }
+   ],
+   "ids": [
+    {
+     "system_name": "GitHub Security Advisory",
+     "text": "GHSA-8p8v-wh79-9r56"
+    }
+   ],
+   "threats": [
+    {
+     "category": "impact",
+     "details": "**not_affected** (impact_statement; decisive rung F4). URLField.to_python() slowness via urlsplit NFKC normalization is disproportionate 'on Windows' per the advisory. Image is linux/amd64; the code executes (URLField is used, e.g. WorkflowActionWebhook.url, models.py:1227) but the platform precondition is absent.",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "GHSA-whj4-6x5x-4v2j \u2014 pillow 11.3.0 (/usr/local/lib/python3.12/site-packages/pillow-11.3.0.dist-info/METADATA)",
+   "product_status": {
+    "known_not_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: pillow 11.3.0 at /usr/local/lib/python3.12/site-packages/pillow-11.3.0.dist-info/METADATA (statement scoped to this copy). Verdict not_affected, justification impact_statement, decisive rung F5, priority \u2014. Evidence file: evidence/GHSA-whj4-6x5x-4v2j__pillow@site-packages.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    },
+    {
+     "category": "other",
+     "title": "Aliases",
+     "text": "CVE-2026-40192"
+    }
+   ],
+   "ids": [
+    {
+     "system_name": "GitHub Security Advisory",
+     "text": "GHSA-whj4-6x5x-4v2j"
+    }
+   ],
+   "threats": [
+    {
+     "category": "impact",
+     "details": "**not_affected** (impact_statement; decisive rung F5). FITS GZIP decompression bomb \u2014 FITS files (image/fits) are likewise not in the consumer MIME whitelist and cannot reach Image.open(); impact if reached is memory-exhaustion DoS, lower than the PSD items.",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "GHSA-2xpw-w6gg-jr37 \u2014 urllib3 2.5.0 (/usr/local/lib/python3.12/site-packages/urllib3-2.5.0.dist-info/METADATA)",
+   "product_status": {
+    "known_not_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: urllib3 2.5.0 at /usr/local/lib/python3.12/site-packages/urllib3-2.5.0.dist-info/METADATA (statement scoped to this copy). Verdict not_affected, justification vulnerable_code_cannot_be_controlled_by_adversary, decisive rung F5, priority \u2014. Evidence file: evidence/GHSA-2xpw-w6gg-jr37__urllib3@site-packages.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    },
+    {
+     "category": "other",
+     "title": "Aliases",
+     "text": "CVE-2025-66471"
+    }
+   ],
+   "ids": [
+    {
+     "system_name": "GitHub Security Advisory",
+     "text": "GHSA-2xpw-w6gg-jr37"
+    }
+   ],
+   "flags": [
+    {
+     "label": "vulnerable_code_cannot_be_controlled_by_adversary",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "GHSA-gm62-xv2j-4w53 \u2014 urllib3 2.5.0 (/usr/local/lib/python3.12/site-packages/urllib3-2.5.0.dist-info/METADATA)",
+   "product_status": {
+    "known_not_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: urllib3 2.5.0 at /usr/local/lib/python3.12/site-packages/urllib3-2.5.0.dist-info/METADATA (statement scoped to this copy). Verdict not_affected, justification vulnerable_code_cannot_be_controlled_by_adversary, decisive rung F5, priority \u2014. Evidence file: evidence/GHSA-gm62-xv2j-4w53__urllib3@site-packages.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    },
+    {
+     "category": "other",
+     "title": "Aliases",
+     "text": "CVE-2025-66418"
+    }
+   ],
+   "ids": [
+    {
+     "system_name": "GitHub Security Advisory",
+     "text": "GHSA-gm62-xv2j-4w53"
+    }
+   ],
+   "flags": [
+    {
+     "label": "vulnerable_code_cannot_be_controlled_by_adversary",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "GHSA-qccp-gfcp-xxvc \u2014 urllib3 2.5.0 (/usr/local/lib/python3.12/site-packages/urllib3-2.5.0.dist-info/METADATA)",
+   "product_status": {
+    "known_not_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: urllib3 2.5.0 at /usr/local/lib/python3.12/site-packages/urllib3-2.5.0.dist-info/METADATA (statement scoped to this copy). Verdict not_affected, justification vulnerable_code_not_in_execute_path, decisive rung F5, priority \u2014. Evidence file: evidence/GHSA-qccp-gfcp-xxvc__urllib3@site-packages.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    },
+    {
+     "category": "other",
+     "title": "Aliases",
+     "text": "CVE-2026-44431"
+    }
+   ],
+   "ids": [
+    {
+     "system_name": "GitHub Security Advisory",
+     "text": "GHSA-qccp-gfcp-xxvc"
+    }
+   ],
+   "flags": [
+    {
+     "label": "vulnerable_code_not_in_execute_path",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "GHSA-2qfp-q593-8484 \u2014 brotli 1.1.0 (/usr/local/lib/python3.12/site-packages/Brotli-1.1.0.dist-info/METADATA)",
+   "product_status": {
+    "known_not_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: brotli 1.1.0 at /usr/local/lib/python3.12/site-packages/Brotli-1.1.0.dist-info/METADATA (statement scoped to this copy). Verdict not_affected, justification vulnerable_code_cannot_be_controlled_by_adversary, decisive rung F5, priority \u2014. Evidence file: evidence/GHSA-2qfp-q593-8484__brotli@site-packages.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    },
+    {
+     "category": "other",
+     "title": "Aliases",
+     "text": "CVE-2025-6176"
+    }
+   ],
+   "ids": [
+    {
+     "system_name": "GitHub Security Advisory",
+     "text": "GHSA-2qfp-q593-8484"
+    }
+   ],
+   "flags": [
+    {
+     "label": "vulnerable_code_cannot_be_controlled_by_adversary",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "GHSA-469j-vmhf-r6v7 \u2014 nltk 3.9.2 (/usr/local/lib/python3.12/site-packages/nltk-3.9.2.dist-info/METADATA)",
+   "product_status": {
+    "known_not_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: nltk 3.9.2 at /usr/local/lib/python3.12/site-packages/nltk-3.9.2.dist-info/METADATA (statement scoped to this copy). Verdict not_affected, justification vulnerable_code_not_in_execute_path, decisive rung F5, priority \u2014. Evidence file: evidence/GHSA-469j-vmhf-r6v7__nltk@site-packages.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    },
+    {
+     "category": "other",
+     "title": "Aliases",
+     "text": "CVE-2026-33236"
+    }
+   ],
+   "ids": [
+    {
+     "system_name": "GitHub Security Advisory",
+     "text": "GHSA-469j-vmhf-r6v7"
+    }
+   ],
+   "flags": [
+    {
+     "label": "vulnerable_code_not_in_execute_path",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "GHSA-mvfq-ggxm-9mc5 \u2014 django 5.2.7 (/usr/local/lib/python3.12/site-packages/django-5.2.7.dist-info/METADATA)",
+   "product_status": {
+    "known_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: django 5.2.7 at /usr/local/lib/python3.12/site-packages/django-5.2.7.dist-info/METADATA (statement scoped to this copy). Verdict affected, decisive rung F5, priority P2. Evidence file: evidence/GHSA-mvfq-ggxm-9mc5__django@site-packages.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    },
+    {
+     "category": "other",
+     "title": "Aliases",
+     "text": "CVE-2026-3902"
+    }
+   ],
+   "ids": [
+    {
+     "system_name": "GitHub Security Advisory",
+     "text": "GHSA-mvfq-ggxm-9mc5"
+    }
+   ],
+   "remediations": [
+    {
+     "category": "vendor_fix",
+     "details": "Upgrade django to 5.2.13. Priority P2.",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "GHSA-h8wq-7xc4-p3qx \u2014 nltk 3.9.2 (/usr/local/lib/python3.12/site-packages/nltk-3.9.2.dist-info/METADATA)",
+   "product_status": {
+    "known_not_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: nltk 3.9.2 at /usr/local/lib/python3.12/site-packages/nltk-3.9.2.dist-info/METADATA (statement scoped to this copy). Verdict not_affected, justification vulnerable_code_not_in_execute_path, decisive rung F5, priority \u2014. Evidence file: evidence/GHSA-h8wq-7xc4-p3qx__nltk@site-packages.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    },
+    {
+     "category": "other",
+     "title": "Aliases",
+     "text": "CVE-2026-0846"
+    }
+   ],
+   "ids": [
+    {
+     "system_name": "GitHub Security Advisory",
+     "text": "GHSA-h8wq-7xc4-p3qx"
+    }
+   ],
+   "flags": [
+    {
+     "label": "vulnerable_code_not_in_execute_path",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "GHSA-xgmm-8j9v-c9wx \u2014 pyjwt 2.10.1 (/usr/local/lib/python3.12/site-packages/PyJWT-2.10.1.dist-info/METADATA)",
+   "product_status": {
+    "known_not_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: pyjwt 2.10.1 at /usr/local/lib/python3.12/site-packages/PyJWT-2.10.1.dist-info/METADATA (statement scoped to this copy). Verdict not_affected, justification vulnerable_code_not_in_execute_path, decisive rung F5, priority \u2014. Evidence file: evidence/GHSA-xgmm-8j9v-c9wx__pyjwt@site-packages.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    },
+    {
+     "category": "other",
+     "title": "Aliases",
+     "text": "CVE-2026-48526"
+    }
+   ],
+   "ids": [
+    {
+     "system_name": "GitHub Security Advisory",
+     "text": "GHSA-xgmm-8j9v-c9wx"
+    }
+   ],
+   "flags": [
+    {
+     "label": "vulnerable_code_not_in_execute_path",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "GHSA-p4gq-832x-fm9v \u2014 nltk 3.9.2 (/usr/local/lib/python3.12/site-packages/nltk-3.9.2.dist-info/METADATA)",
+   "product_status": {
+    "known_not_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: nltk 3.9.2 at /usr/local/lib/python3.12/site-packages/nltk-3.9.2.dist-info/METADATA (statement scoped to this copy). Verdict not_affected, justification vulnerable_code_cannot_be_controlled_by_adversary, decisive rung F5, priority \u2014. Evidence file: evidence/GHSA-p4gq-832x-fm9v__nltk@site-packages.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    },
+    {
+     "category": "other",
+     "title": "Aliases",
+     "text": "CVE-2026-54293"
+    }
+   ],
+   "ids": [
+    {
+     "system_name": "GitHub Security Advisory",
+     "text": "GHSA-p4gq-832x-fm9v"
+    }
+   ],
+   "flags": [
+    {
+     "label": "vulnerable_code_cannot_be_controlled_by_adversary",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "GHSA-qjxf-f2mg-c6mc \u2014 tornado 6.5.2 (/usr/local/lib/python3.12/site-packages/tornado-6.5.2.dist-info/METADATA)",
+   "product_status": {
+    "known_not_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: tornado 6.5.2 at /usr/local/lib/python3.12/site-packages/tornado-6.5.2.dist-info/METADATA (statement scoped to this copy). Verdict not_affected, justification inline_mitigations_already_exist, decisive rung F6, priority \u2014. Evidence file: evidence/GHSA-qjxf-f2mg-c6mc__tornado@site-packages.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    },
+    {
+     "category": "other",
+     "title": "Aliases",
+     "text": "CVE-2026-31958"
+    }
+   ],
+   "ids": [
+    {
+     "system_name": "GitHub Security Advisory",
+     "text": "GHSA-qjxf-f2mg-c6mc"
+    }
+   ],
+   "flags": [
+    {
+     "label": "inline_mitigations_already_exist",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "GHSA-cfh3-3jmp-rvhc \u2014 pillow 11.3.0 (/usr/local/lib/python3.12/site-packages/pillow-11.3.0.dist-info/METADATA)",
+   "product_status": {
+    "known_not_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: pillow 11.3.0 at /usr/local/lib/python3.12/site-packages/pillow-11.3.0.dist-info/METADATA (statement scoped to this copy). Verdict not_affected, justification impact_statement, decisive rung F5, priority \u2014. Evidence file: evidence/GHSA-cfh3-3jmp-rvhc__pillow@site-packages.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    },
+    {
+     "category": "other",
+     "title": "Aliases",
+     "text": "CVE-2026-25990"
+    }
+   ],
+   "ids": [
+    {
+     "system_name": "GitHub Security Advisory",
+     "text": "GHSA-cfh3-3jmp-rvhc"
+    }
+   ],
+   "threats": [
+    {
+     "category": "impact",
+     "details": "**not_affected** (impact_statement; decisive rung F5). Out-of-bounds write when loading crafted PSD images. Pillow 11.3.0 is in range and its PSD plugin is registered, but no PSD file can reach Image.open() in this deployment: every consumed file is content-typed by libmagic (documents/consumer.py:304, magic.from_file(mime=True)) and only routed to a parser if its MIME is in the whitelist (paperless_tesseract/signals.py:11-20 \u2014 pdf/jpeg/png/tiff/gif/bmp/webp/heic; PSD's image/vnd.adobe.photoshop is not). The Image.open() call sites (paperless_tesseract/parsers.py:115,134,143; documents/converters.py:24) receive only gate-passed files or app-generated rasters (barcodes via pdf2image). The vulnerable code is importable but the exploitable input is excluded by the content gate \u2014 no enumerated flag fits cleanly (code present and callable; input architecture prevents the trigger).",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "GHSA-r6ph-v2qm-q3c2 \u2014 cryptography 44.0.3 (/usr/local/lib/python3.12/site-packages/cryptography-44.0.3.dist-info/METADATA)",
+   "product_status": {
+    "known_not_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: cryptography 44.0.3 at /usr/local/lib/python3.12/site-packages/cryptography-44.0.3.dist-info/METADATA (statement scoped to this copy). Verdict not_affected, justification impact_statement, decisive rung F5, priority \u2014. Evidence file: evidence/GHSA-r6ph-v2qm-q3c2__cryptography@site-packages.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    },
+    {
+     "category": "other",
+     "title": "Aliases",
+     "text": "CVE-2026-26007"
+    }
+   ],
+   "ids": [
+    {
+     "system_name": "GitHub Security Advisory",
+     "text": "GHSA-r6ph-v2qm-q3c2"
+    }
+   ],
+   "threats": [
+    {
+     "category": "impact",
+     "details": "**not_affected** (impact_statement; decisive rung F5). The subgroup attack requires the application to accept an adversary-supplied EC public key on a SECT (binary) curve and use it for ECDH/ECDSA. The only surface where attacker-chosen public keys reach cryptography is WebAuthn/passkeys via fido2 (allauth[mfa]), and fido2 1.2.0 constructs keys exclusively on SECP prime curves (fido2/cose.py:127 SECP256R1, :164 SECP384R1, :192 SECP521R1) \u2014 COSE algorithm whitelisting prevents SECT curves entirely. Other EC key material (IdP JWKS certs via allauth jwtkit) is operator-configured. The vulnerable validation gap executes, but the exploitable input (a small-order SECT point) cannot arrive.",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "GHSA-vfmq-68hx-4jfw \u2014 lxml 6.0.2 (/usr/local/lib/python3.12/site-packages/lxml-6.0.2.dist-info/METADATA)",
+   "product_status": {
+    "known_not_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: lxml 6.0.2 at /usr/local/lib/python3.12/site-packages/lxml-6.0.2.dist-info/METADATA (statement scoped to this copy). Verdict not_affected, justification vulnerable_code_not_in_execute_path, decisive rung F5, priority \u2014. Evidence file: evidence/GHSA-vfmq-68hx-4jfw__lxml@site-packages.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    },
+    {
+     "category": "other",
+     "title": "Aliases",
+     "text": "CVE-2026-41066"
+    }
+   ],
+   "ids": [
+    {
+     "system_name": "GitHub Security Advisory",
+     "text": "GHSA-vfmq-68hx-4jfw"
+    }
+   ],
+   "flags": [
+    {
+     "label": "vulnerable_code_not_in_execute_path",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "GHSA-vrg7-482j-p6f6 \u2014 granian 2.5.4 (/usr/local/lib/python3.12/site-packages/granian-2.5.4.dist-info/METADATA)",
+   "product_status": {
+    "known_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: granian 2.5.4 at /usr/local/lib/python3.12/site-packages/granian-2.5.4.dist-info/METADATA (statement scoped to this copy). Verdict affected, decisive rung F5, priority P1. Evidence file: evidence/GHSA-vrg7-482j-p6f6__granian@site-packages.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    },
+    {
+     "category": "other",
+     "title": "Aliases",
+     "text": "CVE-2026-42544"
+    }
+   ],
+   "ids": [
+    {
+     "system_name": "GitHub Security Advisory",
+     "text": "GHSA-vrg7-482j-p6f6"
+    }
+   ],
+   "remediations": [
+    {
+     "category": "vendor_fix",
+     "details": "Upgrade granian to 2.7.4. Priority P1.",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "GHSA-wf5f-4jwr-ppcp \u2014 pdfminer-six 20250506 (/usr/local/lib/python3.12/site-packages/pdfminer_six-20250506.dist-info/METADATA)",
+   "product_status": {
+    "known_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: pdfminer-six 20250506 at /usr/local/lib/python3.12/site-packages/pdfminer_six-20250506.dist-info/METADATA (statement scoped to this copy). Verdict affected, decisive rung F5, priority P1. Evidence file: evidence/GHSA-wf5f-4jwr-ppcp__pdfminer-six@site-packages.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    },
+    {
+     "category": "other",
+     "title": "Aliases",
+     "text": "CVE-2025-64512"
+    }
+   ],
+   "ids": [
+    {
+     "system_name": "GitHub Security Advisory",
+     "text": "GHSA-wf5f-4jwr-ppcp"
+    }
+   ],
+   "remediations": [
+    {
+     "category": "vendor_fix",
+     "details": "Upgrade pdfminer-six to 20251107. Priority P1.",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "GHSA-752w-5fwx-jx9f \u2014 pyjwt 2.10.1 (/usr/local/lib/python3.12/site-packages/PyJWT-2.10.1.dist-info/METADATA)",
+   "product_status": {
+    "known_not_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: pyjwt 2.10.1 at /usr/local/lib/python3.12/site-packages/PyJWT-2.10.1.dist-info/METADATA (statement scoped to this copy). Verdict not_affected, justification impact_statement, decisive rung F5, priority \u2014. Evidence file: evidence/GHSA-752w-5fwx-jx9f__pyjwt@site-packages.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    },
+    {
+     "category": "other",
+     "title": "Aliases",
+     "text": "CVE-2026-32597"
+    }
+   ],
+   "ids": [
+    {
+     "system_name": "GitHub Security Advisory",
+     "text": "GHSA-752w-5fwx-jx9f"
+    }
+   ],
+   "threats": [
+    {
+     "category": "impact",
+     "details": "**not_affected** (impact_statement; decisive rung F5). PyJWT accepts tokens bearing unknown `crit` header extensions instead of rejecting them (RFC 7515 violation). In this deployment pyjwt is exercised only by django-allauth's socialaccount id-token verification (allauth/socialaccount/internal/jwtkit.py:89), which requires a valid signature against a key fetched from the operator-configured IdP's JWKS and enforces iss/aud/exp. Accepting an unknown crit parameter does not enable forgery \u2014 the signature still must verify \u2014 and no security decision in this codebase depends on crit-parameter enforcement. Additionally SOCIALACCOUNT_PROVIDERS defaults to {} (settings.py:516-518), so the verification path is inert until SSO is configured.",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "GHSA-fqwm-6jpj-5wxc \u2014 tornado 6.5.2 (/usr/local/lib/python3.12/site-packages/tornado-6.5.2.dist-info/METADATA)",
+   "product_status": {
+    "known_not_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: tornado 6.5.2 at /usr/local/lib/python3.12/site-packages/tornado-6.5.2.dist-info/METADATA (statement scoped to this copy). Verdict not_affected, justification inline_mitigations_already_exist, decisive rung F6, priority \u2014. Evidence file: evidence/GHSA-fqwm-6jpj-5wxc__tornado@site-packages.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    },
+    {
+     "category": "other",
+     "title": "Aliases",
+     "text": "CVE-2026-35536"
+    }
+   ],
+   "ids": [
+    {
+     "system_name": "GitHub Security Advisory",
+     "text": "GHSA-fqwm-6jpj-5wxc"
+    }
+   ],
+   "flags": [
+    {
+     "label": "inline_mitigations_already_exist",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "GHSA-f83h-ghpp-7wcc \u2014 pdfminer-six 20250506 (/usr/local/lib/python3.12/site-packages/pdfminer_six-20250506.dist-info/METADATA)",
+   "product_status": {
+    "known_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: pdfminer-six 20250506 at /usr/local/lib/python3.12/site-packages/pdfminer_six-20250506.dist-info/METADATA (statement scoped to this copy). Verdict affected, decisive rung F5, priority P1. Evidence file: evidence/GHSA-f83h-ghpp-7wcc__pdfminer-six@site-packages.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    },
+    {
+     "category": "other",
+     "title": "Aliases",
+     "text": "CVE-2025-70559"
+    }
+   ],
+   "ids": [
+    {
+     "system_name": "GitHub Security Advisory",
+     "text": "GHSA-f83h-ghpp-7wcc"
+    }
+   ],
+   "remediations": [
+    {
+     "category": "vendor_fix",
+     "details": "Upgrade pdfminer-six to 20251230. Priority P1.",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "GHSA-pwv6-vv43-88gr \u2014 pillow 11.3.0 (/usr/local/lib/python3.12/site-packages/pillow-11.3.0.dist-info/METADATA)",
+   "product_status": {
+    "known_not_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: pillow 11.3.0 at /usr/local/lib/python3.12/site-packages/pillow-11.3.0.dist-info/METADATA (statement scoped to this copy). Verdict not_affected, justification impact_statement, decisive rung F5, priority \u2014. Evidence file: evidence/GHSA-pwv6-vv43-88gr__pillow@site-packages.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    },
+    {
+     "category": "other",
+     "title": "Aliases",
+     "text": "CVE-2026-42311"
+    }
+   ],
+   "ids": [
+    {
+     "system_name": "GitHub Security Advisory",
+     "text": "GHSA-pwv6-vv43-88gr"
+    }
+   ],
+   "threats": [
+    {
+     "category": "impact",
+     "details": "**not_affected** (impact_statement; decisive rung F5). Integer-overflow bypass of the PSD tile-extent checks (the incomplete fix for GHSA-cfh3-3jmp-rvhc) \u2014 same input class (crafted PSD), same gate falsification: PSD cannot pass the content-based MIME whitelist to reach Image.open().",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "GHSA-3x9g-8vmp-wqvf \u2014 tornado 6.5.2 (/usr/local/lib/python3.12/site-packages/tornado-6.5.2.dist-info/METADATA)",
+   "product_status": {
+    "known_not_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: tornado 6.5.2 at /usr/local/lib/python3.12/site-packages/tornado-6.5.2.dist-info/METADATA (statement scoped to this copy). Verdict not_affected, justification inline_mitigations_already_exist, decisive rung F6, priority \u2014. Evidence file: evidence/GHSA-3x9g-8vmp-wqvf__tornado@site-packages.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    },
+    {
+     "category": "other",
+     "title": "Aliases",
+     "text": "CVE-2026-49853"
+    }
+   ],
+   "ids": [
+    {
+     "system_name": "GitHub Security Advisory",
+     "text": "GHSA-3x9g-8vmp-wqvf"
+    }
+   ],
+   "flags": [
+    {
+     "label": "inline_mitigations_already_exist",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "GHSA-537c-gmf6-5ccf \u2014 cryptography 44.0.3 (/usr/local/lib/python3.12/site-packages/cryptography-44.0.3.dist-info/METADATA)",
+   "product_status": {
+    "known_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: cryptography 44.0.3 at /usr/local/lib/python3.12/site-packages/cryptography-44.0.3.dist-info/METADATA (statement scoped to this copy). Verdict affected, decisive rung F4, priority P2. Evidence file: evidence/GHSA-537c-gmf6-5ccf__cryptography@site-packages.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "ids": [
+    {
+     "system_name": "GitHub Security Advisory",
+     "text": "GHSA-537c-gmf6-5ccf"
+    }
+   ],
+   "remediations": [
+    {
+     "category": "vendor_fix",
+     "details": "Upgrade cryptography to 48.0.1. Priority P2.",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "GHSA-6v7p-g79w-8964 \u2014 msgpack 1.1.1 (/usr/local/lib/python3.12/site-packages/msgpack-1.1.1.dist-info/METADATA)",
+   "product_status": {
+    "known_not_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: msgpack 1.1.1 at /usr/local/lib/python3.12/site-packages/msgpack-1.1.1.dist-info/METADATA (statement scoped to this copy). Verdict not_affected, justification vulnerable_code_not_in_execute_path, decisive rung F5, priority \u2014. Evidence file: evidence/GHSA-6v7p-g79w-8964__msgpack@site-packages.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "ids": [
+    {
+     "system_name": "GitHub Security Advisory",
+     "text": "GHSA-6v7p-g79w-8964"
+    }
+   ],
+   "flags": [
+    {
+     "label": "vulnerable_code_not_in_execute_path",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "GHSA-mgf9-4vpg-hj56 \u2014 tornado 6.5.2 (/usr/local/lib/python3.12/site-packages/tornado-6.5.2.dist-info/METADATA)",
+   "product_status": {
+    "known_not_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: tornado 6.5.2 at /usr/local/lib/python3.12/site-packages/tornado-6.5.2.dist-info/METADATA (statement scoped to this copy). Verdict not_affected, justification inline_mitigations_already_exist, decisive rung F6, priority \u2014. Evidence file: evidence/GHSA-mgf9-4vpg-hj56__tornado@site-packages.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    },
+    {
+     "category": "other",
+     "title": "Aliases",
+     "text": "CVE-2026-49855"
+    }
+   ],
+   "ids": [
+    {
+     "system_name": "GitHub Security Advisory",
+     "text": "GHSA-mgf9-4vpg-hj56"
+    }
+   ],
+   "flags": [
+    {
+     "label": "inline_mitigations_already_exist",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "GO-2026-4341 \u2014 stdlib go1.24.4 (/usr/sbin/gosu)",
+   "product_status": {
+    "known_not_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: stdlib go1.24.4 at /usr/sbin/gosu (statement scoped to this copy). Verdict not_affected, justification vulnerable_code_not_in_execute_path, decisive rung F5, priority \u2014. Evidence file: evidence/GO-2026-4341__stdlib@usr-sbin-gosu.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    },
+    {
+     "category": "other",
+     "title": "Aliases",
+     "text": "CVE-2025-61726"
+    }
+   ],
+   "ids": [
+    {
+     "system_name": "Go Vulnerability Database",
+     "text": "GO-2026-4341"
+    }
+   ],
+   "flags": [
+    {
+     "label": "vulnerable_code_not_in_execute_path",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "GO-2026-5037 \u2014 stdlib go1.24.4 (/usr/sbin/gosu)",
+   "product_status": {
+    "known_not_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: stdlib go1.24.4 at /usr/sbin/gosu (statement scoped to this copy). Verdict not_affected, justification vulnerable_code_not_in_execute_path, decisive rung F5, priority \u2014. Evidence file: evidence/GO-2026-5037__stdlib@usr-sbin-gosu.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    },
+    {
+     "category": "other",
+     "title": "Aliases",
+     "text": "CVE-2026-27145"
+    }
+   ],
+   "ids": [
+    {
+     "system_name": "Go Vulnerability Database",
+     "text": "GO-2026-5037"
+    }
+   ],
+   "flags": [
+    {
+     "label": "vulnerable_code_not_in_execute_path",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "GO-2026-4981 \u2014 stdlib go1.24.4 (/usr/sbin/gosu)",
+   "product_status": {
+    "known_not_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: stdlib go1.24.4 at /usr/sbin/gosu (statement scoped to this copy). Verdict not_affected, justification vulnerable_code_not_in_execute_path, decisive rung F5, priority \u2014. Evidence file: evidence/GO-2026-4981__stdlib@usr-sbin-gosu.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    },
+    {
+     "category": "other",
+     "title": "Aliases",
+     "text": "CVE-2026-33811"
+    }
+   ],
+   "ids": [
+    {
+     "system_name": "Go Vulnerability Database",
+     "text": "GO-2026-4981"
+    }
+   ],
+   "flags": [
+    {
+     "label": "vulnerable_code_not_in_execute_path",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "GO-2026-4977 \u2014 stdlib go1.24.4 (/usr/sbin/gosu)",
+   "product_status": {
+    "known_not_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: stdlib go1.24.4 at /usr/sbin/gosu (statement scoped to this copy). Verdict not_affected, justification vulnerable_code_not_in_execute_path, decisive rung F5, priority \u2014. Evidence file: evidence/GO-2026-4977__stdlib@usr-sbin-gosu.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    },
+    {
+     "category": "other",
+     "title": "Aliases",
+     "text": "CVE-2026-42499"
+    }
+   ],
+   "ids": [
+    {
+     "system_name": "Go Vulnerability Database",
+     "text": "GO-2026-4977"
+    }
+   ],
+   "flags": [
+    {
+     "label": "vulnerable_code_not_in_execute_path",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "GO-2026-4986 \u2014 stdlib go1.24.4 (/usr/sbin/gosu)",
+   "product_status": {
+    "known_not_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: stdlib go1.24.4 at /usr/sbin/gosu (statement scoped to this copy). Verdict not_affected, justification vulnerable_code_not_in_execute_path, decisive rung F5, priority \u2014. Evidence file: evidence/GO-2026-4986__stdlib@usr-sbin-gosu.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    },
+    {
+     "category": "other",
+     "title": "Aliases",
+     "text": "CVE-2026-39820"
+    }
+   ],
+   "ids": [
+    {
+     "system_name": "Go Vulnerability Database",
+     "text": "GO-2026-4986"
+    }
+   ],
+   "flags": [
+    {
+     "label": "vulnerable_code_not_in_execute_path",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "GO-2026-4918 \u2014 stdlib go1.24.4 (/usr/sbin/gosu)",
+   "product_status": {
+    "known_not_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: stdlib go1.24.4 at /usr/sbin/gosu (statement scoped to this copy). Verdict not_affected, justification vulnerable_code_not_in_execute_path, decisive rung F5, priority \u2014. Evidence file: evidence/GO-2026-4918__stdlib@usr-sbin-gosu.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    },
+    {
+     "category": "other",
+     "title": "Aliases",
+     "text": "CVE-2026-33814"
+    }
+   ],
+   "ids": [
+    {
+     "system_name": "Go Vulnerability Database",
+     "text": "GO-2026-4918"
+    }
+   ],
+   "flags": [
+    {
+     "label": "vulnerable_code_not_in_execute_path",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "GO-2026-4337 \u2014 stdlib go1.24.4 (/usr/sbin/gosu)",
+   "product_status": {
+    "known_not_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: stdlib go1.24.4 at /usr/sbin/gosu (statement scoped to this copy). Verdict not_affected, justification vulnerable_code_not_in_execute_path, decisive rung F5, priority \u2014. Evidence file: evidence/GO-2026-4337__stdlib@usr-sbin-gosu.md. Scanner severity Critical; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    },
+    {
+     "category": "other",
+     "title": "Aliases",
+     "text": "CVE-2025-68121"
+    }
+   ],
+   "ids": [
+    {
+     "system_name": "Go Vulnerability Database",
+     "text": "GO-2026-4337"
+    }
+   ],
+   "flags": [
+    {
+     "label": "vulnerable_code_not_in_execute_path",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "GO-2026-4601 \u2014 stdlib go1.24.4 (/usr/sbin/gosu)",
+   "product_status": {
+    "known_not_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: stdlib go1.24.4 at /usr/sbin/gosu (statement scoped to this copy). Verdict not_affected, justification vulnerable_code_not_in_execute_path, decisive rung F5, priority \u2014. Evidence file: evidence/GO-2026-4601__stdlib@usr-sbin-gosu.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    },
+    {
+     "category": "other",
+     "title": "Aliases",
+     "text": "CVE-2026-25679"
+    }
+   ],
+   "ids": [
+    {
+     "system_name": "Go Vulnerability Database",
+     "text": "GO-2026-4601"
+    }
+   ],
+   "flags": [
+    {
+     "label": "vulnerable_code_not_in_execute_path",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "GO-2025-4009 \u2014 stdlib go1.24.4 (/usr/sbin/gosu)",
+   "product_status": {
+    "known_not_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: stdlib go1.24.4 at /usr/sbin/gosu (statement scoped to this copy). Verdict not_affected, justification vulnerable_code_not_in_execute_path, decisive rung F5, priority \u2014. Evidence file: evidence/GO-2025-4009__stdlib@usr-sbin-gosu.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    },
+    {
+     "category": "other",
+     "title": "Aliases",
+     "text": "CVE-2025-61723"
+    }
+   ],
+   "ids": [
+    {
+     "system_name": "Go Vulnerability Database",
+     "text": "GO-2025-4009"
+    }
+   ],
+   "flags": [
+    {
+     "label": "vulnerable_code_not_in_execute_path",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "GO-2026-4870 \u2014 stdlib go1.24.4 (/usr/sbin/gosu)",
+   "product_status": {
+    "known_not_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: stdlib go1.24.4 at /usr/sbin/gosu (statement scoped to this copy). Verdict not_affected, justification vulnerable_code_not_in_execute_path, decisive rung F5, priority \u2014. Evidence file: evidence/GO-2026-4870__stdlib@usr-sbin-gosu.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    },
+    {
+     "category": "other",
+     "title": "Aliases",
+     "text": "CVE-2026-32283"
+    }
+   ],
+   "ids": [
+    {
+     "system_name": "Go Vulnerability Database",
+     "text": "GO-2026-4870"
+    }
+   ],
+   "flags": [
+    {
+     "label": "vulnerable_code_not_in_execute_path",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "GO-2026-4947 \u2014 stdlib go1.24.4 (/usr/sbin/gosu)",
+   "product_status": {
+    "known_not_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: stdlib go1.24.4 at /usr/sbin/gosu (statement scoped to this copy). Verdict not_affected, justification vulnerable_code_not_in_execute_path, decisive rung F5, priority \u2014. Evidence file: evidence/GO-2026-4947__stdlib@usr-sbin-gosu.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    },
+    {
+     "category": "other",
+     "title": "Aliases",
+     "text": "CVE-2026-32280"
+    }
+   ],
+   "ids": [
+    {
+     "system_name": "Go Vulnerability Database",
+     "text": "GO-2026-4947"
+    }
+   ],
+   "flags": [
+    {
+     "label": "vulnerable_code_not_in_execute_path",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "GO-2025-4006 \u2014 stdlib go1.24.4 (/usr/sbin/gosu)",
+   "product_status": {
+    "known_not_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: stdlib go1.24.4 at /usr/sbin/gosu (statement scoped to this copy). Verdict not_affected, justification vulnerable_code_not_in_execute_path, decisive rung F5, priority \u2014. Evidence file: evidence/GO-2025-4006__stdlib@usr-sbin-gosu.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    },
+    {
+     "category": "other",
+     "title": "Aliases",
+     "text": "CVE-2025-61725"
+    }
+   ],
+   "ids": [
+    {
+     "system_name": "Go Vulnerability Database",
+     "text": "GO-2025-4006"
+    }
+   ],
+   "flags": [
+    {
+     "label": "vulnerable_code_not_in_execute_path",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "GO-2026-4971 \u2014 stdlib go1.24.4 (/usr/sbin/gosu)",
+   "product_status": {
+    "known_not_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: stdlib go1.24.4 at /usr/sbin/gosu (statement scoped to this copy). Verdict not_affected, justification vulnerable_code_not_in_execute_path, decisive rung F5, priority \u2014. Evidence file: evidence/GO-2026-4971__stdlib@usr-sbin-gosu.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    },
+    {
+     "category": "other",
+     "title": "Aliases",
+     "text": "CVE-2026-39836"
+    }
+   ],
+   "ids": [
+    {
+     "system_name": "Go Vulnerability Database",
+     "text": "GO-2026-4971"
+    }
+   ],
+   "flags": [
+    {
+     "label": "vulnerable_code_not_in_execute_path",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "GO-2026-5038 \u2014 stdlib go1.24.4 (/usr/sbin/gosu)",
+   "product_status": {
+    "known_not_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: stdlib go1.24.4 at /usr/sbin/gosu (statement scoped to this copy). Verdict not_affected, justification vulnerable_code_not_in_execute_path, decisive rung F5, priority \u2014. Evidence file: evidence/GO-2026-5038__stdlib@usr-sbin-gosu.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    },
+    {
+     "category": "other",
+     "title": "Aliases",
+     "text": "CVE-2026-42504"
+    }
+   ],
+   "ids": [
+    {
+     "system_name": "Go Vulnerability Database",
+     "text": "GO-2026-5038"
+    }
+   ],
+   "flags": [
+    {
+     "label": "vulnerable_code_not_in_execute_path",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "GO-2025-4155 \u2014 stdlib go1.24.4 (/usr/sbin/gosu)",
+   "product_status": {
+    "known_not_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: stdlib go1.24.4 at /usr/sbin/gosu (statement scoped to this copy). Verdict not_affected, justification vulnerable_code_not_in_execute_path, decisive rung F5, priority \u2014. Evidence file: evidence/GO-2025-4155__stdlib@usr-sbin-gosu.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    },
+    {
+     "category": "other",
+     "title": "Aliases",
+     "text": "CVE-2025-61729"
+    }
+   ],
+   "ids": [
+    {
+     "system_name": "Go Vulnerability Database",
+     "text": "GO-2025-4155"
+    }
+   ],
+   "flags": [
+    {
+     "label": "vulnerable_code_not_in_execute_path",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "GO-2025-4007 \u2014 stdlib go1.24.4 (/usr/sbin/gosu)",
+   "product_status": {
+    "known_not_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: stdlib go1.24.4 at /usr/sbin/gosu (statement scoped to this copy). Verdict not_affected, justification vulnerable_code_not_in_execute_path, decisive rung F5, priority \u2014. Evidence file: evidence/GO-2025-4007__stdlib@usr-sbin-gosu.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    },
+    {
+     "category": "other",
+     "title": "Aliases",
+     "text": "CVE-2025-58187"
+    }
+   ],
+   "ids": [
+    {
+     "system_name": "Go Vulnerability Database",
+     "text": "GO-2025-4007"
+    }
+   ],
+   "flags": [
+    {
+     "label": "vulnerable_code_not_in_execute_path",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "GO-2025-4013 \u2014 stdlib go1.24.4 (/usr/sbin/gosu)",
+   "product_status": {
+    "known_not_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: stdlib go1.24.4 at /usr/sbin/gosu (statement scoped to this copy). Verdict not_affected, justification vulnerable_code_not_in_execute_path, decisive rung F5, priority \u2014. Evidence file: evidence/GO-2025-4013__stdlib@usr-sbin-gosu.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    },
+    {
+     "category": "other",
+     "title": "Aliases",
+     "text": "CVE-2025-58188"
+    }
+   ],
+   "ids": [
+    {
+     "system_name": "Go Vulnerability Database",
+     "text": "GO-2025-4013"
+    }
+   ],
+   "flags": [
+    {
+     "label": "vulnerable_code_not_in_execute_path",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "GO-2026-4946 \u2014 stdlib go1.24.4 (/usr/sbin/gosu)",
+   "product_status": {
+    "known_not_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: stdlib go1.24.4 at /usr/sbin/gosu (statement scoped to this copy). Verdict not_affected, justification vulnerable_code_not_in_execute_path, decisive rung F5, priority \u2014. Evidence file: evidence/GO-2026-4946__stdlib@usr-sbin-gosu.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    },
+    {
+     "category": "other",
+     "title": "Aliases",
+     "text": "CVE-2026-32281"
+    }
+   ],
+   "ids": [
+    {
+     "system_name": "Go Vulnerability Database",
+     "text": "GO-2026-4946"
+    }
+   ],
+   "flags": [
+    {
+     "label": "vulnerable_code_not_in_execute_path",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "GO-2025-3849 \u2014 stdlib go1.24.4 (/usr/sbin/gosu)",
+   "product_status": {
+    "known_not_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: stdlib go1.24.4 at /usr/sbin/gosu (statement scoped to this copy). Verdict not_affected, justification vulnerable_code_not_in_execute_path, decisive rung F5, priority \u2014. Evidence file: evidence/GO-2025-3849__stdlib@usr-sbin-gosu.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    },
+    {
+     "category": "other",
+     "title": "Aliases",
+     "text": "CVE-2025-47907"
+    }
+   ],
+   "ids": [
+    {
+     "system_name": "Go Vulnerability Database",
+     "text": "GO-2025-3849"
+    }
+   ],
+   "flags": [
+    {
+     "label": "vulnerable_code_not_in_execute_path",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2025-13836 \u2014 python 3.12.12 (/usr/local/bin/python3.12)",
+   "product_status": {
+    "known_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: python 3.12.12 at /usr/local/bin/python3.12 (statement scoped to this copy). Verdict affected, decisive rung F2, priority P2. Evidence file: evidence/CVE-2025-13836__python@usr-local-bin-python3.12.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2025-13836",
+   "remediations": [
+    {
+     "category": "vendor_fix",
+     "details": "Upgrade python to 3.10.20, 3.11.15, 3.12.13, 3.13.11, 3.14.1, 3.15.0a3. Priority P2.",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-7210 \u2014 python 3.12.12 (/usr/local/bin/python3.12)",
+   "product_status": {
+    "known_not_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: python 3.12.12 at /usr/local/bin/python3.12 (statement scoped to this copy). Verdict not_affected, justification vulnerable_code_not_in_execute_path, decisive rung F5, priority \u2014. Evidence file: evidence/CVE-2026-7210__python@usr-local-bin-python3.12.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-7210",
+   "flags": [
+    {
+     "label": "vulnerable_code_not_in_execute_path",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-4224 \u2014 python 3.12.12 (/usr/local/bin/python3.12)",
+   "product_status": {
+    "known_not_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: python 3.12.12 at /usr/local/bin/python3.12 (statement scoped to this copy). Verdict not_affected, justification vulnerable_code_not_in_execute_path, decisive rung F5, priority \u2014. Evidence file: evidence/CVE-2026-4224__python@usr-local-bin-python3.12.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-4224",
+   "flags": [
+    {
+     "label": "vulnerable_code_not_in_execute_path",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-11940 \u2014 python 3.12.12 (/usr/local/bin/python3.12)",
+   "product_status": {
+    "known_not_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: python 3.12.12 at /usr/local/bin/python3.12 (statement scoped to this copy). Verdict not_affected, justification vulnerable_code_not_in_execute_path, decisive rung F5, priority \u2014. Evidence file: evidence/CVE-2026-11940__python@usr-local-bin-python3.12.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-11940",
+   "flags": [
+    {
+     "label": "vulnerable_code_not_in_execute_path",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-6100 \u2014 python 3.12.12 (/usr/local/bin/python3.12)",
+   "product_status": {
+    "under_investigation": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: python 3.12.12 at /usr/local/bin/python3.12 (statement scoped to this copy). Verdict under_investigation, decisive rung none, priority \u2014. Evidence file: evidence/CVE-2026-6100__python@usr-local-bin-python3.12.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    },
+    {
+     "category": "other",
+     "title": "Missing evidence",
+     "text": "See 'Caveats & revisit triggers' in the evidence file for exactly what evidence is missing and where it would come from."
+    }
+   ],
+   "cve": "CVE-2026-6100"
+  },
+  {
+   "title": "CVE-2026-11972 \u2014 python 3.12.12 (/usr/local/bin/python3.12)",
+   "product_status": {
+    "known_not_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: python 3.12.12 at /usr/local/bin/python3.12 (statement scoped to this copy). Verdict not_affected, justification vulnerable_code_not_in_execute_path, decisive rung F5, priority \u2014. Evidence file: evidence/CVE-2026-11972__python@usr-local-bin-python3.12.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-11972",
+   "flags": [
+    {
+     "label": "vulnerable_code_not_in_execute_path",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-3644 \u2014 python 3.12.12 (/usr/local/bin/python3.12)",
+   "product_status": {
+    "under_investigation": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: python 3.12.12 at /usr/local/bin/python3.12 (statement scoped to this copy). Verdict under_investigation, decisive rung none, priority \u2014. Evidence file: evidence/CVE-2026-3644__python@usr-local-bin-python3.12.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    },
+    {
+     "category": "other",
+     "title": "Missing evidence",
+     "text": "See 'Caveats & revisit triggers' in the evidence file for exactly what evidence is missing and where it would come from."
+    }
+   ],
+   "cve": "CVE-2026-3644"
+  },
+  {
+   "title": "CVE-2026-9669 \u2014 python 3.12.12 (/usr/local/bin/python3.12)",
+   "product_status": {
+    "under_investigation": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: python 3.12.12 at /usr/local/bin/python3.12 (statement scoped to this copy). Verdict under_investigation, decisive rung none, priority \u2014. Evidence file: evidence/CVE-2026-9669__python@usr-local-bin-python3.12.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    },
+    {
+     "category": "other",
+     "title": "Missing evidence",
+     "text": "See 'Caveats & revisit triggers' in the evidence file for exactly what evidence is missing and where it would come from."
+    }
+   ],
+   "cve": "CVE-2026-9669"
+  },
+  {
+   "title": "CVE-2026-3298 \u2014 python 3.12.12 (/usr/local/bin/python3.12)",
+   "product_status": {
+    "known_not_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: python 3.12.12 at /usr/local/bin/python3.12 (statement scoped to this copy). Verdict not_affected, justification impact_statement, decisive rung F4, priority \u2014. Evidence file: evidence/CVE-2026-3298__python@usr-local-bin-python3.12.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-3298",
+   "threats": [
+    {
+     "category": "impact",
+     "details": "**not_affected** (impact_statement; decisive rung F4). The missing bounds check is in asyncio.ProactorEventLoop.sock_recvfrom_into \u2014 Windows only, and the advisory states non-Windows platforms are not affected. This image is linux/amd64 (image config os/architecture); Linux uses the selector event loop (and paperless runs uvloop). The vulnerable code cannot execute on this platform.",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-4786 \u2014 python 3.12.12 (/usr/local/bin/python3.12)",
+   "product_status": {
+    "known_not_affected": [
+     "PNGX-2.20.15-IMG"
+    ]
+   },
+   "notes": [
+    {
+     "category": "summary",
+     "title": "Component copy & evidence",
+     "text": "Component copy: python 3.12.12 at /usr/local/bin/python3.12 (statement scoped to this copy). Verdict not_affected, justification vulnerable_code_not_in_execute_path, decisive rung F5, priority \u2014. Evidence file: evidence/CVE-2026-4786__python@usr-local-bin-python3.12.md. Scanner severity High; grype DB 2026-07-05; repo commit 05e48b23 (OCI-label-verified)."
+    }
+   ],
+   "cve": "CVE-2026-4786",
+   "flags": [
+    {
+     "label": "vulnerable_code_not_in_execute_path",
+     "product_ids": [
+      "PNGX-2.20.15-IMG"
+     ]
+    }
+   ]
+  }
+ ]
+}
