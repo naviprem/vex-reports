@@ -212,27 +212,6 @@ Always also check:
   copy defaults to `under_investigation` per G1, remediation "await upstream artifact
   update". Do not decompile your way to a guess.
 
-**Exhaustiveness gate on an F5 `not_affected` (G1 in the reachability direction).**
-Spot-checking the sinks you happened to find is not proof the vulnerable path is
-unreachable — it is proof those sinks are safe. That gap is fatal when the vulnerable
-symbol lives in a **high-fan-in component**: a core framework (its ORM/router/auth is
-called from everywhere), a broadly-linked stdlib/language parser (e.g. an XML/expat
-consumer reachable from any handler), or an **input decoder that auto-detects format
-independently of the declared type**. For these, an F5 `not_affected` requires an
-*exhaustive* enumeration of reachable call paths, not a visible-sink survey. Concretely:
-- If your own evidence carries an incompleteness caveat — "not exhaustively audited",
-  "reviewer should double-check", "first-party code only", "transitive deps not audited"
-  — you have **not** discharged G1. The verdict is `affected` or `under_investigation`,
-  never `not_affected`. A caveat that admits a hole *is* the hole.
-- A content/MIME/type allowlist discharges reachability only if you prove it gates
-  **every** sink **and** that the vulnerable code keys on the same type the allowlist
-  checks. Format auto-detection (magic-byte sniffing) defeats a declared-type allowlist:
-  a payload admitted as an allowed type but sniffed as the vulnerable format still
-  reaches the decoder. Prove the sniffer can't, or the verdict stays `affected`.
-- State falsification (Mode B) means proving the precondition **absent everywhere** in
-  non-test source, not merely absent in the sites you inspected. Scope the search to the
-  whole reachable surface (app + request-facing libraries), and say so.
-
 ### F6 — Runtime & deployment config context
 
 Read the Dockerfile entrypoint/CMD, Helm values, env flags: is the vulnerable
