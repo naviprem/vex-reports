@@ -8,8 +8,8 @@ side of the loop; it holds the answers and must never be visible to a Runner ses
 
 | Path | Role |
 |---|---|
-| `suite/<CANONICAL-ID>__<component>__<image>.md` | One expected-verdict entry per finding per component copy (protocol §1 format), including a `confidence` field (`high`/`medium`/`low`) recording how far the ground truth is independent of the adjudicator — it gates the −10 (protocol §4). Seeded from pilots 1–2 (13 findings); grows every pilot. |
-| `runs/<pilot-slug>/` | A Runner's `vex-out/` copied back here for grading. One dir per pilot run. |
+| `suite/<CANONICAL-ID>__<component>__<image>.md` | One expected-verdict entry per finding per component copy (protocol §1 format), including a `confidence` field (`high`/`medium`/`low`) recording how far the ground truth is independent of the adjudicator — it gates the −10 (protocol §4) — and, on tracker-dependent entries, a `tracker_snapshot` recording how far it is independent of *when it was written*. Seeded from pilots 1–2 (13 findings); grows every pilot. |
+| `runs/<pilot-slug>/` | The **contents** of a Runner's `vex-out/`, copied back here for grading (not the whole workspace — the frozen skill is already in git at its SHA, and the input bundle is reproducible from the digest + commit in the run's summary). One dir per pilot run. |
 | `learnings-log.md` | Append-only: one entry per miss (symptom → root cause → rule → diff → regression result → accepted/reverted). |
 | `target-matrix.md` | The §6 coverage matrix; each pilot's cell assignments + Phase A/C candidate picks. |
 
@@ -22,9 +22,27 @@ writes `vex-out/`, copy that into `eval/runs/<slug>/` and grade it here against
 `suite/`.
 
 ```
-scripts/freeze-skill.sh pilot-03-django-debian   # freeze skill -> ~/triage-runs/
+# pilot-03 v1
+
+scripts/freeze-skill.sh pilot-03-paperless-debian   # freeze skill -> ~/triage-runs/
 # ... drop triage-input/, run a fresh `claude` session there, it writes vex-out/ ...
-cp -R ~/triage-runs/pilot-03-django-debian/vex-out eval/runs/pilot-03-django-debian
+cp -R ~/triage-runs/pilot-03-paperless-debian/vex-out eval/runs/pilot-03-paperless-debian
+# ... grade eval/runs/pilot-03-.../ against eval/suite/ ...
+
+
+# pilot-03 v3 — a re-run being COMPARED against an earlier one
+
+# 1. re-check every `drift_risk: volatile` suite entry against the live tracker first;
+#    a moved tracker means the key is stale (protocol §4) — re-adjudicate before scoring.
+grep -l "drift_risk: volatile" eval/suite/*.md
+
+# 2. freeze, pinning the earlier run's tracker snapshot so F2 reads frozen data
+scripts/freeze-skill.sh pilot-03-paperless-debian-v3 \
+  --trackers ~/triage-runs/pilot-03-paperless-debian/triage-input/trackers
+
+# 3. rebuild triage-input/ IDENTICALLY (same findings.json, repo commit, image digest)
+# ... run a fresh `claude` session there, it writes vex-out/ ...
+cp -R ~/triage-runs/pilot-03-paperless-debian-v3/vex-out/. eval/runs/pilot-03-paperless-debian-v3/
 # ... grade eval/runs/pilot-03-.../ against eval/suite/ ...
 ```
 

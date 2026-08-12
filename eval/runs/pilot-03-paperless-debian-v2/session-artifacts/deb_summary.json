@@ -1,0 +1,2183 @@
+[
+ {
+  "canonical": "CVE-2026-54369",
+  "component": "acl",
+  "verdict": "not_affected",
+  "justification": "vulnerable_code_cannot_be_controlled_by_adversary",
+  "decisive": "F4",
+  "priority": false,
+  "file": "CVE-2026-54369__acl@deb-trixie.md",
+  "severity": "High",
+  "bins": [
+   "libacl1"
+  ],
+  "fixed": null
+ },
+ {
+  "canonical": "CVE-2026-54370",
+  "component": "acl",
+  "verdict": "not_affected",
+  "justification": "vulnerable_code_cannot_be_controlled_by_adversary",
+  "decisive": "F4",
+  "priority": false,
+  "file": "CVE-2026-54370__acl@deb-trixie.md",
+  "severity": "High",
+  "bins": [
+   "libacl1"
+  ],
+  "fixed": null
+ },
+ {
+  "canonical": "CVE-2026-56208",
+  "component": "aom",
+  "verdict": "affected",
+  "justification": "remediation: exact fixed version",
+  "decisive": "F2",
+  "priority": false,
+  "file": "CVE-2026-56208__aom@deb-trixie.md",
+  "severity": "High",
+  "bins": [
+   "libaom3"
+  ],
+  "fixed": "3.12.1-1+deb13u1"
+ },
+ {
+  "canonical": "CVE-2026-56209",
+  "component": "aom",
+  "verdict": "affected",
+  "justification": "remediation: exact fixed version",
+  "decisive": "F2",
+  "priority": false,
+  "file": "CVE-2026-56209__aom@deb-trixie.md",
+  "severity": "High",
+  "bins": [
+   "libaom3"
+  ],
+  "fixed": "3.12.1-1+deb13u1"
+ },
+ {
+  "canonical": "CVE-2026-56210",
+  "component": "aom",
+  "verdict": "affected",
+  "justification": "remediation: exact fixed version",
+  "decisive": "F2",
+  "priority": false,
+  "file": "CVE-2026-56210__aom@deb-trixie.md",
+  "severity": "High",
+  "bins": [
+   "libaom3"
+  ],
+  "fixed": "3.12.1-1+deb13u1"
+ },
+ {
+  "canonical": "CVE-2026-56211",
+  "component": "aom",
+  "verdict": "affected",
+  "justification": "remediation: exact fixed version",
+  "decisive": "F2",
+  "priority": false,
+  "file": "CVE-2026-56211__aom@deb-trixie.md",
+  "severity": "High",
+  "bins": [
+   "libaom3"
+  ],
+  "fixed": "3.12.1-1+deb13u1"
+ },
+ {
+  "canonical": "CVE-2026-54371",
+  "component": "attr",
+  "verdict": "not_affected",
+  "justification": "vulnerable_code_cannot_be_controlled_by_adversary",
+  "decisive": "F4",
+  "priority": false,
+  "file": "CVE-2026-54371__attr@deb-trixie.md",
+  "severity": "High",
+  "bins": [
+   "libattr1"
+  ],
+  "fixed": null
+ },
+ {
+  "canonical": "CVE-2026-34980",
+  "component": "cups",
+  "verdict": "affected",
+  "justification": "remediation: bump to fixed version (not yet released)",
+  "decisive": "F4",
+  "priority": false,
+  "file": "CVE-2026-34980__cups@deb-trixie.md",
+  "severity": "High",
+  "bins": [
+   "libcups2t64"
+  ],
+  "fixed": null
+ },
+ {
+  "canonical": "CVE-2026-34990",
+  "component": "cups",
+  "verdict": "affected",
+  "justification": "remediation: bump to fixed version (not yet released)",
+  "decisive": "F4",
+  "priority": false,
+  "file": "CVE-2026-34990__cups@deb-trixie.md",
+  "severity": "High",
+  "bins": [
+   "libcups2t64"
+  ],
+  "fixed": null
+ },
+ {
+  "canonical": "CVE-2026-3805",
+  "component": "curl",
+  "verdict": "affected",
+  "justification": "remediation: exact fixed version",
+  "decisive": "F2",
+  "priority": false,
+  "file": "CVE-2026-3805__curl@deb-trixie.md",
+  "severity": "High",
+  "bins": [
+   "curl",
+   "libcurl3t64-gnutls",
+   "libcurl4t64"
+  ],
+  "fixed": "8.14.1-2+deb13u4"
+ },
+ {
+  "canonical": "CVE-2026-5773",
+  "component": "curl",
+  "verdict": "affected",
+  "justification": "remediation: exact fixed version",
+  "decisive": "F2",
+  "priority": false,
+  "file": "CVE-2026-5773__curl@deb-trixie.md",
+  "severity": "High",
+  "bins": [
+   "curl",
+   "libcurl3t64-gnutls",
+   "libcurl4t64"
+  ],
+  "fixed": "8.14.1-2+deb13u4"
+ },
+ {
+  "canonical": "CVE-2026-6276",
+  "component": "curl",
+  "verdict": "affected",
+  "justification": "remediation: exact fixed version",
+  "decisive": "F2",
+  "priority": false,
+  "file": "CVE-2026-6276__curl@deb-trixie.md",
+  "severity": "High",
+  "bins": [
+   "curl",
+   "libcurl3t64-gnutls",
+   "libcurl4t64"
+  ],
+  "fixed": "8.14.1-2+deb13u4"
+ },
+ {
+  "canonical": "CVE-2025-59375",
+  "component": "expat",
+  "verdict": "affected",
+  "justification": "remediation: exact fixed version",
+  "decisive": "F2",
+  "priority": false,
+  "file": "CVE-2025-59375__expat@deb-trixie.md",
+  "severity": "High",
+  "bins": [
+   "libexpat1"
+  ],
+  "fixed": "2.8.2-1~deb13u1"
+ },
+ {
+  "canonical": "CVE-2026-25210",
+  "component": "expat",
+  "verdict": "affected",
+  "justification": "remediation: exact fixed version",
+  "decisive": "F2",
+  "priority": false,
+  "file": "CVE-2026-25210__expat@deb-trixie.md",
+  "severity": "High",
+  "bins": [
+   "libexpat1"
+  ],
+  "fixed": "2.8.2-1~deb13u1"
+ },
+ {
+  "canonical": "CVE-2026-41080",
+  "component": "expat",
+  "verdict": "affected",
+  "justification": "remediation: exact fixed version",
+  "decisive": "F2",
+  "priority": false,
+  "file": "CVE-2026-41080__expat@deb-trixie.md",
+  "severity": "High",
+  "bins": [
+   "libexpat1"
+  ],
+  "fixed": "2.8.2-1~deb13u1"
+ },
+ {
+  "canonical": "CVE-2026-45186",
+  "component": "expat",
+  "verdict": "affected",
+  "justification": "remediation: exact fixed version",
+  "decisive": "F2",
+  "priority": false,
+  "file": "CVE-2026-45186__expat@deb-trixie.md",
+  "severity": "High",
+  "bins": [
+   "libexpat1"
+  ],
+  "fixed": "2.8.2-1~deb13u1"
+ },
+ {
+  "canonical": "CVE-2026-30997",
+  "component": "ffmpeg",
+  "verdict": "affected",
+  "justification": "remediation: exact fixed version",
+  "decisive": "F2",
+  "priority": false,
+  "file": "CVE-2026-30997__ffmpeg@deb-trixie.md",
+  "severity": "High",
+  "bins": [
+   "libavcodec61",
+   "libavformat61",
+   "libavutil59",
+   "libswresample5"
+  ],
+  "fixed": "7:7.1.5-0+deb13u1"
+ },
+ {
+  "canonical": "CVE-2026-40962",
+  "component": "ffmpeg",
+  "verdict": "affected",
+  "justification": "remediation: exact fixed version",
+  "decisive": "F2",
+  "priority": false,
+  "file": "CVE-2026-40962__ffmpeg@deb-trixie.md",
+  "severity": "Critical",
+  "bins": [
+   "libavcodec61",
+   "libavformat61",
+   "libavutil59",
+   "libswresample5"
+  ],
+  "fixed": "7:7.1.4-0+deb13u1"
+ },
+ {
+  "canonical": "CVE-2026-58049",
+  "component": "ffmpeg",
+  "verdict": "affected",
+  "justification": "remediation: bump to fixed version (not yet released)",
+  "decisive": "F4",
+  "priority": false,
+  "file": "CVE-2026-58049__ffmpeg@deb-trixie.md",
+  "severity": "High",
+  "bins": [
+   "libavcodec61",
+   "libavformat61",
+   "libavutil59",
+   "libswresample5"
+  ],
+  "fixed": null
+ },
+ {
+  "canonical": "CVE-2026-8461",
+  "component": "ffmpeg",
+  "verdict": "affected",
+  "justification": "remediation: exact fixed version",
+  "decisive": "F2",
+  "priority": false,
+  "file": "CVE-2026-8461__ffmpeg@deb-trixie.md",
+  "severity": "High",
+  "bins": [
+   "libavcodec61",
+   "libavformat61",
+   "libavutil59",
+   "libswresample5"
+  ],
+  "fixed": "7:7.1.5-0+deb13u1"
+ },
+ {
+  "canonical": "CVE-2026-23868",
+  "component": "giflib",
+  "verdict": "affected",
+  "justification": "remediation: exact fixed version",
+  "decisive": "F2",
+  "priority": true,
+  "file": "CVE-2026-23868__giflib@deb-trixie.md",
+  "severity": "High",
+  "bins": [
+   "libgif7"
+  ],
+  "fixed": "5.2.2-1+deb13u1"
+ },
+ {
+  "canonical": "CVE-2026-26740",
+  "component": "giflib",
+  "verdict": "affected",
+  "justification": "remediation: exact fixed version",
+  "decisive": "F2",
+  "priority": true,
+  "file": "CVE-2026-26740__giflib@deb-trixie.md",
+  "severity": "High",
+  "bins": [
+   "libgif7"
+  ],
+  "fixed": "5.2.2-1+deb13u1"
+ },
+ {
+  "canonical": "CVE-2026-58010",
+  "component": "glib2.0",
+  "verdict": "affected",
+  "justification": "remediation: bump to fixed version (not yet released)",
+  "decisive": "F4",
+  "priority": false,
+  "file": "CVE-2026-58010__glib2.0@deb-trixie.md",
+  "severity": "High",
+  "bins": [
+   "libglib2.0-0t64"
+  ],
+  "fixed": null
+ },
+ {
+  "canonical": "CVE-2026-58011",
+  "component": "glib2.0",
+  "verdict": "affected",
+  "justification": "remediation: bump to fixed version (not yet released)",
+  "decisive": "F4",
+  "priority": false,
+  "file": "CVE-2026-58011__glib2.0@deb-trixie.md",
+  "severity": "High",
+  "bins": [
+   "libglib2.0-0t64"
+  ],
+  "fixed": null
+ },
+ {
+  "canonical": "CVE-2026-58012",
+  "component": "glib2.0",
+  "verdict": "affected",
+  "justification": "remediation: bump to fixed version (not yet released)",
+  "decisive": "F4",
+  "priority": false,
+  "file": "CVE-2026-58012__glib2.0@deb-trixie.md",
+  "severity": "High",
+  "bins": [
+   "libglib2.0-0t64"
+  ],
+  "fixed": null
+ },
+ {
+  "canonical": "CVE-2026-58013",
+  "component": "glib2.0",
+  "verdict": "affected",
+  "justification": "remediation: bump to fixed version (not yet released)",
+  "decisive": "F4",
+  "priority": false,
+  "file": "CVE-2026-58013__glib2.0@deb-trixie.md",
+  "severity": "High",
+  "bins": [
+   "libglib2.0-0t64"
+  ],
+  "fixed": null
+ },
+ {
+  "canonical": "CVE-2026-58014",
+  "component": "glib2.0",
+  "verdict": "affected",
+  "justification": "remediation: bump to fixed version (not yet released)",
+  "decisive": "F4",
+  "priority": false,
+  "file": "CVE-2026-58014__glib2.0@deb-trixie.md",
+  "severity": "High",
+  "bins": [
+   "libglib2.0-0t64"
+  ],
+  "fixed": null
+ },
+ {
+  "canonical": "CVE-2026-58015",
+  "component": "glib2.0",
+  "verdict": "affected",
+  "justification": "remediation: bump to fixed version (not yet released)",
+  "decisive": "F4",
+  "priority": false,
+  "file": "CVE-2026-58015__glib2.0@deb-trixie.md",
+  "severity": "High",
+  "bins": [
+   "libglib2.0-0t64"
+  ],
+  "fixed": null
+ },
+ {
+  "canonical": "CVE-2026-58016",
+  "component": "glib2.0",
+  "verdict": "affected",
+  "justification": "remediation: bump to fixed version (not yet released)",
+  "decisive": "F4",
+  "priority": false,
+  "file": "CVE-2026-58016__glib2.0@deb-trixie.md",
+  "severity": "Critical",
+  "bins": [
+   "libglib2.0-0t64"
+  ],
+  "fixed": null
+ },
+ {
+  "canonical": "CVE-2026-4046",
+  "component": "glibc",
+  "verdict": "affected",
+  "justification": "remediation: exact fixed version",
+  "decisive": "F2",
+  "priority": false,
+  "file": "CVE-2026-4046__glibc@deb-trixie.md",
+  "severity": "High",
+  "bins": [
+   "libc-bin",
+   "libc6"
+  ],
+  "fixed": "2.41-12+deb13u3"
+ },
+ {
+  "canonical": "CVE-2026-4437",
+  "component": "glibc",
+  "verdict": "affected",
+  "justification": "remediation: exact fixed version",
+  "decisive": "F2",
+  "priority": false,
+  "file": "CVE-2026-4437__glibc@deb-trixie.md",
+  "severity": "High",
+  "bins": [
+   "libc-bin",
+   "libc6"
+  ],
+  "fixed": "2.41-12+deb13u3"
+ },
+ {
+  "canonical": "CVE-2026-5435",
+  "component": "glibc",
+  "verdict": "affected",
+  "justification": "remediation: bump to fixed version (not yet released)",
+  "decisive": "F4",
+  "priority": false,
+  "file": "CVE-2026-5435__glibc@deb-trixie.md",
+  "severity": "High",
+  "bins": [
+   "libc-bin",
+   "libc6"
+  ],
+  "fixed": null
+ },
+ {
+  "canonical": "CVE-2026-5450",
+  "component": "glibc",
+  "verdict": "affected",
+  "justification": "remediation: bump to fixed version (not yet released)",
+  "decisive": "F4",
+  "priority": false,
+  "file": "CVE-2026-5450__glibc@deb-trixie.md",
+  "severity": "Critical",
+  "bins": [
+   "libc-bin",
+   "libc6"
+  ],
+  "fixed": null
+ },
+ {
+  "canonical": "CVE-2026-5928",
+  "component": "glibc",
+  "verdict": "affected",
+  "justification": "remediation: bump to fixed version (not yet released)",
+  "decisive": "F4",
+  "priority": false,
+  "file": "CVE-2026-5928__glibc@deb-trixie.md",
+  "severity": "High",
+  "bins": [
+   "libc-bin",
+   "libc6"
+  ],
+  "fixed": null
+ },
+ {
+  "canonical": "CVE-2026-24882",
+  "component": "gnupg2",
+  "verdict": "affected",
+  "justification": "remediation: bump to fixed version (not yet released)",
+  "decisive": "F4",
+  "priority": true,
+  "file": "CVE-2026-24882__gnupg2@deb-trixie.md",
+  "severity": "High",
+  "bins": [
+   "dirmngr",
+   "gnupg",
+   "gnupg-l10n",
+   "gpg",
+   "gpg-agent",
+   "gpgconf",
+   "gpgsm"
+  ],
+  "fixed": null
+ },
+ {
+  "canonical": "CVE-2026-33845",
+  "component": "gnutls28",
+  "verdict": "affected",
+  "justification": "remediation: exact fixed version",
+  "decisive": "F2",
+  "priority": false,
+  "file": "CVE-2026-33845__gnutls28@deb-trixie.md",
+  "severity": "Critical",
+  "bins": [
+   "libgnutls30t64"
+  ],
+  "fixed": "3.8.9-3+deb13u4"
+ },
+ {
+  "canonical": "CVE-2026-33846",
+  "component": "gnutls28",
+  "verdict": "affected",
+  "justification": "remediation: exact fixed version",
+  "decisive": "F2",
+  "priority": false,
+  "file": "CVE-2026-33846__gnutls28@deb-trixie.md",
+  "severity": "High",
+  "bins": [
+   "libgnutls30t64"
+  ],
+  "fixed": "3.8.9-3+deb13u4"
+ },
+ {
+  "canonical": "CVE-2026-3833",
+  "component": "gnutls28",
+  "verdict": "affected",
+  "justification": "remediation: exact fixed version",
+  "decisive": "F2",
+  "priority": false,
+  "file": "CVE-2026-3833__gnutls28@deb-trixie.md",
+  "severity": "High",
+  "bins": [
+   "libgnutls30t64"
+  ],
+  "fixed": "3.8.9-3+deb13u4"
+ },
+ {
+  "canonical": "CVE-2026-42009",
+  "component": "gnutls28",
+  "verdict": "affected",
+  "justification": "remediation: exact fixed version",
+  "decisive": "F2",
+  "priority": false,
+  "file": "CVE-2026-42009__gnutls28@deb-trixie.md",
+  "severity": "High",
+  "bins": [
+   "libgnutls30t64"
+  ],
+  "fixed": "3.8.9-3+deb13u4"
+ },
+ {
+  "canonical": "CVE-2026-42010",
+  "component": "gnutls28",
+  "verdict": "affected",
+  "justification": "remediation: exact fixed version",
+  "decisive": "F2",
+  "priority": false,
+  "file": "CVE-2026-42010__gnutls28@deb-trixie.md",
+  "severity": "Critical",
+  "bins": [
+   "libgnutls30t64"
+  ],
+  "fixed": "3.8.9-3+deb13u4"
+ },
+ {
+  "canonical": "CVE-2026-42011",
+  "component": "gnutls28",
+  "verdict": "affected",
+  "justification": "remediation: exact fixed version",
+  "decisive": "F2",
+  "priority": false,
+  "file": "CVE-2026-42011__gnutls28@deb-trixie.md",
+  "severity": "High",
+  "bins": [
+   "libgnutls30t64"
+  ],
+  "fixed": "3.8.9-3+deb13u4"
+ },
+ {
+  "canonical": "CVE-2026-42012",
+  "component": "gnutls28",
+  "verdict": "affected",
+  "justification": "remediation: exact fixed version",
+  "decisive": "F2",
+  "priority": false,
+  "file": "CVE-2026-42012__gnutls28@deb-trixie.md",
+  "severity": "High",
+  "bins": [
+   "libgnutls30t64"
+  ],
+  "fixed": "3.8.9-3+deb13u4"
+ },
+ {
+  "canonical": "CVE-2026-42013",
+  "component": "gnutls28",
+  "verdict": "affected",
+  "justification": "remediation: exact fixed version",
+  "decisive": "F2",
+  "priority": false,
+  "file": "CVE-2026-42013__gnutls28@deb-trixie.md",
+  "severity": "High",
+  "bins": [
+   "libgnutls30t64"
+  ],
+  "fixed": "3.8.9-3+deb13u4"
+ },
+ {
+  "canonical": "CVE-2026-5260",
+  "component": "gnutls28",
+  "verdict": "affected",
+  "justification": "remediation: exact fixed version",
+  "decisive": "F2",
+  "priority": false,
+  "file": "CVE-2026-5260__gnutls28@deb-trixie.md",
+  "severity": "High",
+  "bins": [
+   "libgnutls30t64"
+  ],
+  "fixed": "3.8.9-3+deb13u4"
+ },
+ {
+  "canonical": "CVE-2026-50593",
+  "component": "graphite2",
+  "verdict": "affected",
+  "justification": "remediation: exact fixed version",
+  "decisive": "F2",
+  "priority": false,
+  "file": "CVE-2026-50593__graphite2@deb-trixie.md",
+  "severity": "High",
+  "bins": [
+   "libgraphite2-3"
+  ],
+  "fixed": "1.3.14-2+deb13u1"
+ },
+ {
+  "canonical": "CVE-2026-41992",
+  "component": "gzip",
+  "verdict": "affected",
+  "justification": "remediation: bump to fixed version (not yet released)",
+  "decisive": "F4",
+  "priority": false,
+  "file": "CVE-2026-41992__gzip@deb-trixie.md",
+  "severity": "High",
+  "bins": [
+   "gzip"
+  ],
+  "fixed": null
+ },
+ {
+  "canonical": "CVE-2026-32636",
+  "component": "imagemagick",
+  "verdict": "affected",
+  "justification": "remediation: exact fixed version",
+  "decisive": "F2",
+  "priority": true,
+  "file": "CVE-2026-32636__imagemagick@deb-trixie.md",
+  "severity": "High",
+  "bins": [
+   "imagemagick",
+   "imagemagick-7-common",
+   "imagemagick-7.q16",
+   "libmagickcore-7.q16-10",
+   "libmagickwand-7.q16-10"
+  ],
+  "fixed": "8:7.1.1.43+dfsg1-1+deb13u8"
+ },
+ {
+  "canonical": "CVE-2026-33900",
+  "component": "imagemagick",
+  "verdict": "affected",
+  "justification": "remediation: exact fixed version",
+  "decisive": "F2",
+  "priority": true,
+  "file": "CVE-2026-33900__imagemagick@deb-trixie.md",
+  "severity": "High",
+  "bins": [
+   "imagemagick",
+   "imagemagick-7-common",
+   "imagemagick-7.q16",
+   "libmagickcore-7.q16-10",
+   "libmagickwand-7.q16-10"
+  ],
+  "fixed": "8:7.1.1.43+dfsg1-1+deb13u8"
+ },
+ {
+  "canonical": "CVE-2026-33901",
+  "component": "imagemagick",
+  "verdict": "affected",
+  "justification": "remediation: exact fixed version",
+  "decisive": "F2",
+  "priority": true,
+  "file": "CVE-2026-33901__imagemagick@deb-trixie.md",
+  "severity": "High",
+  "bins": [
+   "imagemagick",
+   "imagemagick-7-common",
+   "imagemagick-7.q16",
+   "libmagickcore-7.q16-10",
+   "libmagickwand-7.q16-10"
+  ],
+  "fixed": "8:7.1.1.43+dfsg1-1+deb13u8"
+ },
+ {
+  "canonical": "CVE-2026-33905",
+  "component": "imagemagick",
+  "verdict": "affected",
+  "justification": "remediation: exact fixed version",
+  "decisive": "F2",
+  "priority": true,
+  "file": "CVE-2026-33905__imagemagick@deb-trixie.md",
+  "severity": "High",
+  "bins": [
+   "imagemagick",
+   "imagemagick-7-common",
+   "imagemagick-7.q16",
+   "libmagickcore-7.q16-10",
+   "libmagickwand-7.q16-10"
+  ],
+  "fixed": "8:7.1.1.43+dfsg1-1+deb13u8"
+ },
+ {
+  "canonical": "CVE-2026-33908",
+  "component": "imagemagick",
+  "verdict": "affected",
+  "justification": "remediation: exact fixed version",
+  "decisive": "F2",
+  "priority": true,
+  "file": "CVE-2026-33908__imagemagick@deb-trixie.md",
+  "severity": "High",
+  "bins": [
+   "imagemagick",
+   "imagemagick-7-common",
+   "imagemagick-7.q16",
+   "libmagickcore-7.q16-10",
+   "libmagickwand-7.q16-10"
+  ],
+  "fixed": "8:7.1.1.43+dfsg1-1+deb13u8"
+ },
+ {
+  "canonical": "CVE-2026-45031",
+  "component": "imagemagick",
+  "verdict": "affected",
+  "justification": "remediation: exact fixed version",
+  "decisive": "F2",
+  "priority": true,
+  "file": "CVE-2026-45031__imagemagick@deb-trixie.md",
+  "severity": "High",
+  "bins": [
+   "imagemagick",
+   "imagemagick-7-common",
+   "imagemagick-7.q16",
+   "libmagickcore-7.q16-10",
+   "libmagickwand-7.q16-10"
+  ],
+  "fixed": "8:7.1.1.43+dfsg1-1+deb13u9"
+ },
+ {
+  "canonical": "CVE-2026-45359",
+  "component": "imagemagick",
+  "verdict": "affected",
+  "justification": "remediation: exact fixed version",
+  "decisive": "F2",
+  "priority": true,
+  "file": "CVE-2026-45359__imagemagick@deb-trixie.md",
+  "severity": "High",
+  "bins": [
+   "imagemagick",
+   "imagemagick-7-common",
+   "imagemagick-7.q16",
+   "libmagickcore-7.q16-10",
+   "libmagickwand-7.q16-10"
+  ],
+  "fixed": "8:7.1.1.43+dfsg1-1+deb13u9"
+ },
+ {
+  "canonical": "CVE-2026-45664",
+  "component": "imagemagick",
+  "verdict": "affected",
+  "justification": "remediation: exact fixed version",
+  "decisive": "F2",
+  "priority": true,
+  "file": "CVE-2026-45664__imagemagick@deb-trixie.md",
+  "severity": "High",
+  "bins": [
+   "imagemagick",
+   "imagemagick-7-common",
+   "imagemagick-7.q16",
+   "libmagickcore-7.q16-10",
+   "libmagickwand-7.q16-10"
+  ],
+  "fixed": "8:7.1.1.43+dfsg1-1+deb13u9"
+ },
+ {
+  "canonical": "CVE-2026-46520",
+  "component": "imagemagick",
+  "verdict": "affected",
+  "justification": "remediation: exact fixed version",
+  "decisive": "F2",
+  "priority": true,
+  "file": "CVE-2026-46520__imagemagick@deb-trixie.md",
+  "severity": "High",
+  "bins": [
+   "imagemagick",
+   "imagemagick-7-common",
+   "imagemagick-7.q16",
+   "libmagickcore-7.q16-10",
+   "libmagickwand-7.q16-10"
+  ],
+  "fixed": "8:7.1.1.43+dfsg1-1+deb13u9"
+ },
+ {
+  "canonical": "CVE-2026-46522",
+  "component": "imagemagick",
+  "verdict": "affected",
+  "justification": "remediation: exact fixed version",
+  "decisive": "F2",
+  "priority": true,
+  "file": "CVE-2026-46522__imagemagick@deb-trixie.md",
+  "severity": "High",
+  "bins": [
+   "imagemagick",
+   "imagemagick-7-common",
+   "imagemagick-7.q16",
+   "libmagickcore-7.q16-10",
+   "libmagickwand-7.q16-10"
+  ],
+  "fixed": "8:7.1.1.43+dfsg1-1+deb13u9"
+ },
+ {
+  "canonical": "CVE-2026-46523",
+  "component": "imagemagick",
+  "verdict": "affected",
+  "justification": "remediation: exact fixed version",
+  "decisive": "F2",
+  "priority": true,
+  "file": "CVE-2026-46523__imagemagick@deb-trixie.md",
+  "severity": "High",
+  "bins": [
+   "imagemagick",
+   "imagemagick-7-common",
+   "imagemagick-7.q16",
+   "libmagickcore-7.q16-10",
+   "libmagickwand-7.q16-10"
+  ],
+  "fixed": "8:7.1.1.43+dfsg1-1+deb13u9"
+ },
+ {
+  "canonical": "CVE-2026-49218",
+  "component": "imagemagick",
+  "verdict": "affected",
+  "justification": "remediation: exact fixed version",
+  "decisive": "F2",
+  "priority": true,
+  "file": "CVE-2026-49218__imagemagick@deb-trixie.md",
+  "severity": "High",
+  "bins": [
+   "imagemagick",
+   "imagemagick-7-common",
+   "imagemagick-7.q16",
+   "libmagickcore-7.q16-10",
+   "libmagickwand-7.q16-10"
+  ],
+  "fixed": "8:7.1.1.43+dfsg1-1+deb13u10"
+ },
+ {
+  "canonical": "CVE-2026-53460",
+  "component": "imagemagick",
+  "verdict": "affected",
+  "justification": "remediation: exact fixed version",
+  "decisive": "F2",
+  "priority": true,
+  "file": "CVE-2026-53460__imagemagick@deb-trixie.md",
+  "severity": "High",
+  "bins": [
+   "imagemagick",
+   "imagemagick-7-common",
+   "imagemagick-7.q16",
+   "libmagickcore-7.q16-10",
+   "libmagickwand-7.q16-10"
+  ],
+  "fixed": "8:7.1.1.43+dfsg1-1+deb13u10"
+ },
+ {
+  "canonical": "CVE-2026-53461",
+  "component": "imagemagick",
+  "verdict": "affected",
+  "justification": "remediation: exact fixed version",
+  "decisive": "F2",
+  "priority": true,
+  "file": "CVE-2026-53461__imagemagick@deb-trixie.md",
+  "severity": "High",
+  "bins": [
+   "imagemagick",
+   "imagemagick-7-common",
+   "imagemagick-7.q16",
+   "libmagickcore-7.q16-10",
+   "libmagickwand-7.q16-10"
+  ],
+  "fixed": "8:7.1.1.43+dfsg1-1+deb13u10"
+ },
+ {
+  "canonical": "CVE-2026-56361",
+  "component": "imagemagick",
+  "verdict": "affected",
+  "justification": "remediation: exact fixed version",
+  "decisive": "F2",
+  "priority": true,
+  "file": "CVE-2026-56361__imagemagick@deb-trixie.md",
+  "severity": "High",
+  "bins": [
+   "imagemagick",
+   "imagemagick-7-common",
+   "imagemagick-7.q16",
+   "libmagickcore-7.q16-10",
+   "libmagickwand-7.q16-10"
+  ],
+  "fixed": "8:7.1.1.43+dfsg1-1+deb13u11"
+ },
+ {
+  "canonical": "CVE-2026-56367",
+  "component": "imagemagick",
+  "verdict": "affected",
+  "justification": "remediation: exact fixed version",
+  "decisive": "F2",
+  "priority": true,
+  "file": "CVE-2026-56367__imagemagick@deb-trixie.md",
+  "severity": "Critical",
+  "bins": [
+   "imagemagick",
+   "imagemagick-7-common",
+   "imagemagick-7.q16",
+   "libmagickcore-7.q16-10",
+   "libmagickwand-7.q16-10"
+  ],
+  "fixed": "8:7.1.1.43+dfsg1-1+deb13u11"
+ },
+ {
+  "canonical": "CVE-2026-56368",
+  "component": "imagemagick",
+  "verdict": "affected",
+  "justification": "remediation: exact fixed version",
+  "decisive": "F2",
+  "priority": true,
+  "file": "CVE-2026-56368__imagemagick@deb-trixie.md",
+  "severity": "High",
+  "bins": [
+   "imagemagick",
+   "imagemagick-7-common",
+   "imagemagick-7.q16",
+   "libmagickcore-7.q16-10",
+   "libmagickwand-7.q16-10"
+  ],
+  "fixed": "8:7.1.1.43+dfsg1-1+deb13u11"
+ },
+ {
+  "canonical": "CVE-2026-56370",
+  "component": "imagemagick",
+  "verdict": "affected",
+  "justification": "remediation: exact fixed version",
+  "decisive": "F2",
+  "priority": true,
+  "file": "CVE-2026-56370__imagemagick@deb-trixie.md",
+  "severity": "High",
+  "bins": [
+   "imagemagick",
+   "imagemagick-7-common",
+   "imagemagick-7.q16",
+   "libmagickcore-7.q16-10",
+   "libmagickwand-7.q16-10"
+  ],
+  "fixed": "8:7.1.1.43+dfsg1-1+deb13u11"
+ },
+ {
+  "canonical": "CVE-2026-56378",
+  "component": "imagemagick",
+  "verdict": "affected",
+  "justification": "remediation: exact fixed version",
+  "decisive": "F2",
+  "priority": true,
+  "file": "CVE-2026-56378__imagemagick@deb-trixie.md",
+  "severity": "High",
+  "bins": [
+   "imagemagick",
+   "imagemagick-7-common",
+   "imagemagick-7.q16",
+   "libmagickcore-7.q16-10",
+   "libmagickwand-7.q16-10"
+  ],
+  "fixed": "8:7.1.1.43+dfsg1-1+deb13u11"
+ },
+ {
+  "canonical": "CVE-2026-56379",
+  "component": "imagemagick",
+  "verdict": "affected",
+  "justification": "remediation: exact fixed version",
+  "decisive": "F2",
+  "priority": true,
+  "file": "CVE-2026-56379__imagemagick@deb-trixie.md",
+  "severity": "High",
+  "bins": [
+   "imagemagick",
+   "imagemagick-7-common",
+   "imagemagick-7.q16",
+   "libmagickcore-7.q16-10",
+   "libmagickwand-7.q16-10"
+  ],
+  "fixed": "8:7.1.1.43+dfsg1-1+deb13u8"
+ },
+ {
+  "canonical": "CVE-2025-70103",
+  "component": "jpeg-xl",
+  "verdict": "affected",
+  "justification": "remediation: exact fixed version",
+  "decisive": "F2",
+  "priority": false,
+  "file": "CVE-2025-70103__jpeg-xl@deb-trixie.md",
+  "severity": "High",
+  "bins": [
+   "libjxl0.11"
+  ],
+  "fixed": "0.11.2-0.1~deb13u2"
+ },
+ {
+  "canonical": "CVE-2026-1837",
+  "component": "jpeg-xl",
+  "verdict": "affected",
+  "justification": "remediation: exact fixed version",
+  "decisive": "F2",
+  "priority": false,
+  "file": "CVE-2026-1837__jpeg-xl@deb-trixie.md",
+  "severity": "High",
+  "bins": [
+   "libjxl0.11"
+  ],
+  "fixed": "0.11.2-0.1~deb13u1"
+ },
+ {
+  "canonical": "CVE-2026-41254",
+  "component": "lcms2",
+  "verdict": "affected",
+  "justification": "remediation: exact fixed version",
+  "decisive": "F2",
+  "priority": false,
+  "file": "CVE-2026-41254__lcms2@deb-trixie.md",
+  "severity": "High",
+  "bins": [
+   "liblcms2-2"
+  ],
+  "fixed": "2.16-2+deb13u2"
+ },
+ {
+  "canonical": "CVE-2026-14164",
+  "component": "libarchive",
+  "verdict": "affected",
+  "justification": "remediation: bump to fixed version (not yet released)",
+  "decisive": "F4",
+  "priority": false,
+  "file": "CVE-2026-14164__libarchive@deb-trixie.md",
+  "severity": "High",
+  "bins": [
+   "libarchive13t64"
+  ],
+  "fixed": null
+ },
+ {
+  "canonical": "CVE-2026-4111",
+  "component": "libarchive",
+  "verdict": "affected",
+  "justification": "remediation: exact fixed version",
+  "decisive": "F2",
+  "priority": false,
+  "file": "CVE-2026-4111__libarchive@deb-trixie.md",
+  "severity": "High",
+  "bins": [
+   "libarchive13t64"
+  ],
+  "fixed": "3.7.4-4+deb13u1"
+ },
+ {
+  "canonical": "CVE-2026-4424",
+  "component": "libarchive",
+  "verdict": "affected",
+  "justification": "remediation: exact fixed version",
+  "decisive": "F2",
+  "priority": false,
+  "file": "CVE-2026-4424__libarchive@deb-trixie.md",
+  "severity": "High",
+  "bins": [
+   "libarchive13t64"
+  ],
+  "fixed": "3.7.4-4+deb13u1"
+ },
+ {
+  "canonical": "CVE-2026-5121",
+  "component": "libarchive",
+  "verdict": "affected",
+  "justification": "remediation: exact fixed version",
+  "decisive": "F2",
+  "priority": false,
+  "file": "CVE-2026-5121__libarchive@deb-trixie.md",
+  "severity": "Critical",
+  "bins": [
+   "libarchive13t64"
+  ],
+  "fixed": "3.7.4-4+deb13u1"
+ },
+ {
+  "canonical": "CVE-2026-4878",
+  "component": "libcap2",
+  "verdict": "affected",
+  "justification": "remediation: exact fixed version",
+  "decisive": "F2",
+  "priority": false,
+  "file": "CVE-2026-4878__libcap2@deb-trixie.md",
+  "severity": "High",
+  "bins": [
+   "libcap2"
+  ],
+  "fixed": "1:2.75-10+deb13u1"
+ },
+ {
+  "canonical": "CVE-2026-11527",
+  "component": "libconfig-inifiles-perl",
+  "verdict": "affected",
+  "justification": "remediation: exact fixed version",
+  "decisive": "F2",
+  "priority": false,
+  "file": "CVE-2026-11527__libconfig-inifiles-perl@deb-trixie.md",
+  "severity": "High",
+  "bins": [
+   "libconfig-inifiles-perl"
+  ],
+  "fixed": "3.000003-3+deb13u1"
+ },
+ {
+  "canonical": "CVE-2026-33164",
+  "component": "libde265",
+  "verdict": "affected",
+  "justification": "remediation: bump to fixed version (not yet released)",
+  "decisive": "F4",
+  "priority": true,
+  "file": "CVE-2026-33164__libde265@deb-trixie.md",
+  "severity": "High",
+  "bins": [
+   "libde265-0"
+  ],
+  "fixed": null
+ },
+ {
+  "canonical": "CVE-2026-49295",
+  "component": "libde265",
+  "verdict": "affected",
+  "justification": "remediation: bump to fixed version (not yet released)",
+  "decisive": "F4",
+  "priority": true,
+  "file": "CVE-2026-49295__libde265@deb-trixie.md",
+  "severity": "High",
+  "bins": [
+   "libde265-0"
+  ],
+  "fixed": null
+ },
+ {
+  "canonical": "CVE-2026-49346",
+  "component": "libde265",
+  "verdict": "affected",
+  "justification": "remediation: bump to fixed version (not yet released)",
+  "decisive": "F4",
+  "priority": true,
+  "file": "CVE-2026-49346__libde265@deb-trixie.md",
+  "severity": "High",
+  "bins": [
+   "libde265-0"
+  ],
+  "fixed": null
+ },
+ {
+  "canonical": "CVE-2025-68431",
+  "component": "libheif",
+  "verdict": "affected",
+  "justification": "remediation: bump to fixed version (not yet released)",
+  "decisive": "F4",
+  "priority": true,
+  "file": "CVE-2025-68431__libheif@deb-trixie.md",
+  "severity": "High",
+  "bins": [
+   "libheif-plugin-dav1d",
+   "libheif-plugin-libde265",
+   "libheif1"
+  ],
+  "fixed": null
+ },
+ {
+  "canonical": "CVE-2026-32740",
+  "component": "libheif",
+  "verdict": "affected",
+  "justification": "remediation: bump to fixed version (not yet released)",
+  "decisive": "F4",
+  "priority": true,
+  "file": "CVE-2026-32740__libheif@deb-trixie.md",
+  "severity": "High",
+  "bins": [
+   "libheif-plugin-dav1d",
+   "libheif-plugin-libde265",
+   "libheif1"
+  ],
+  "fixed": null
+ },
+ {
+  "canonical": "CVE-2026-32741",
+  "component": "libheif",
+  "verdict": "affected",
+  "justification": "remediation: bump to fixed version (not yet released)",
+  "decisive": "F4",
+  "priority": true,
+  "file": "CVE-2026-32741__libheif@deb-trixie.md",
+  "severity": "High",
+  "bins": [
+   "libheif-plugin-dav1d",
+   "libheif-plugin-libde265",
+   "libheif1"
+  ],
+  "fixed": null
+ },
+ {
+  "canonical": "CVE-2026-32882",
+  "component": "libheif",
+  "verdict": "affected",
+  "justification": "remediation: bump to fixed version (not yet released)",
+  "decisive": "F4",
+  "priority": true,
+  "file": "CVE-2026-32882__libheif@deb-trixie.md",
+  "severity": "High",
+  "bins": [
+   "libheif-plugin-dav1d",
+   "libheif-plugin-libde265",
+   "libheif1"
+  ],
+  "fixed": null
+ },
+ {
+  "canonical": "CVE-2026-41071",
+  "component": "libheif",
+  "verdict": "affected",
+  "justification": "remediation: bump to fixed version (not yet released)",
+  "decisive": "F4",
+  "priority": true,
+  "file": "CVE-2026-41071__libheif@deb-trixie.md",
+  "severity": "High",
+  "bins": [
+   "libheif-plugin-dav1d",
+   "libheif-plugin-libde265",
+   "libheif1"
+  ],
+  "fixed": null
+ },
+ {
+  "canonical": "CVE-2026-20884",
+  "component": "libraw",
+  "verdict": "affected",
+  "justification": "remediation: bump to fixed version (not yet released)",
+  "decisive": "F4",
+  "priority": false,
+  "file": "CVE-2026-20884__libraw@deb-trixie.md",
+  "severity": "Critical",
+  "bins": [
+   "libraw23t64"
+  ],
+  "fixed": null
+ },
+ {
+  "canonical": "CVE-2026-20889",
+  "component": "libraw",
+  "verdict": "affected",
+  "justification": "remediation: bump to fixed version (not yet released)",
+  "decisive": "F4",
+  "priority": false,
+  "file": "CVE-2026-20889__libraw@deb-trixie.md",
+  "severity": "Critical",
+  "bins": [
+   "libraw23t64"
+  ],
+  "fixed": null
+ },
+ {
+  "canonical": "CVE-2026-21413",
+  "component": "libraw",
+  "verdict": "affected",
+  "justification": "remediation: bump to fixed version (not yet released)",
+  "decisive": "F4",
+  "priority": false,
+  "file": "CVE-2026-21413__libraw@deb-trixie.md",
+  "severity": "Critical",
+  "bins": [
+   "libraw23t64"
+  ],
+  "fixed": null
+ },
+ {
+  "canonical": "CVE-2026-24450",
+  "component": "libraw",
+  "verdict": "affected",
+  "justification": "remediation: bump to fixed version (not yet released)",
+  "decisive": "F4",
+  "priority": false,
+  "file": "CVE-2026-24450__libraw@deb-trixie.md",
+  "severity": "Critical",
+  "bins": [
+   "libraw23t64"
+  ],
+  "fixed": null
+ },
+ {
+  "canonical": "CVE-2026-24660",
+  "component": "libraw",
+  "verdict": "affected",
+  "justification": "remediation: bump to fixed version (not yet released)",
+  "decisive": "F4",
+  "priority": false,
+  "file": "CVE-2026-24660__libraw@deb-trixie.md",
+  "severity": "High",
+  "bins": [
+   "libraw23t64"
+  ],
+  "fixed": null
+ },
+ {
+  "canonical": "CVE-2026-55199",
+  "component": "libssh2",
+  "verdict": "affected",
+  "justification": "remediation: exact fixed version",
+  "decisive": "F2",
+  "priority": false,
+  "file": "CVE-2026-55199__libssh2@deb-trixie.md",
+  "severity": "High",
+  "bins": [
+   "libssh2-1t64"
+  ],
+  "fixed": "1.11.1-1+deb13u1"
+ },
+ {
+  "canonical": "CVE-2026-55200",
+  "component": "libssh2",
+  "verdict": "affected",
+  "justification": "remediation: exact fixed version",
+  "decisive": "F2",
+  "priority": false,
+  "file": "CVE-2026-55200__libssh2@deb-trixie.md",
+  "severity": "High",
+  "bins": [
+   "libssh2-1t64"
+  ],
+  "fixed": "1.11.1-1+deb13u1"
+ },
+ {
+  "canonical": "CVE-2026-7598",
+  "component": "libssh2",
+  "verdict": "affected",
+  "justification": "remediation: exact fixed version",
+  "decisive": "F2",
+  "priority": false,
+  "file": "CVE-2026-7598__libssh2@deb-trixie.md",
+  "severity": "High",
+  "bins": [
+   "libssh2-1t64"
+  ],
+  "fixed": "1.11.1-1+deb13u1"
+ },
+ {
+  "canonical": "CVE-2026-0966",
+  "component": "libssh",
+  "verdict": "affected",
+  "justification": "remediation: exact fixed version",
+  "decisive": "F2",
+  "priority": false,
+  "file": "CVE-2026-0966__libssh@deb-trixie.md",
+  "severity": "High",
+  "bins": [
+   "libssh-4"
+  ],
+  "fixed": "0.11.5-0+deb13u1"
+ },
+ {
+  "canonical": "CVE-2026-3731",
+  "component": "libssh",
+  "verdict": "affected",
+  "justification": "remediation: exact fixed version",
+  "decisive": "F2",
+  "priority": false,
+  "file": "CVE-2026-3731__libssh@deb-trixie.md",
+  "severity": "High",
+  "bins": [
+   "libssh-4"
+  ],
+  "fixed": "0.11.5-0+deb13u1"
+ },
+ {
+  "canonical": "CVE-2025-13151",
+  "component": "libtasn1-6",
+  "verdict": "affected",
+  "justification": "remediation: exact fixed version",
+  "decisive": "F2",
+  "priority": false,
+  "file": "CVE-2025-13151__libtasn1-6@deb-trixie.md",
+  "severity": "High",
+  "bins": [
+   "libtasn1-6"
+  ],
+  "fixed": "4.20.0-2+deb13u1"
+ },
+ {
+  "canonical": "CVE-2026-5673",
+  "component": "libtheora",
+  "verdict": "affected",
+  "justification": "remediation: bump to fixed version (not yet released)",
+  "decisive": "F4",
+  "priority": false,
+  "file": "CVE-2026-5673__libtheora@deb-trixie.md",
+  "severity": "High",
+  "bins": [
+   "libtheoradec1",
+   "libtheoraenc1"
+  ],
+  "fixed": null
+ },
+ {
+  "canonical": "CVE-2026-6653",
+  "component": "libxml2",
+  "verdict": "affected",
+  "justification": "remediation: bump to fixed version (not yet released)",
+  "decisive": "F4",
+  "priority": false,
+  "file": "CVE-2026-6653__libxml2@deb-trixie.md",
+  "severity": "High",
+  "bins": [
+   "libxml2"
+  ],
+  "fixed": null
+ },
+ {
+  "canonical": "CVE-2026-44168",
+  "component": "mariadb",
+  "verdict": "affected",
+  "justification": "remediation: bump to fixed version (not yet released)",
+  "decisive": "F4",
+  "priority": false,
+  "file": "CVE-2026-44168__mariadb@deb-trixie.md",
+  "severity": "High",
+  "bins": [
+   "libmariadb3",
+   "mariadb-client",
+   "mariadb-client-core",
+   "mariadb-common"
+  ],
+  "fixed": null
+ },
+ {
+  "canonical": "CVE-2026-44171",
+  "component": "mariadb",
+  "verdict": "affected",
+  "justification": "remediation: bump to fixed version (not yet released)",
+  "decisive": "F4",
+  "priority": false,
+  "file": "CVE-2026-44171__mariadb@deb-trixie.md",
+  "severity": "High",
+  "bins": [
+   "libmariadb3",
+   "mariadb-client",
+   "mariadb-client-core",
+   "mariadb-common"
+  ],
+  "fixed": null
+ },
+ {
+  "canonical": "CVE-2026-44172",
+  "component": "mariadb",
+  "verdict": "affected",
+  "justification": "remediation: bump to fixed version (not yet released)",
+  "decisive": "F4",
+  "priority": false,
+  "file": "CVE-2026-44172__mariadb@deb-trixie.md",
+  "severity": "Critical",
+  "bins": [
+   "libmariadb3",
+   "mariadb-client",
+   "mariadb-client-core",
+   "mariadb-common"
+  ],
+  "fixed": null
+ },
+ {
+  "canonical": "CVE-2026-48163",
+  "component": "mariadb",
+  "verdict": "affected",
+  "justification": "remediation: bump to fixed version (not yet released)",
+  "decisive": "F4",
+  "priority": false,
+  "file": "CVE-2026-48163__mariadb@deb-trixie.md",
+  "severity": "High",
+  "bins": [
+   "libmariadb3",
+   "mariadb-client",
+   "mariadb-client-core",
+   "mariadb-common"
+  ],
+  "fixed": null
+ },
+ {
+  "canonical": "CVE-2026-48165",
+  "component": "mariadb",
+  "verdict": "affected",
+  "justification": "remediation: bump to fixed version (not yet released)",
+  "decisive": "F4",
+  "priority": false,
+  "file": "CVE-2026-48165__mariadb@deb-trixie.md",
+  "severity": "High",
+  "bins": [
+   "libmariadb3",
+   "mariadb-client",
+   "mariadb-client-core",
+   "mariadb-common"
+  ],
+  "fixed": null
+ },
+ {
+  "canonical": "CVE-2026-49261",
+  "component": "mariadb",
+  "verdict": "affected",
+  "justification": "remediation: bump to fixed version (not yet released)",
+  "decisive": "F4",
+  "priority": false,
+  "file": "CVE-2026-49261__mariadb@deb-trixie.md",
+  "severity": "Critical",
+  "bins": [
+   "libmariadb3",
+   "mariadb-client",
+   "mariadb-client-core",
+   "mariadb-common"
+  ],
+  "fixed": null
+ },
+ {
+  "canonical": "CVE-2026-25835",
+  "component": "mbedtls",
+  "verdict": "affected",
+  "justification": "remediation: bump to fixed version (not yet released)",
+  "decisive": "F4",
+  "priority": false,
+  "file": "CVE-2026-25835__mbedtls@deb-trixie.md",
+  "severity": "High",
+  "bins": [
+   "libmbedcrypto16"
+  ],
+  "fixed": null
+ },
+ {
+  "canonical": "CVE-2026-34872",
+  "component": "mbedtls",
+  "verdict": "affected",
+  "justification": "remediation: bump to fixed version (not yet released)",
+  "decisive": "F4",
+  "priority": false,
+  "file": "CVE-2026-34872__mbedtls@deb-trixie.md",
+  "severity": "Critical",
+  "bins": [
+   "libmbedcrypto16"
+  ],
+  "fixed": null
+ },
+ {
+  "canonical": "CVE-2026-34873",
+  "component": "mbedtls",
+  "verdict": "affected",
+  "justification": "remediation: bump to fixed version (not yet released)",
+  "decisive": "F4",
+  "priority": false,
+  "file": "CVE-2026-34873__mbedtls@deb-trixie.md",
+  "severity": "Critical",
+  "bins": [
+   "libmbedcrypto16"
+  ],
+  "fixed": null
+ },
+ {
+  "canonical": "CVE-2026-34874",
+  "component": "mbedtls",
+  "verdict": "affected",
+  "justification": "remediation: bump to fixed version (not yet released)",
+  "decisive": "F4",
+  "priority": false,
+  "file": "CVE-2026-34874__mbedtls@deb-trixie.md",
+  "severity": "High",
+  "bins": [
+   "libmbedcrypto16"
+  ],
+  "fixed": null
+ },
+ {
+  "canonical": "CVE-2026-34875",
+  "component": "mbedtls",
+  "verdict": "affected",
+  "justification": "remediation: bump to fixed version (not yet released)",
+  "decisive": "F4",
+  "priority": false,
+  "file": "CVE-2026-34875__mbedtls@deb-trixie.md",
+  "severity": "Critical",
+  "bins": [
+   "libmbedcrypto16"
+  ],
+  "fixed": null
+ },
+ {
+  "canonical": "CVE-2026-34876",
+  "component": "mbedtls",
+  "verdict": "affected",
+  "justification": "remediation: bump to fixed version (not yet released)",
+  "decisive": "F4",
+  "priority": false,
+  "file": "CVE-2026-34876__mbedtls@deb-trixie.md",
+  "severity": "High",
+  "bins": [
+   "libmbedcrypto16"
+  ],
+  "fixed": null
+ },
+ {
+  "canonical": "CVE-2025-69720",
+  "component": "ncurses",
+  "verdict": "affected",
+  "justification": "remediation: bump to fixed version (not yet released)",
+  "decisive": "F4",
+  "priority": false,
+  "file": "CVE-2025-69720__ncurses@deb-trixie.md",
+  "severity": "High",
+  "bins": [
+   "libncurses6",
+   "libncursesw6",
+   "libtinfo6",
+   "ncurses-base",
+   "ncurses-bin"
+  ],
+  "fixed": null
+ },
+ {
+  "canonical": "CVE-2026-27135",
+  "component": "nghttp2",
+  "verdict": "affected",
+  "justification": "remediation: exact fixed version",
+  "decisive": "F2",
+  "priority": false,
+  "file": "CVE-2026-27135__nghttp2@deb-trixie.md",
+  "severity": "High",
+  "bins": [
+   "libnghttp2-14"
+  ],
+  "fixed": "1.64.0-1.1+deb13u1"
+ },
+ {
+  "canonical": "CVE-2026-12318",
+  "component": "nss",
+  "verdict": "affected",
+  "justification": "remediation: exact fixed version",
+  "decisive": "F2",
+  "priority": false,
+  "file": "CVE-2026-12318__nss@deb-trixie.md",
+  "severity": "High",
+  "bins": [
+   "libnss3"
+  ],
+  "fixed": "2:3.110-1+deb13u3"
+ },
+ {
+  "canonical": "CVE-2026-6766",
+  "component": "nss",
+  "verdict": "affected",
+  "justification": "remediation: exact fixed version",
+  "decisive": "F2",
+  "priority": false,
+  "file": "CVE-2026-6766__nss@deb-trixie.md",
+  "severity": "High",
+  "bins": [
+   "libnss3"
+  ],
+  "fixed": "2:3.110-1+deb13u2"
+ },
+ {
+  "canonical": "CVE-2026-6772",
+  "component": "nss",
+  "verdict": "affected",
+  "justification": "remediation: exact fixed version",
+  "decisive": "F2",
+  "priority": false,
+  "file": "CVE-2026-6772__nss@deb-trixie.md",
+  "severity": "High",
+  "bins": [
+   "libnss3"
+  ],
+  "fixed": "2:3.110-1+deb13u2"
+ },
+ {
+  "canonical": "CVE-2026-34180",
+  "component": "openssl",
+  "verdict": "affected",
+  "justification": "remediation: exact fixed version",
+  "decisive": "F2",
+  "priority": false,
+  "file": "CVE-2026-34180__openssl@deb-trixie.md",
+  "severity": "High",
+  "bins": [
+   "libssl3t64",
+   "openssl",
+   "openssl-provider-legacy"
+  ],
+  "fixed": "3.5.6-1~deb13u2"
+ },
+ {
+  "canonical": "CVE-2026-34181",
+  "component": "openssl",
+  "verdict": "affected",
+  "justification": "remediation: exact fixed version",
+  "decisive": "F2",
+  "priority": false,
+  "file": "CVE-2026-34181__openssl@deb-trixie.md",
+  "severity": "High",
+  "bins": [
+   "libssl3t64",
+   "openssl",
+   "openssl-provider-legacy"
+  ],
+  "fixed": "3.5.6-1~deb13u2"
+ },
+ {
+  "canonical": "CVE-2026-34182",
+  "component": "openssl",
+  "verdict": "affected",
+  "justification": "remediation: exact fixed version",
+  "decisive": "F2",
+  "priority": false,
+  "file": "CVE-2026-34182__openssl@deb-trixie.md",
+  "severity": "Critical",
+  "bins": [
+   "libssl3t64",
+   "openssl",
+   "openssl-provider-legacy"
+  ],
+  "fixed": "3.5.6-1~deb13u2"
+ },
+ {
+  "canonical": "CVE-2026-34183",
+  "component": "openssl",
+  "verdict": "affected",
+  "justification": "remediation: exact fixed version",
+  "decisive": "F2",
+  "priority": false,
+  "file": "CVE-2026-34183__openssl@deb-trixie.md",
+  "severity": "High",
+  "bins": [
+   "libssl3t64",
+   "openssl",
+   "openssl-provider-legacy"
+  ],
+  "fixed": "3.5.6-1~deb13u2"
+ },
+ {
+  "canonical": "CVE-2026-42764",
+  "component": "openssl",
+  "verdict": "affected",
+  "justification": "remediation: exact fixed version",
+  "decisive": "F2",
+  "priority": false,
+  "file": "CVE-2026-42764__openssl@deb-trixie.md",
+  "severity": "High",
+  "bins": [
+   "libssl3t64",
+   "openssl",
+   "openssl-provider-legacy"
+  ],
+  "fixed": "3.5.6-1~deb13u2"
+ },
+ {
+  "canonical": "CVE-2026-45445",
+  "component": "openssl",
+  "verdict": "affected",
+  "justification": "remediation: exact fixed version",
+  "decisive": "F2",
+  "priority": false,
+  "file": "CVE-2026-45445__openssl@deb-trixie.md",
+  "severity": "High",
+  "bins": [
+   "libssl3t64",
+   "openssl",
+   "openssl-provider-legacy"
+  ],
+  "fixed": "3.5.6-1~deb13u2"
+ },
+ {
+  "canonical": "CVE-2026-45447",
+  "component": "openssl",
+  "verdict": "affected",
+  "justification": "remediation: exact fixed version",
+  "decisive": "F2",
+  "priority": false,
+  "file": "CVE-2026-45447__openssl@deb-trixie.md",
+  "severity": "High",
+  "bins": [
+   "libssl3t64",
+   "openssl",
+   "openssl-provider-legacy"
+  ],
+  "fixed": "3.5.6-1~deb13u2"
+ },
+ {
+  "canonical": "CVE-2026-7383",
+  "component": "openssl",
+  "verdict": "affected",
+  "justification": "remediation: exact fixed version",
+  "decisive": "F2",
+  "priority": false,
+  "file": "CVE-2026-7383__openssl@deb-trixie.md",
+  "severity": "High",
+  "bins": [
+   "libssl3t64",
+   "openssl",
+   "openssl-provider-legacy"
+  ],
+  "fixed": "3.5.6-1~deb13u2"
+ },
+ {
+  "canonical": "CVE-2026-9076",
+  "component": "openssl",
+  "verdict": "affected",
+  "justification": "remediation: exact fixed version",
+  "decisive": "F2",
+  "priority": false,
+  "file": "CVE-2026-9076__openssl@deb-trixie.md",
+  "severity": "High",
+  "bins": [
+   "libssl3t64",
+   "openssl",
+   "openssl-provider-legacy"
+  ],
+  "fixed": "3.5.6-1~deb13u2"
+ },
+ {
+  "canonical": "CVE-2026-12087",
+  "component": "perl",
+  "verdict": "affected",
+  "justification": "remediation: bump to fixed version (not yet released)",
+  "decisive": "F4",
+  "priority": false,
+  "file": "CVE-2026-12087__perl@deb-trixie.md",
+  "severity": "Critical",
+  "bins": [
+   "libperl5.40",
+   "perl",
+   "perl-base",
+   "perl-modules-5.40"
+  ],
+  "fixed": null
+ },
+ {
+  "canonical": "CVE-2026-42496",
+  "component": "perl",
+  "verdict": "affected",
+  "justification": "remediation: bump to fixed version (not yet released)",
+  "decisive": "F4",
+  "priority": false,
+  "file": "CVE-2026-42496__perl@deb-trixie.md",
+  "severity": "Critical",
+  "bins": [
+   "libperl5.40",
+   "perl",
+   "perl-base",
+   "perl-modules-5.40"
+  ],
+  "fixed": null
+ },
+ {
+  "canonical": "CVE-2026-42497",
+  "component": "perl",
+  "verdict": "affected",
+  "justification": "remediation: bump to fixed version (not yet released)",
+  "decisive": "F4",
+  "priority": false,
+  "file": "CVE-2026-42497__perl@deb-trixie.md",
+  "severity": "High",
+  "bins": [
+   "libperl5.40",
+   "perl",
+   "perl-base",
+   "perl-modules-5.40"
+  ],
+  "fixed": null
+ },
+ {
+  "canonical": "CVE-2026-48959",
+  "component": "perl",
+  "verdict": "affected",
+  "justification": "remediation: bump to fixed version (not yet released)",
+  "decisive": "F4",
+  "priority": false,
+  "file": "CVE-2026-48959__perl@deb-trixie.md",
+  "severity": "High",
+  "bins": [
+   "libperl5.40",
+   "perl",
+   "perl-base",
+   "perl-modules-5.40"
+  ],
+  "fixed": null
+ },
+ {
+  "canonical": "CVE-2026-48961",
+  "component": "perl",
+  "verdict": "affected",
+  "justification": "remediation: bump to fixed version (not yet released)",
+  "decisive": "F4",
+  "priority": false,
+  "file": "CVE-2026-48961__perl@deb-trixie.md",
+  "severity": "High",
+  "bins": [
+   "libperl5.40",
+   "perl",
+   "perl-base",
+   "perl-modules-5.40"
+  ],
+  "fixed": null
+ },
+ {
+  "canonical": "CVE-2026-48962",
+  "component": "perl",
+  "verdict": "affected",
+  "justification": "remediation: bump to fixed version (not yet released)",
+  "decisive": "F4",
+  "priority": false,
+  "file": "CVE-2026-48962__perl@deb-trixie.md",
+  "severity": "High",
+  "bins": [
+   "libperl5.40",
+   "perl",
+   "perl-base",
+   "perl-modules-5.40"
+  ],
+  "fixed": null
+ },
+ {
+  "canonical": "CVE-2026-8376",
+  "component": "perl",
+  "verdict": "not_affected",
+  "justification": "vulnerable_code_cannot_be_controlled_by_adversary",
+  "decisive": "F4",
+  "priority": false,
+  "file": "CVE-2026-8376__perl@deb-trixie.md",
+  "severity": "Critical",
+  "bins": [
+   "libperl5.40",
+   "perl",
+   "perl-base",
+   "perl-modules-5.40"
+  ],
+  "fixed": null
+ },
+ {
+  "canonical": "CVE-2026-9538",
+  "component": "perl",
+  "verdict": "affected",
+  "justification": "remediation: bump to fixed version (not yet released)",
+  "decisive": "F4",
+  "priority": false,
+  "file": "CVE-2026-9538__perl@deb-trixie.md",
+  "severity": "High",
+  "bins": [
+   "libperl5.40",
+   "perl",
+   "perl-base",
+   "perl-modules-5.40"
+  ],
+  "fixed": null
+ },
+ {
+  "canonical": "CVE-2026-10118",
+  "component": "poppler",
+  "verdict": "affected",
+  "justification": "remediation: exact fixed version",
+  "decisive": "F2",
+  "priority": false,
+  "file": "CVE-2026-10118__poppler@deb-trixie.md",
+  "severity": "High",
+  "bins": [
+   "libpoppler147",
+   "poppler-utils"
+  ],
+  "fixed": "25.03.0-5+deb13u3"
+ },
+ {
+  "canonical": "CVE-2026-6473",
+  "component": "postgresql-17",
+  "verdict": "affected",
+  "justification": "remediation: exact fixed version",
+  "decisive": "F2",
+  "priority": false,
+  "file": "CVE-2026-6473__postgresql-17@deb-trixie.md",
+  "severity": "High",
+  "bins": [
+   "libpq5",
+   "postgresql-client-17"
+  ],
+  "fixed": "17.10-0+deb13u1"
+ },
+ {
+  "canonical": "CVE-2026-6475",
+  "component": "postgresql-17",
+  "verdict": "affected",
+  "justification": "remediation: exact fixed version",
+  "decisive": "F2",
+  "priority": false,
+  "file": "CVE-2026-6475__postgresql-17@deb-trixie.md",
+  "severity": "High",
+  "bins": [
+   "libpq5",
+   "postgresql-client-17"
+  ],
+  "fixed": "17.10-0+deb13u1"
+ },
+ {
+  "canonical": "CVE-2026-6476",
+  "component": "postgresql-17",
+  "verdict": "affected",
+  "justification": "remediation: exact fixed version",
+  "decisive": "F2",
+  "priority": false,
+  "file": "CVE-2026-6476__postgresql-17@deb-trixie.md",
+  "severity": "High",
+  "bins": [
+   "libpq5",
+   "postgresql-client-17"
+  ],
+  "fixed": "17.10-0+deb13u1"
+ },
+ {
+  "canonical": "CVE-2026-6477",
+  "component": "postgresql-17",
+  "verdict": "affected",
+  "justification": "remediation: exact fixed version",
+  "decisive": "F2",
+  "priority": false,
+  "file": "CVE-2026-6477__postgresql-17@deb-trixie.md",
+  "severity": "High",
+  "bins": [
+   "libpq5",
+   "postgresql-client-17"
+  ],
+  "fixed": "17.10-0+deb13u1"
+ },
+ {
+  "canonical": "CVE-2026-6478",
+  "component": "postgresql-17",
+  "verdict": "affected",
+  "justification": "remediation: exact fixed version",
+  "decisive": "F2",
+  "priority": false,
+  "file": "CVE-2026-6478__postgresql-17@deb-trixie.md",
+  "severity": "High",
+  "bins": [
+   "libpq5",
+   "postgresql-client-17"
+  ],
+  "fixed": "17.10-0+deb13u1"
+ },
+ {
+  "canonical": "CVE-2026-6479",
+  "component": "postgresql-17",
+  "verdict": "affected",
+  "justification": "remediation: exact fixed version",
+  "decisive": "F2",
+  "priority": false,
+  "file": "CVE-2026-6479__postgresql-17@deb-trixie.md",
+  "severity": "High",
+  "bins": [
+   "libpq5",
+   "postgresql-client-17"
+  ],
+  "fixed": "17.10-0+deb13u1"
+ },
+ {
+  "canonical": "CVE-2026-6637",
+  "component": "postgresql-17",
+  "verdict": "affected",
+  "justification": "remediation: exact fixed version",
+  "decisive": "F2",
+  "priority": false,
+  "file": "CVE-2026-6637__postgresql-17@deb-trixie.md",
+  "severity": "High",
+  "bins": [
+   "libpq5",
+   "postgresql-client-17"
+  ],
+  "fixed": "17.10-0+deb13u1"
+ },
+ {
+  "canonical": "CVE-2026-6638",
+  "component": "postgresql-17",
+  "verdict": "affected",
+  "justification": "remediation: exact fixed version",
+  "decisive": "F2",
+  "priority": false,
+  "file": "CVE-2026-6638__postgresql-17@deb-trixie.md",
+  "severity": "High",
+  "bins": [
+   "libpq5",
+   "postgresql-client-17"
+  ],
+  "fixed": "17.10-0+deb13u1"
+ },
+ {
+  "canonical": "CVE-2026-11822",
+  "component": "sqlite3",
+  "verdict": "affected",
+  "justification": "remediation: bump to fixed version (not yet released)",
+  "decisive": "F4",
+  "priority": false,
+  "file": "CVE-2026-11822__sqlite3@deb-trixie.md",
+  "severity": "High",
+  "bins": [
+   "libsqlite3-0"
+  ],
+  "fixed": null
+ },
+ {
+  "canonical": "CVE-2026-11824",
+  "component": "sqlite3",
+  "verdict": "affected",
+  "justification": "remediation: bump to fixed version (not yet released)",
+  "decisive": "F4",
+  "priority": false,
+  "file": "CVE-2026-11824__sqlite3@deb-trixie.md",
+  "severity": "High",
+  "bins": [
+   "libsqlite3-0"
+  ],
+  "fixed": null
+ },
+ {
+  "canonical": "CVE-2026-12912",
+  "component": "tiff",
+  "verdict": "affected",
+  "justification": "remediation: exact fixed version",
+  "decisive": "F2",
+  "priority": false,
+  "file": "CVE-2026-12912__tiff@deb-trixie.md",
+  "severity": "High",
+  "bins": [
+   "libtiff6"
+  ],
+  "fixed": "4.7.0-3+deb13u3"
+ }
+]

@@ -1,0 +1,26 @@
+=== Symbol Results ===
+
+Vulnerability #1: GO-2026-4602
+    FileInfo can escape from a Root in os
+  More info: https://pkg.go.dev/vuln/GO-2026-4602
+  Standard library
+    Found in: os@go1.24.4
+    Fixed in: os@go1.25.8
+    Vulnerable symbols found:
+      #1: os.File.ReadDir
+      #2: os.File.Readdir
+
+Vulnerability #2: GO-2025-3956
+    Unexpected paths returned from LookPath in os/exec
+  More info: https://pkg.go.dev/vuln/GO-2025-3956
+  Standard library
+    Found in: os/exec@go1.24.4
+    Fixed in: os/exec@go1.24.6
+    Vulnerable symbols found:
+      #1: exec.LookPath
+
+Your code is affected by 2 vulnerabilities from the Go standard library.
+This scan also found 4 vulnerabilities in packages you import and 32
+vulnerabilities in modules you require, but your code doesn't appear to call
+these vulnerabilities.
+Use '-show verbose' for more details.
